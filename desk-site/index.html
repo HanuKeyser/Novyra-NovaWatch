@@ -1864,6 +1864,7 @@ button.un-i{cursor:pointer}button.un-i:hover{border-color:#c9d8f8;box-shadow:0 8
 .pmonth input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--ink2);color:var(--text)}
 table.list tr.faded{opacity:.55}
 .pset{margin-top:14px}.pset h3{margin:0 0 12px}.pset .chk{margin-top:6px}.pset-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.scard-b .pnotes{padding:16px 24px 18px 42px}
 .pnotes{margin:0;padding-left:18px;color:var(--muted);line-height:1.55}.pnotes li+li{margin-top:6px}
 .sub.fine{font-size:12.5px;margin:4px 0 8px}.sub.fine.bad{color:#b91c1c}
 .prow,.pline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) 110px auto;gap:8px;align-items:center;margin-bottom:8px}
@@ -2949,7 +2950,7 @@ function demoSeed() {
   const lm = (() => { const x = new Date(t + 'T00:00:00'); x.setDate(0); return iso(x).slice(0, 7); })();
   ['lindiwe', 'sipho', 'megan'].forEach((id, i) => { const e = { id, ...E[id] }, ps = draftFor(e, monthEnd(lm));
     if (id === 'sipho') ps.earnings.push({ kind: 'overtime', label: 'Overtime (1.5×)', qty: 6, rate: 63.75 });
-    S['payslips/ps' + id] = { ...ps, emp: empSnap(e), status: i === 2 ? 'Final' : 'Sent', number: i + 1, sent: i === 2 ? [] : [{ at: at(-5), how: 'Email', to: e.email, by: 'Amy Fisher' }], createdAt: at(-6), updatedAt: at(-5) }; });
+    S['payslips/ps' + id] = { ...ps, emp: empSnap(e), status: i === 2 ? 'Final' : 'Sent', number: i + 1, finalBy: 'Amy Fisher', updatedBy: 'Amy Fisher', finalAt: at(-6), history: [{ at: at(-6), title: 'Created by Amy Fisher' }, { at: at(-6), title: 'Finished by Amy Fisher' }, ...(i === 2 ? [] : [{ at: at(-5), title: `Emailed to ${e.email} by Amy Fisher` }])], sent: i === 2 ? [] : [{ at: at(-5), how: 'Email', to: e.email, by: 'Amy Fisher' }], createdAt: at(-6), updatedAt: at(-5) }; });
   return S;
 }
 function boot() {
@@ -3000,7 +3001,8 @@ function route() {
     if (moved[h]) { history.replaceState(null, '', '#' + moved[h]); return route(); }
     const sm = h.match(/^settings-([a-z]+)$/);
     if (sm || h === 'bank' || h === 'settings') view.stab = sm ? sm[1] : h === 'bank' ? 'business' : '';
-    const key = sm ? 'settings' : h;
+    const psm = h.match(/^payslip-([a-z0-9]+)$/i); view.psOpen = psm ? psm[1] : null;
+    const key = sm ? 'settings' : psm ? 'payroll' : h;
     const t = key in SUBS ? 'home' : ['quotes', 'invoices'].includes(key) ? key : 'home', sub = SUBS[key] || 'overview';
     if (t !== view.tab || sub !== view.sub || view.open) { view.filter = sub === 'expenses' ? 'month' : 'all'; view.q = ''; view.limit = PAGE; }
     if (sub !== 'prices') view.editPrices = false;
@@ -3244,6 +3246,10 @@ function spGroups(raw) {
   if (ok('invoices')) add('Invoices', state.invoices.filter(x => hit(x.number ? 'INV-' + x.number : '', x.quoteRef, x.client && x.client.business, ...(x.items || []).map(i => i.item))).sort((a, b) => (b.number || 0) - (a.number || 0)).slice(0, 5).map(invoice));
   if (ok('calendar')) add('Posts', calendarItems().filter(i => hit(i.name, i.caption, ...(i.platforms || []))).slice(-4).reverse().map(i => ({ ic: 'calendar', title: spHL(i.name, q), sub: esc(calRel(i.date)), pill: [calSt(i), pillClass(calSt(i))], run: () => { view.calMonth = i.date.slice(0, 7); go('calendar'); setTimeout(() => calDialog(i), 90); } })));
   if (ok('expenses')) add('Expenses', state.expenses.filter(e => hit(e.description, e.category, e.supplier, e.clientName, e.note, String(e.amount || ''), money(e.amount), fmtDate(e.date))).sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5).map(e => ({ ic: 'expenses', title: spHL(e.description || 'Expense', q), sub: `${e.supplier ? spHL(e.supplier, q) + ' · ' : ''}${spHL(e.category || 'Expense', q)} · ${esc(fmtDate(e.date))} · ${money(e.amount)}`, run: () => { go('expenses'); setTimeout(() => expenseDialog(e), 90); } })));
+  if (ok('payroll') && state.payOn) {
+    add('Employees', (state.employees || []).filter(e => hit(empName(e), e.jobTitle, e.employeeNo, e.email, e.phone)).slice(0, 5).map(e => ({ av: spAv({ business: empName(e) }, initials(empName(e))), title: spHL(empName(e), q), sub: spHL(e.jobTitle || 'Employee', q), run: () => { view.ptab = 'employees'; go('payroll'); setTimeout(() => employeeDialog(e), 90); } })));
+    add('Payslips', (state.payslips || []).filter(x => hit(psRef(x), empName(x.emp || {}), periodLabel(x))).sort((a, b) => (b.payDate || '').localeCompare(a.payDate || '')).slice(0, 5).map(x => { const [l, c] = psStatus(x); return { ic: 'payroll', title: spHL(x.number ? psRef(x) : 'Draft payslip', q), sub: `${spHL(empName(x.emp || {}), q)} · ${spHL(periodLabel(x), q)}`, pill: [l, c], run: () => go('payslip-' + x.id) }; }));
+  }
   return G;
 }
 function spRender() {
@@ -5123,7 +5129,7 @@ function ensurePayroll() {
   const quiet = k => e => { console.warn('payroll', k, e && e.code); state.payErr = true; if (view.sub === 'payroll') render(); };
   db.collection('employees').onSnapshot(s => { state.employees = s.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => empName(a).localeCompare(empName(b), 'en', { sensitivity: 'base' })); state.payLoaded = (state.payLoaded || 0) | 1; if (view.sub === 'payroll') render(); }, quiet('employees'));
   db.collection('payslips').onSnapshot(s => { state.payslips = s.docs.map(x => ({ id: x.id, ...x.data() })); state.payLoaded = (state.payLoaded || 0) | 2; if (view.sub === 'payroll') render(); }, quiet('payslips'));
-  db.doc('payroll/settings').onSnapshot(s => { state.payset = s.exists ? s.data() : null; state.payLoaded = (state.payLoaded || 0) | 4; if (view.sub === 'payroll') render(); }, quiet('settings'));
+  db.doc('payroll/settings').onSnapshot(s => { if (!state.paysetDirty) state.payset = s.exists ? s.data() : null; state.payLoaded = (state.payLoaded || 0) | 4; if (view.sub === 'payroll') render(); }, quiet('settings'));
 }
 
 /* ---- the Payroll page ---- */
@@ -5145,25 +5151,34 @@ function payrollHTML() {
   const tabs = `<div class="filters ptabs"><button class="chipbtn" data-ptab="payslips" aria-pressed="${tab === 'payslips'}">Payslips</button><button class="chipbtn" data-ptab="employees" aria-pressed="${tab === 'employees'}">Employees</button><button class="chipbtn" data-ptab="settings" aria-pressed="${tab === 'settings'}">Payroll settings</button></div>`;
   let body = '';
   if (tab === 'employees') {
-    const rows = state.employees.map(e => `<tr data-emp="${e.id}" tabindex="0" class="${e.active === false ? 'faded' : ''}"><td><div class="client">${esc(empName(e))}</div><div class="sub">${esc(e.jobTitle || '')}${e.employeeNo ? ' · ' + esc(e.employeeNo) : ''}</div></td>
-      <td class="sub">${esc(PAY_FREQ[freqOf(e)][0])}</td><td class="r num"><b>${e.payBasis === 'hourly' ? money(e.hourlyRate) + '<span class="sub"> /hour</span>' : money(e.salary)}</b></td>
-      <td>${e.email ? esc(e.email) : '<span class="sub">No email</span>'}</td><td>${e.active === false ? '<span class="pill cancelled">Left</span>' : !pwOf(e) ? '<span class="pill overdue">Needs ID number</span>' : '<span class="pill paid">Active</span>'}</td></tr>`).join('');
-    body = state.employees.length ? `<div class="table-wrap"><table class="list lpe"><thead><tr><th>Employee</th><th>Paid</th><th class="r">Pay</th><th>Email</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`
-      : emptyBox('No employees yet', 'Add the people you pay. Their payslips are worked out from their pay details.');
+    const ic = { mail: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+      phone: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>' };
+    const emps = state.employees.slice().sort((a, b) => ((a.active === false) - (b.active === false)) || empName(a).localeCompare(empName(b), 'en', { sensitivity: 'base' }));
+    const cards = emps.map(e => { const last = state.payslips.filter(p => p.employeeId === e.id && p.status !== 'Draft').sort((a, b) => (b.payDate || '').localeCompare(a.payDate || ''))[0];
+      const pay = e.payBasis === 'hourly' ? `${money(e.hourlyRate)} an hour` : `${money(e.salary)} ${freqOf(e) === 'monthly' ? 'a month' : freqOf(e) === 'weekly' ? 'a week' : 'every two weeks'}`;
+      return `<article class="cc ${e.active === false ? 'off' : ''}" data-emp="${e.id}" tabindex="0" role="button" aria-label="Open ${esc(empName(e))}">
+        <header class="cc-h">${empAv(e)}<div class="cc-n"><h3>${esc(empName(e))}${e.active === false ? ' <em class="cc-tag">Left</em>' : ''}</h3><p>${esc([e.jobTitle, e.employeeNo].filter(Boolean).join(' · ') || 'No job title yet')}</p></div></header>
+        <div class="cc-c">${e.email ? `<span>${ic.mail}<span class="cc-v">${esc(e.email)}</span></span>` : ''}${e.phone ? `<span>${ic.phone}<span class="cc-v num">${esc(e.phone)}</span></span>` : ''}${!e.email && !e.phone ? '<span class="cc-none">No email or phone saved</span>' : ''}</div>
+        <p class="cc-m"><span>${last ? `Last paid <b>${esc(fmtDate(last.payDate))}</b> · ${esc(psRef(last))}` : 'No payslips yet'}</span></p>
+        <footer class="cc-f"><span><b class="num">${pay}</b></span>${!pwOf(e) ? '<span class="cc-owed">Needs ID number</span>' : e.active === false ? '<span>Not on payroll</span>' : '<span class="cc-ok">On payroll</span>'}</footer></article>`; }).join('');
+    body = emps.length ? `<div class="cc-grid">${cards}</div>` : emptyBox('No employees yet', 'Add the people you pay. Their payslips are worked out from their pay details.');
   } else if (tab === 'settings') {
-    const s = paySet();
-    body = `<section class="panel pset"><h3>Employer details on payslips</h3>
-      <div class="grid2"><label class="field"><span>PAYE reference number</span><input id="pset-paye" value="${esc(s.payeRef || '')}" placeholder="7xxxxxxxxx"></label><label class="field"><span>UIF reference number</span><input id="pset-uif" value="${esc(s.uifRef || '')}" placeholder="U…"></label></div>
-      <div class="grid2"><label class="field"><span>SDL reference number</span><input id="pset-sdlref" value="${esc(s.sdlRef || '')}" placeholder="L…"></label><label class="field"><span>Usual pay day of the month</span><input id="pset-day" type="number" min="1" max="31" value="${esc(s.payDay || 25)}"></label></div>
-      <label class="field"><span>Employer address on payslips</span><textarea id="pset-addr" rows="2" placeholder="Street, suburb, city, postal code">${esc(s.address || addrOf(biz()) || '')}</textarea></label>
-      <label class="chk"><input type="checkbox" id="pset-sdl" ${s.sdl ? 'checked' : ''}><span>This business pays the Skills Development Levy (SDL: 1% of pay, for businesses paying more than R500 000 a year in salaries)</span></label>
-      <div class="pset-foot"><button class="btn primary" data-pset-save>Save payroll settings</button></div></section>
-      <section class="panel pset"><h3>How Novyra Desk works out pay</h3><ul class="pnotes">
-      <li>PAYE uses the SARS tables for the tax year the pay date falls in (now ${tablesFor(taxYearOf(todayIso())).label}), with the age rebates from the ID number and medical aid tax credits.</li>
-      <li>Bonuses and 13th cheques are taxed as once-off pay. 80% of a travel allowance is taxed. Employer pension, provident and medical aid contributions are added as taxable fringe benefits.</li>
-      <li>Retirement fund contributions lower the tax, up to 27.5% of pay and ${money0(tablesFor(taxYearOf(todayIso())).retCap)} a year.</li>
-      <li>UIF is 1% from the employee and 1% from the employer, on pay up to ${money0(UIF_CAP_MONTH)} a month.</li>
-      <li>You can always type the PAYE amount yourself on a payslip. Check the amounts with your accountant or the SARS tables; the business stays responsible for them.</li></ul></section>`;
+    const s = paySet(), T = tablesFor(taxYearOf(todayIso())), inp = (id, v, ph, t = 'text', extra = '') => `<input id="${id}" type="${t}" value="${esc(v ?? '')}" placeholder="${esc(ph || '')}" ${extra}>`;
+    body = `<div class="pg-stack">` + sCard('Employer details', 'Printed on every payslip. You find the numbers on your SARS eFiling profile.',
+        sRow('PAYE reference number', 'Starts with 7.', inp('pset-paye', s.payeRef, '7xxxxxxxxx', 'text', 'aria-label="PAYE reference number"'))
+        + sRow('UIF reference number', 'Starts with U.', inp('pset-uif', s.uifRef, 'U…', 'text', 'aria-label="UIF reference number"'))
+        + sRow('Employer address', 'The address employees see on their payslip.', `<textarea id="pset-addr" rows="2" aria-label="Employer address" placeholder="Street, suburb, city, postal code">${esc(s.address || addrOf(biz()) || '')}</textarea>`), { ic: 'business' })
+      + sCard('Paying people', 'How new payslips are filled in.',
+        sRow('Usual pay day', 'Day of the month monthly pay goes out.', inp('pset-day', s.payDay || 25, '25', 'number', 'min="1" max="31" aria-label="Usual pay day"'))
+        + sRow('Skills Development Levy', 'For businesses paying more than R500 000 a year in salaries: 1% of pay, paid by the business.', `<label class="chk"><input type="checkbox" id="pset-sdl" ${s.sdl ? 'checked' : ''}><span>This business pays SDL</span></label>`)
+        + (s.sdl ? sRow('SDL reference number', 'Starts with L.', inp('pset-sdlref', s.sdlRef, 'L…', 'text', 'aria-label="SDL reference number"')) : `<input type="hidden" id="pset-sdlref" value="${esc(s.sdlRef || '')}">`), { ic: 'card' })
+      + sCard('How pay is worked out', `SARS tables for ${esc(T.label)}.`, `<ul class="pnotes">
+        <li>PAYE uses the SARS tables for the tax year the pay date falls in, with the age rebates (worked out from the ID number) and medical aid tax credits.</li>
+        <li>Bonuses and 13th cheques are taxed as once-off pay. 80% of a travel allowance is taxed. Employer pension, provident and medical aid contributions are added as taxable fringe benefits.</li>
+        <li>Retirement fund contributions lower the tax, up to 27.5% of pay and ${money0(T.retCap)} a year.</li>
+        <li>UIF is 1% from the employee and 1% from the employer, on pay up to ${money0(UIF_CAP_MONTH)} a month.</li>
+        <li>You can type the PAYE amount yourself on any payslip. Check the amounts with your accountant; the business stays responsible for them.</li></ul>`, { ic: 'data' })
+      + `<div class="ssave"><span class="sub">Changes are kept when you press Save.</span><button class="btn primary" data-pset-save>Save changes</button></div></div>`;
   } else {
     const list = state.payslips.slice().sort((a, b) => (b.payDate || b.periodEnd || '').localeCompare(a.payDate || a.periodEnd || '') || (b.number || 0) - (a.number || 0));
     const shown = view.pfilter === 'month' ? list.filter(p => (p.payDate || p.periodEnd || '').slice(0, 7) === month) : list;
@@ -5175,7 +5190,10 @@ function payrollHTML() {
       ${shown.length ? `<div class="table-wrap"><table class="list lps"><thead><tr><th>No</th><th>Employee and period</th><th>Pay date</th><th class="r">Gross</th><th class="r">Net pay</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`
         : emptyBox(state.employees.length ? 'No payslips yet' : 'Start by adding an employee', state.employees.length ? 'Press Prepare payslips to make this month’s payslips for everyone, or New payslip for one person.' : 'Payslips are made from each employee’s pay details. Go to Employees and add someone.')}`;
   }
-  return `<div class="head"><div class="actions"><button class="btn" data-add-emp>Add employee</button>${act.length ? `<button class="btn" data-run-pay>Prepare payslips</button><button class="btn primary" data-new-ps>New payslip</button>` : ''}</div></div>${strip}${tabs}${body}`;
+  const acts = tab === 'employees' ? '<button class="btn primary" data-add-emp>Add employee</button>'
+    : tab === 'payslips' ? (act.length ? '<button class="btn" data-run-pay>Prepare payslips</button><button class="btn primary" data-new-ps>New payslip</button>' : '<button class="btn primary" data-add-emp>Add employee</button>') : '';
+  if (view.psOpen) return payslipPageHTML();
+  return `${acts ? `<div class="head"><div class="actions">${acts}</div></div>` : ''}${strip}${tabs}${body}`;
 }
 function bindPayroll(main) {
   $$('[data-ptab]', main).forEach(b => b.addEventListener('click', () => { view.ptab = b.dataset.ptab; render(); }));
@@ -5187,10 +5205,12 @@ function bindPayroll(main) {
   const open = (sel, key, fn) => $$(sel, main).forEach(tr => { const o = () => fn(tr.dataset[key]); tr.addEventListener('click', o); tr.addEventListener('keydown', e => { if (e.key === 'Enter') o(); }); });
   open('[data-emp]', 'emp', id => employeeDialog(state.employees.find(e => e.id === id)));
   open('[data-ps]', 'ps', id => payslipView(state.payslips.find(p => p.id === id)));
+  if (view.psOpen) { bindPayslipPage(main); return; }
+  const sdlBox = $('#pset-sdl', main); if (sdlBox) sdlBox.addEventListener('change', () => { state.payset = { ...paySet(), sdl: sdlBox.checked, payeRef: $('#pset-paye', main).value, uifRef: $('#pset-uif', main).value, address: $('#pset-addr', main).value, payDay: $('#pset-day', main).value, sdlRef: $('#pset-sdlref', main).value }; state.paysetDirty = true; render(); });
   const ps = $('[data-pset-save]', main); if (ps) ps.addEventListener('click', async () => {
     const rec = { payeRef: $('#pset-paye', main).value.trim(), uifRef: $('#pset-uif', main).value.trim(), sdlRef: $('#pset-sdlref', main).value.trim(), payDay: Math.min(31, Math.max(1, Number($('#pset-day', main).value) || 25)),
       address: $('#pset-addr', main).value.trim(), sdl: $('#pset-sdl', main).checked, updatedAt: new Date().toISOString() };
-    ps.disabled = true; try { await db.doc('payroll/settings').set(rec); toast('Payroll settings saved'); } catch { toast('Not saved. Check your connection and try again.'); } ps.disabled = false;
+    ps.disabled = true; try { await db.doc('payroll/settings').set(rec); state.paysetDirty = false; toast('Payroll settings saved'); } catch { toast('Not saved. Check your connection and try again.'); } ps.disabled = false;
   });
 }
 
@@ -5369,12 +5389,13 @@ function payslipDialog(existing, preset) {
       if (payCalc(p, e).net < 0) { toast('The deductions are more than the pay. Check the amounts.'); return; }
       const now = new Date().toISOString(), id = p.id || uid(); const { id: _, ...rec } = p;
       rec.emp = empSnap(e);
-      if (final) { rec.status = 'Final'; rec.number = rec.number || nextPayslipNo(); rec.finalAt = now; rec.finalBy = ME.name; }
+      rec.history = isNew ? [{ at: now, title: `Created by ${ME.name}` }] : psHist(p, `Changed by ${ME.name}`);
+      if (final) { rec.status = 'Final'; rec.number = rec.number || nextPayslipNo(); rec.finalAt = now; rec.finalBy = ME.name; rec.history = [...rec.history, { at: now, title: `Finished by ${ME.name}` }]; }
       rec.createdAt = rec.createdAt || now; rec.updatedAt = now; rec.updatedBy = ME.name;
       btn.disabled = true;
       try { await db.collection('payslips').doc(id).set(JSON.parse(JSON.stringify(rec))); } catch { btn.disabled = false; toast('Not saved. Check your connection and try again.'); return; }
-      closeModal(); toast(final ? `${psRef(rec)} is ready to send` : 'Draft saved'); view.ptab = 'payslips'; render();
-      if (final) setTimeout(() => payslipView({ id, ...rec }), 250);
+      closeModal(); toast(final ? `${psRef(rec)} is ready to send` : 'Draft saved'); view.ptab = 'payslips';
+      if (isNew || view.psOpen !== id) go('payslip-' + id); else render();
     };
     const sv = $('[data-ps-save]', m); if (sv) sv.addEventListener('click', ev => store(false, ev.currentTarget));
     const fn = $('[data-ps-final]', m); if (fn) fn.addEventListener('click', ev => store(true, ev.currentTarget));
@@ -5393,7 +5414,7 @@ function runPayDialog() {
     const say = () => { const w = who(); $('#rp-who', m).textContent = w.length ? `Drafts for: ${w.map(empName).join(', ')}.` : 'Everyone paid monthly already has a payslip for this month.'; $('[data-rp-go]', m).disabled = !w.length; };
     $('#rp-month', m).addEventListener('input', say); say();
     $('[data-rp-go]', m).addEventListener('click', async ev => { const mo = $('#rp-month', m).value || ym, list = who(); ev.currentTarget.disabled = true; const now = new Date().toISOString();
-      try { for (const e of list) { const d = draftFor(e, monthEnd(mo)); await db.collection('payslips').doc(uid()).set(JSON.parse(JSON.stringify({ ...d, emp: empSnap(e), createdAt: now, updatedAt: now, updatedBy: ME.name }))); } }
+      try { for (const e of list) { const d = draftFor(e, monthEnd(mo)); await db.collection('payslips').doc(uid()).set(JSON.parse(JSON.stringify({ ...d, emp: empSnap(e), history: [{ at: now, title: `Created by ${ME.name}` }], createdAt: now, updatedAt: now, updatedBy: ME.name }))); } }
       catch { toast('Not all drafts were made. Check your connection.'); ev.currentTarget.disabled = false; return; }
       closeModal(); view.ptab = 'payslips'; view.pfilter = 'month'; view.pmonth = mo; render(); toast(`${list.length} draft payslip${list.length === 1 ? '' : 's'} made. Check each one, then finish and send it.`); });
   });
@@ -5445,27 +5466,71 @@ async function payslipPDF(p) {
   return pdf.output('blob');
 }
 const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
-function payslipView(p0) {
-  if (!p0) return; const p = state.payslips.find(x => x.id === p0.id) || p0, e = p.emp || {}, st = p.status || 'Draft';
-  const sentList = (p.sent || []).map(s => `<li>${esc(fmtWhen(s.at))} · ${esc(s.how)}${s.to ? ' to ' + esc(s.to) : ''} · ${esc(s.by || '')}</li>`).join('');
-  openModal(dlg(`${psRef(p)} · ${empName(e)}`, `<div class="psview"><div class="paper-holder"><div class="paper-scale">${payslipPaperHTML(p)}</div></div>
-      <aside class="psside">${st === 'Draft' ? `<p class="notice">This is a draft. Finish it to send it.</p>` : `<p class="sub">${st === 'Sent' ? 'Sent' : 'Ready to send'}. The PDF opens with ${esc(empName(e).split(' ')[0])}’s ${e.idType === 'passport' ? 'passport' : 'ID'} number.</p>`}
-      ${sentList ? `<h4>Sent</h4><ul class="pslog">${sentList}</ul>` : ''}</aside></div>`,
-    `${st === 'Draft' ? '<button class="btn" data-ps-edit>Edit draft</button>' : '<button class="btn ghost" data-ps-undo style="margin-right:auto">Change it</button><button class="btn" data-ps-dl>Download PDF</button><button class="btn primary" data-ps-send>Send to employee</button>'}<button class="btn ghost" data-close>Close</button>`, 'wide'), m => {
-    requestAnimationFrame(fitPreview);
-    const ed = $('[data-ps-edit]', m); if (ed) ed.addEventListener('click', () => { closeModal(); payslipDialog(p); });
-    const dl = $('[data-ps-dl]', m); if (dl) dl.addEventListener('click', async () => { dl.disabled = true;
-      try { const blob = await payslipPDF(p), downloads = await claude.use('downloads'); await downloads.save({ filename: payslipFile(p), data: blob }); toast('Saved. It opens with the employee’s ID number.'); }
-      catch (err) { toast(err && err.code === 'declined' ? 'Download cancelled.' : (err && err.message) || 'The PDF couldn’t be made.'); } dl.disabled = false; });
-    const sd = $('[data-ps-send]', m); if (sd) sd.addEventListener('click', () => sendPayslipDialog(p));
-    const un = $('[data-ps-undo]', m); if (un) un.addEventListener('click', () => openModal(dlg('Change this payslip', `<p class="lead">Turn ${esc(psRef(p))} back into a draft so you can change it?</p><p class="sub">It keeps its number.${(p.sent || []).length ? ' It was already sent, so send the corrected one again and tell the employee.' : ''}</p>`,
-      '<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-really>Make it a draft</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
-        try { await db.collection('payslips').doc(p.id).update({ status: 'Draft', updatedAt: new Date().toISOString(), updatedBy: ME.name }); closeModal(); toast('It’s a draft again'); setTimeout(() => payslipDialog({ ...p, status: 'Draft' }), 200); } catch { toast('Not changed. Check your connection.'); } })));
-  });
+function payslipView(p0) { if (p0) go('payslip-' + p0.id); }
+const empAv = e => `<span class="av letter" style="background:${AV_COLORS[[...empName(e)].reduce((a, ch) => a + ch.charCodeAt(0), 0) % AV_COLORS.length]}">${esc(initials(empName(e)))}</span>`;
+const psStatus = p => p.status === 'Sent' ? ['Sent', 'paid'] : p.status === 'Final' ? ['Ready to send', 'open'] : ['Draft', 'draft'];
+function payslipPageHTML() {
+  const p = state.payslips.find(x => x.id === view.psOpen);
+  if (!p) return `<div class="notice">That payslip wasn’t found. <a href="#payroll" style="color:var(--soft)">Back to payroll</a></div>`;
+  const e = state.employees.find(x => x.id === p.employeeId) || p.emp || {}, c = payCalc(p, p.emp || e), [stl, stc] = psStatus(p), first = empName(e).split(' ')[0], lv = leaveAfter(p);
+  const note = p.status === 'Sent' ? `Sent to ${esc(first)}. To fix something, change it and send it again.` : p.status === 'Final' ? `Finished and numbered. Send it to ${esc(first)}; the PDF opens with their ${e.idType === 'passport' ? 'passport' : 'ID'} number.` : 'Not finished yet, so you can still change it. Finish it to give it a number and send it.';
+  const hist = (p.history || []).length ? historyHTML(p.history) : historyHTML([...(p.createdAt ? [{ at: p.createdAt, title: `Created by ${p.updatedBy || 'your team'}` }] : []), ...(p.finalAt ? [{ at: p.finalAt, title: `Finished by ${p.finalBy || ''}` }] : []), ...(p.sent || []).map(x => ({ at: x.at, title: `Sent ${x.how === 'Email' ? 'by email' : x.how === 'Shared' ? 'by sharing' : 'from own email app'}${x.to ? ' to ' + x.to : ''}` }))]);
+  const line = (l, v, cls = '') => `<div class="${cls}"><span>${l}</span><b class="num">${v}</b></div>`;
+  let acts = '', more = '';
+  if (p.status === 'Draft' || !p.status) { acts = `<button class="btn" data-pp="edit">Edit payslip</button><button class="btn primary" data-pp="finish">Finish payslip</button><button class="btn" data-pp="pdf" disabled title="Finish it first">Download PDF</button>`;
+    more = `<button type="button" class="mi-btn" data-pp="delete">${ICON_X}Delete draft<span>Only drafts can be deleted</span></button>`; }
+  else { acts = `<button class="btn primary" data-pp="send">${ICON_MAIL}Send to employee</button><button class="btn" data-pp="pdf">Download PDF</button>${p.status === 'Final' ? '<button class="btn" data-pp="mark">Mark as sent</button>' : ''}`;
+    more = `<button type="button" class="mi-btn" data-pp="undo">${ICON_UNLOCK}Change this payslip<span>Turns it back into a draft; it keeps its number</span></button>`; }
+  return `<div class="ed-head"><a href="#payroll" class="back">← All payslips</a>
+      <div class="ed-title"><h2 class="num">${esc(p.number ? psRef(p) : 'Draft payslip')}</h2><span class="pill ${stc}">${stl}</span></div>
+      <p class="muted" style="margin:6px 0 0">${note}</p>
+      <dl class="meta"><div><dt>Employee</dt><dd>${esc(empName(e))}</dd></div><div><dt>Pay period</dt><dd>${esc(periodLabel(p))}</dd></div><div><dt>Pay date</dt><dd>${fmtDate(p.payDate)}</dd></div><div><dt>Net pay</dt><dd class="num">${money(c.net)}</dd></div><div><dt>Prepared by</dt><dd>${esc(p.finalBy || p.updatedBy || ((p.history || [])[0] || {}).title?.replace(/^Created by /, '') || 'Not recorded')}</dd></div>${p.createdAt ? `<div><dt>Created</dt><dd>${fmtDate(p.createdAt.slice(0, 10))}</dd></div>` : ''}</dl></div>
+    <div class="editor"><div class="form-col">
+      <section class="panel"><h3>Paid to</h3><div class="pickcard"><div class="pc-head">${empAv(e)}<b>${esc(empName(e))}</b>${state.employees.some(x => x.id === e.id) ? '<button class="btn small ghost" data-pp="emp">Employee details</button>' : ''}</div>
+        <p class="sub" style="margin:0">${esc([e.jobTitle, e.department].filter(Boolean).join(' · ') || 'No job title')}${e.employeeNo ? ' · ' + esc(e.employeeNo) : ''}</p>
+        <p class="sub" style="margin:4px 0 0">${e.email ? esc(e.email) : 'No email address saved'}${pwOf(e) ? ` · PDF opens with their ${e.idType === 'passport' ? 'passport' : 'ID'} number` : ' · <b>Add their ID number to send payslips</b>'}</p></div></section>
+      <section class="panel"><h3>Pay</h3><div class="psum">
+        ${c.earn.map(x => line(esc(x.label || earnLabel(x.kind)), money(x.amount), 'sm')).join('')}${line('Gross pay', money(c.gross))}
+        ${c.ded.map(x => line(esc(x.label || dedLabel(x.kind)), '-' + money(x.amount), 'sm')).join('')}${line('Net pay', money(c.net), 'big')}
+        ${c.emr.length ? line('The business also pays', money(c.emr.reduce((a, x) => a + x.amount, 0)), 'sm mut') : ''}</div>
+        <p class="sub fine" style="margin-top:10px">PAYE ${p.payeManual ? 'typed in by hand' : `worked out with the ${esc(c.T.label)} SARS tables`}.</p></section>
+      <section class="panel"><h3>Leave after this payslip</h3><div class="psum">${line('Annual leave', `${lv.annual} days`)}${line('Sick leave', `${lv.sick} days`)}${line('Family responsibility', `${lv.family} days`)}</div></section>
+      <section class="panel"><h3>History</h3>${hist}</section></div>
+      <div class="preview"><div class="preview-bar"><span class="label">Preview</span><span class="sub">1 page · A4 · locked PDF</span></div><div class="preview-frame"><div class="paper-holder"><div class="paper-scale">${payslipPaperHTML(p)}</div></div></div></div></div>
+    <div class="actionbar"><div class="actions"><div class="acts">${acts}</div><details class="more-menu"><summary class="btn ghost" aria-label="More actions">More<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="mm">${more}</div></details></div></div>`;
 }
+const psHist = (p, title) => [...(p.history || []), { at: new Date().toISOString(), title }];
+function bindPayslipPage(main) {
+  const p = state.payslips.find(x => x.id === view.psOpen); if (!p) return;
+  requestAnimationFrame(fitPreview);
+  const on = (k, fn) => $$(`[data-pp="${k}"]`, main).forEach(b => b.addEventListener('click', fn));
+  on('edit', () => payslipDialog(p));
+  on('finish', () => finishPayslip(p));
+  on('emp', () => employeeDialog(state.employees.find(x => x.id === p.employeeId)));
+  on('send', () => sendPayslipDialog(p));
+  on('mark', async () => { await markSent(p, 'Marked as sent', ''); toast('Marked as sent'); });
+  on('pdf', async ev => { const b = ev.currentTarget; b.disabled = true;
+    try { const blob = await payslipPDF(p), downloads = await claude.use('downloads'); await downloads.save({ filename: payslipFile(p), data: blob }); toast('Saved. It opens with the employee’s ID number.'); }
+    catch (err) { toast(err && err.code === 'declined' ? 'Download cancelled.' : (err && err.message) || 'The PDF couldn’t be made.'); } b.disabled = false; });
+  on('delete', () => openModal(dlg('Delete draft payslip', `<p class="lead">Delete this draft for <b>${esc(empName(p.emp || {}))}</b> (${esc(periodLabel(p))})? This can’t be undone.</p>`,
+    '<button class="btn ghost" data-close>Cancel</button><button class="btn danger" data-really>Delete</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
+      try { await db.collection('payslips').doc(p.id).delete(); closeModal(); toast('Draft deleted'); go('payroll'); } catch { toast('Not deleted. Check your connection.'); } })));
+  on('undo', () => openModal(dlg('Change this payslip', `<p class="lead">Turn ${esc(psRef(p))} back into a draft so you can change it?</p><p class="sub">It keeps its number.${(p.sent || []).length ? ' It was already sent, so send the corrected one again and tell the employee.' : ''}</p>`,
+    '<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-really>Make it a draft</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
+      try { await db.collection('payslips').doc(p.id).update({ status: 'Draft', history: psHist(p, `Opened for changes by ${ME.name}`), updatedAt: new Date().toISOString(), updatedBy: ME.name }); closeModal(); toast('It’s a draft again'); } catch { toast('Not changed. Check your connection.'); } })));
+}
+async function finishPayslip(p) {
+  const e = state.employees.find(x => x.id === p.employeeId) || p.emp || {};
+  if (payCalc(p, e).gross <= 0) { toast('Add the pay for this period first.'); return; }
+  const now = new Date().toISOString(), number = p.number || nextPayslipNo();
+  try { await db.collection('payslips').doc(p.id).update(JSON.parse(JSON.stringify({ status: 'Final', number, finalAt: now, finalBy: ME.name, emp: empSnap(e), history: psHist(p, `Finished by ${ME.name}`), updatedAt: now, updatedBy: ME.name }))); toast(`PS-${String(number).padStart(4, '0')} is ready to send`); }
+  catch { toast('Not saved. Check your connection and try again.'); }
+}
+
 async function markSent(p, how, to) {
   const rec = { at: new Date().toISOString(), how, to: to || '', by: ME.name };
-  try { await db.collection('payslips').doc(p.id).update({ status: 'Sent', sent: [...(p.sent || []), rec], updatedAt: rec.at }); } catch {}
+  const title = how === 'Email' ? `Emailed to ${to} by ${ME.name}` : how === 'Shared' ? `Shared with the employee by ${ME.name}` : how === 'Marked as sent' ? `Marked as sent by ${ME.name}` : `Sent from ${ME.name}’s email app${to ? ' to ' + to : ''}`;
+  try { await db.collection('payslips').doc(p.id).update({ status: 'Sent', sent: [...(p.sent || []), rec], history: psHist(p, title), updatedAt: rec.at }); } catch {}
   logActivity('sent', `Payslip ${psRef(p)} sent`, '');
 }
 function sendPayslipDialog(p) {
