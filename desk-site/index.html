@@ -1855,6 +1855,42 @@ button.un-i{cursor:pointer}button.un-i:hover{border-color:#c9d8f8;box-shadow:0 8
 .catpick3 button[aria-pressed=true] .cp-ok{opacity:1;transform:none}
 @media (max-width:520px){.catpick3{grid-template-columns:repeat(2,minmax(0,1fr))}.catpick3 button{flex-direction:row;justify-content:flex-start;min-height:60px;padding:10px 12px;text-align:left;gap:10px}.catpick3 .cp-ic{width:34px;height:34px;border-radius:10px}}
 @media (max-width:520px){.catpick3 button{padding-right:28px}}
+/* payroll */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+.ptabs{margin:18px 0 12px}
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+@media (max-width:640px){table.lps th:nth-child(3),table.lps td:nth-child(3),table.lps th:nth-child(4),table.lps td:nth-child(4),table.lpe th:nth-child(2),table.lpe td:nth-child(2),table.lpe th:nth-child(4),table.lpe td:nth-child(4){display:none}}
+.pmonth input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--ink2);color:var(--text)}
+table.list tr.faded{opacity:.55}
+.pset{margin-top:14px}.pset h3{margin:0 0 12px}.pset .chk{margin-top:6px}.pset-foot{display:flex;justify-content:flex-end;margin-top:12px}
+.pnotes{margin:0;padding-left:18px;color:var(--muted);line-height:1.55}.pnotes li+li{margin-top:6px}
+.sub.fine{font-size:12.5px;margin:4px 0 8px}.sub.fine.bad{color:#b91c1c}
+.prow,.pline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1.3fr) 110px auto;gap:8px;align-items:center;margin-bottom:8px}
+.pline{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 120px auto}
+.pline:has([data-q]){grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 64px 10px 84px auto}
+.pline .px{color:var(--muted);text-align:center}
+.prow select,.prow input,.pline select,.pline input{font:inherit;font-size:14px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--ink2);color:var(--text)}
+.pline input[data-a],.pline input[data-q],.pline input[data-r],.prow input[data-ramt]{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.prow,.pline,.pline:has([data-q]){grid-template-columns:1fr 1fr}.prow [data-rlabel],.pline [data-l]{grid-column:1/-1}}
+.pper{margin:6px 0 0;font-weight:700}
+.psum{display:grid;gap:6px}.psum>div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.psum>div.sm{font-size:13.5px;color:var(--muted)}.psum>div.mut{border-top:1px dashed var(--line);padding-top:6px}
+.psum>div.big{border-top:1px solid var(--line);padding-top:8px;font-size:18px}.psum>div.big b{color:var(--soft)}
+.psview{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:20px;align-items:start}
+.psview .psside h4{margin:12px 0 6px}.pslog{margin:0;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.5}
+@media (max-width:900px){.psview{grid-template-columns:1fr}}
+.paper .psgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:4px}
+.paper .psgrid th{text-align:left;font:700 9px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#6e768c;padding:7px 8px;border-bottom:1px solid #dce0ea;background:#f6f8fc}
+.paper .psgrid th.r{text-align:right}
+.paper .psgrid td{font:500 11px var(--body);color:#0b0f1e;padding:6px 8px;border-bottom:1px solid #eef1f6;vertical-align:top}
+.paper .psgrid tfoot td{font-weight:700;border-bottom:0;border-top:1px solid #dce0ea}
+.paper .psgrid table.emr{margin-top:14px}.paper .psgrid table.emr td{color:#3a4156}
+.paper.payslip .parties p{margin:2px 0}
+.paper.payslip .pay dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:6px 0 0;font:500 10.5px var(--body)}
+.paper.payslip .pay dt{color:#6e768c}.paper.payslip .pay dd{margin:0;color:#0b0f1e;font-weight:600}
+.paper.payslip .tot .ytdh{font:700 9px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#6e768c;margin-top:12px;padding-top:10px;border-top:1px solid #dce0ea}
+.updbar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;background:var(--ink2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 12px 30px rgba(16,24,48,.18);font-weight:600;max-width:calc(100vw - 32px)}
 </style></head><body>
 
 <header class="appbar">
@@ -1882,6 +1918,7 @@ button.un-i{cursor:pointer}button.un-i:hover{border-color:#c9d8f8;box-shadow:0 8
   <div class="page"><main id="main" aria-busy="true"></main></div>
 </div>
 <div class="toast" id="toast" hidden></div>
+<div class="updbar" id="updbar" role="status" hidden><span>Novyra Desk has been updated.</span><button class="btn small primary" type="button" data-upd-go>Reload</button><button class="btn small ghost" type="button" data-upd-later>Later</button></div>
 <div class="overlay" id="modal" hidden></div>
 <div style="position:fixed;left:-10000px;top:0" aria-hidden="true"><div id="render-host"></div></div>
 
@@ -2373,7 +2410,7 @@ function loginDetailsDialog(title, who, acc, pass, slug) {
 }
 // Novyra's desk keeps Novyra's details until they are saved; every other company starts blank
 const isNovyraAccount = () => !SLUG && !DEMO && (!loginEmail() || isNovyraOwnerLogin());
-const ACCESS = [['quotes', 'Quotes'], ['invoices', 'Invoices and monthly billing'], ['clients', 'Customers'], ['calendar', 'Content calendar'], ['expenses', 'Expenses'], ['prices', 'Price list'], ['settings', 'Settings']];
+const ACCESS = [['quotes', 'Quotes'], ['invoices', 'Invoices and monthly billing'], ['clients', 'Customers'], ['calendar', 'Content calendar'], ['expenses', 'Expenses'], ['prices', 'Price list'], ['settings', 'Settings'], ['payroll', 'Payroll (employees and payslips)']];
 const ROLES = { owner: ['Owner', 'Everything, including team members and settings.'], admin: ['Admin', 'Everything except managing the team.'], staff: ['Staff', 'Only the areas you tick.'], viewer: ['Viewer', 'Can look at the areas you tick, but not change them.'] };
 const can = area => { if (isOwnerLogin() || ME.role === 'owner' || ME.role === 'admin') return area !== 'team' || isOwnerLogin() || ME.role === 'owner'; return !!(ME.access || {})[area]; };
 const AV_COLORS = ['#2f63d6', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#0d9488', '#0284c7', '#0b0f1e'];
@@ -2898,6 +2935,21 @@ function demoSeed() {
   S['settings/bank'] = { bank: 'Example Bank', accountType: 'Business cheque', accountNumber: '1234567890' };
   S['settings/profile'] = { name: 'Amy Fisher', initials: 'AF', title: 'Owner', email: 'amy@greenleafgarden.example', phone: '082 555 0100', color: '#15803d' };
   S['settings/prices'] = { items: DEMO_PRICES.map(p => ({ ...p })) };
+  // payroll: three garden team members and last month's payslips
+  const E = {
+    lindiwe: { firstName: 'Lindiwe', lastName: 'Mokoena', idType: 'id', idNumber: '8804120123085', taxNumber: '0123456789', employeeNo: 'E001', jobTitle: 'Garden team leader', department: 'Garden care', startDate: '2022-03-01', email: 'lindiwe@greenleafgarden.example', phone: '072 555 0123', freq: 'monthly', payBasis: 'salary', salary: 18500, hours: 195, uif: true, medMembers: 2,
+      recurring: [{ type: 'earn', kind: 'travel', label: 'Travel allowance', amount: 1500 }, { type: 'ded', kind: 'pension', label: 'Pension fund', amount: 1110 }, { type: 'ded', kind: 'medical', label: 'Medical aid', amount: 1400 }, { type: 'emr', kind: 'pension', label: 'Pension fund', amount: 1110 }],
+      bank: { bank: 'Example Bank', holder: 'L Mokoena', account: '62001234567', branch: '250655' }, leave: { annual: 6, sick: 27, family: 3, since: d(-60), accrual: '' }, active: true },
+    sipho: { firstName: 'Sipho', lastName: 'Dlamini', idType: 'id', idNumber: '9508235129080', taxNumber: '1234567890', employeeNo: 'E002', jobTitle: 'Gardener', department: 'Garden care', startDate: '2024-06-03', email: 'sipho@greenleafgarden.example', freq: 'monthly', payBasis: 'hourly', hourlyRate: 42.5, hours: 180, uif: true, medMembers: 0, recurring: [],
+      bank: { bank: 'Example Bank', holder: 'S Dlamini', account: '10109876543', branch: '470010' }, leave: { annual: 9, sick: 30, family: 3, since: d(-60), accrual: '' }, active: true },
+    megan: { firstName: 'Megan', lastName: 'Botha', idType: 'id', idNumber: '0102145678086', taxNumber: '', employeeNo: 'E003', jobTitle: 'Office and bookings', department: 'Office', startDate: '2025-02-01', email: 'megan@greenleafgarden.example', freq: 'monthly', payBasis: 'salary', salary: 12500, hours: 160, uif: true, medMembers: 0,
+      recurring: [{ type: 'earn', kind: 'cell', label: 'Cellphone allowance', amount: 350 }], bank: { bank: 'Example Bank', holder: 'M Botha', account: '1020304050', branch: '051001' }, leave: { annual: 4, sick: 28, family: 3, since: d(-60), accrual: '' }, active: true } };
+  Object.entries(E).forEach(([id, e]) => { S['employees/' + id] = { ...e, createdAt: at(-60), updatedAt: at(-60) }; });
+  S['payroll/settings'] = { payeRef: '7012345678', uifRef: 'U012345678', sdl: false, payDay: 25, address: '12 Kloof Street, Gardens, Cape Town, 8001' };
+  const lm = (() => { const x = new Date(t + 'T00:00:00'); x.setDate(0); return iso(x).slice(0, 7); })();
+  ['lindiwe', 'sipho', 'megan'].forEach((id, i) => { const e = { id, ...E[id] }, ps = draftFor(e, monthEnd(lm));
+    if (id === 'sipho') ps.earnings.push({ kind: 'overtime', label: 'Overtime (1.5×)', qty: 6, rate: 63.75 });
+    S['payslips/ps' + id] = { ...ps, emp: empSnap(e), status: i === 2 ? 'Final' : 'Sent', number: i + 1, sent: i === 2 ? [] : [{ at: at(-5), how: 'Email', to: e.email, by: 'Amy Fisher' }], createdAt: at(-6), updatedAt: at(-5) }; });
   return S;
 }
 function boot() {
@@ -2943,7 +2995,7 @@ function route() {
   if (m) { view.tab = m[1] + 's'; view.open = { kind: m[1], id: m[2] }; }
   else {
     if (h === 'search') { history.replaceState(null, '', '#home'); setTimeout(() => openSearch(), 50); }
-    const SUBS = { home: 'overview', clients: 'clients', prices: 'prices', settings: 'settings', bank: 'settings', search: 'overview', profile: 'profile', plans: 'plans', expenses: 'expenses', calendar: 'calendar', company: 'company', team: 'team', trash: 'trash' };
+    const SUBS = { home: 'overview', clients: 'clients', prices: 'prices', settings: 'settings', bank: 'settings', search: 'overview', profile: 'profile', plans: 'plans', expenses: 'expenses', calendar: 'calendar', company: 'company', team: 'team', trash: 'trash', payroll: 'payroll' };
     const moved = { 'settings-profile': 'profile', 'settings-company': 'company', 'settings-team': 'team', 'settings-deleted': 'home', trash: 'home' };
     if (moved[h]) { history.replaceState(null, '', '#' + moved[h]); return route(); }
     const sm = h.match(/^settings-([a-z]+)$/);
@@ -3080,7 +3132,7 @@ const SUB_ICONS = {
   prices: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>' };
 function portalHTML() {
-  return ({ overview: homeHTML, clients: clientsHTML, prices: pricesHTML, settings: settingsHTML, profile: profilePageHTML, company: companyPageHTML, team: teamPageHTML, search: searchHTML, plans: plansHTML, expenses: expensesHTML, calendar: calendarHTML }[view.sub || 'overview'])();
+  return ({ overview: homeHTML, clients: clientsHTML, prices: pricesHTML, settings: settingsHTML, profile: profilePageHTML, company: companyPageHTML, team: teamPageHTML, search: searchHTML, plans: plansHTML, expenses: expensesHTML, calendar: calendarHTML, payroll: payrollHTML }[view.sub || 'overview'])();
 }
 const SIDE_ICONS = { ...SUB_ICONS,
   profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
@@ -3105,14 +3157,15 @@ const SIDE_ICONS = { ...SUB_ICONS,
   team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
   activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>' };
+SIDE_ICONS.payroll = '<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6.5 9.5v6M17.5 9.5v6M7 3.5h10"/>';
 const sicon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SIDE_ICONS[k]}</svg>`;
 const MENU = [
   { k: 'sales', l: 'Sales', items: [['clients', 'clients', 'Customers'], ['quotes', 'quotes', 'Quotes'], ['prices', 'prices', 'Price list']] },
   { k: 'money', l: 'Finances', items: [['invoices', 'invoices', 'Invoices'], ['plans', 'plans', 'Monthly billing'], ['expenses', 'expenses', 'Expenses']] },
   { k: 'marketing', l: 'Marketing', items: [['calendar', 'calendar', 'Content calendar']] },
-  { k: 'business', l: 'Business', items: [['company', 'company', 'Business info'], ['team', 'team', 'Team']] }];
+  { k: 'business', l: 'Business', items: [['company', 'company', 'Business info'], ['team', 'team', 'Team'], ['payroll', 'payroll', 'Payroll']] }];
 const MENU_V = 2;
-const AREA_OF = { quotes: 'quotes', invoices: 'invoices', plans: 'invoices', clients: 'clients', calendar: 'calendar', expenses: 'expenses', prices: 'prices', settings: 'settings', company: 'settings', team: 'team', activity: 'team', trash: 'settings' };
+const AREA_OF = { quotes: 'quotes', invoices: 'invoices', plans: 'invoices', clients: 'clients', calendar: 'calendar', expenses: 'expenses', prices: 'prices', settings: 'settings', company: 'settings', team: 'team', activity: 'team', trash: 'settings', payroll: 'payroll' };
 const menuKey = () => (loginEmail() || 'owner').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 function menuGroups() {
   const m = state.menu || {}, hidden = new Set(m.hidden || []);
@@ -3625,7 +3678,7 @@ function expenseDialog(e) {
       closeModal(); toast(isNew ? 'Expense added' : 'Expense updated'); });
   });
 }
-const MAIL_SCRIPT = "/**\n * Novyra Mail – the free email service behind Novyra Desk. It runs in your own Google account and sends from your Gmail.\n *\n * Setup (about 5 minutes):\n *  1. In Novyra Desk go to Settings > Email and press \"Copy the script\". That copy already holds your secret key.\n *  2. Open script.google.com (signed in to the Gmail you send from) > New project. Name it \"Novyra Mail\".\n *     Select everything in the editor, paste, and press Save (the disk icon).\n *  3. In the toolbar choose the function \"setup\" and press Run. Google asks for permission: Review permissions >\n *     choose your account > Advanced > Go to Novyra Mail (unsafe) > Allow. (It says \"unsafe\" only because it's your own script.)\n *  4. Deploy > New deployment > the gear next to \"Select type\" > Web app. Execute as: Me. Who has access: Anyone. Deploy.\n *  5. Copy the Web app URL (it ends in /exec), paste it into Novyra Desk > Settings > Email, press Save, then \"Send a test email\".\n * After changing this file later: Deploy > Manage deployments > pencil > Version: New version > Deploy.\n */\nconst SECRET_KEY = '{{SECRET}}';      // filled in by Novyra Desk when you press \"Copy the script\"\nconst NOTIFY_TO = '{{NOTIFY_TO}}';    // where acceptance emails go\nconst DESK_URL = '{{DESK_URL}}';    // this desk's address, filled in by Novyra Desk\nconst PROJECT = 'novyra-studio';\nconst API_KEY = 'AIzaSyBaFNF3r8iehEU00BRO0XKnal0THv9pXs4'; // public web key, only reads client links\nconst P = () => PropertiesService.getScriptProperties();\nconst SECRET = () => P().getProperty('SECRET') || SECRET_KEY;\nconst TO = () => P().getProperty('NOTIFY_TO') || NOTIFY_TO;\n\nfunction doPost(e) {\n  let body = {};\n  try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) { return out({ ok: false, error: 'Bad request' }); }\n  try { return out(handle(body)); } catch (err) { return out({ ok: false, error: String(err && err.message || err) }); }\n}\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n\nfunction handle(b) {\n  // the client page reports an acceptance; we check it against the database ourselves\n  if (/\\{\\{/.test(SECRET())) return { ok: false, error: 'This script has no key yet. Copy it again from Novyra Desk > Settings > Email and paste it in.' };\n  if (b.action === 'clientAccepted') return clientAccepted(String(b.share || ''));\n  if (!b.secret || b.secret !== SECRET()) return { ok: false, error: 'Wrong secret key. Copy the script again from Novyra Desk > Settings > Email and paste it in.' };\n  switch (b.action) {\n    case 'ping': return { ok: true, quota: MailApp.getRemainingDailyQuota() };\n    case 'notify': return notify(b.key, b.to || TO(), b.subject, b.text);\n  }\n  return { ok: false, error: 'Unknown action' };\n}\n\n/* ---------- acceptance emails (never sent twice) ---------- */\nfunction notify(key, to, subject, text) {\n  const lock = LockService.getScriptLock(); lock.waitLock(20000);\n  try {\n    const k = 'sent:' + key;\n    if (key && !String(key).startsWith('test-') && P().getProperty(k)) return { ok: true, duplicate: true, quota: MailApp.getRemainingDailyQuota() };\n    GmailApp.sendEmail(to, subject, text, { name: 'Novyra Desk' });\n    if (key) P().setProperty(k, new Date().toISOString());\n    return { ok: true, quota: MailApp.getRemainingDailyQuota() };\n  } finally { lock.releaseLock(); }\n}\nfunction clientAccepted(share) {\n  if (!/^[A-Za-z0-9_-]{16,}$/.test(share)) return { ok: false, error: 'Bad link' };\n  const r = UrlFetchApp.fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/shares/${share}?key=${API_KEY}`, { muteHttpExceptions: true });\n  if (r.getResponseCode() !== 200) return { ok: false, error: 'Link not found' };\n  const f = JSON.parse(r.getContentText()).fields || {}, v = x => x ? (x.stringValue != null ? x.stringValue : x.integerValue != null ? Number(x.integerValue) : x.doubleValue != null ? x.doubleValue : null) : null;\n  if (v(f.status) !== 'Accepted' || !f.response || !f.response.mapValue) return { ok: false, error: 'Not accepted' };\n  const resp = f.response.mapValue.fields || {}, name = v(resp.name) || 'The client', business = v(f.business) || '', title = v(f.title) || '';\n  const key = `${v(f.quoteId)}:${v(f.rev) || 1}`;\n  const subject = `Quote ${v(f.ref)}${title ? ' – ' + title : ''} has been accepted by ${name}${business ? ' (' + business + ')' : ''}`;\n  const when = v(resp.at) ? Utilities.formatDate(new Date(v(resp.at)), 'Africa/Johannesburg', \"d MMMM yyyy, HH:mm\") : '';\n  const text = [`${v(f.ref)}${title ? ' – ' + title : ''} has been accepted online.`, '', `Accepted by: ${name}`, `Company: ${business || '—'}`, `Date and time: ${when}`,\n    `Quote total: R ${Number(v(f.total) || 0).toFixed(2)}`, v(resp.note) ? `Their note: ${v(resp.note)}` : '', '', `Open it in Novyra Desk: ${DESK_URL}#quote-${v(f.quoteId)}`].filter(x => x !== null).join('\\n');\n  return notify(key, TO(), subject, text);\n}\n\n/* ---------- run once from the editor so Google asks for permission ---------- */\nfunction setup() {\n  UrlFetchApp.fetch('https://novyradesk.com/', { muteHttpExceptions: true });\n  Logger.log('Ready. Emails left today: ' + MailApp.getRemainingDailyQuota());\n}\n";
+const MAIL_SCRIPT = "/**\n * Novyra Mail – the free email service behind Novyra Desk. It runs in your own Google account and sends from your Gmail.\n *\n * Setup (about 5 minutes):\n *  1. In Novyra Desk go to Settings > Email and press \"Copy the script\". That copy already holds your secret key.\n *  2. Open script.google.com (signed in to the Gmail you send from) > New project. Name it \"Novyra Mail\".\n *     Select everything in the editor, paste, and press Save (the disk icon).\n *  3. In the toolbar choose the function \"setup\" and press Run. Google asks for permission: Review permissions >\n *     choose your account > Advanced > Go to Novyra Mail (unsafe) > Allow. (It says \"unsafe\" only because it's your own script.)\n *  4. Deploy > New deployment > the gear next to \"Select type\" > Web app. Execute as: Me. Who has access: Anyone. Deploy.\n *  5. Copy the Web app URL (it ends in /exec), paste it into Novyra Desk > Settings > Email, press Save, then \"Send a test email\".\n * After changing this file later: Deploy > Manage deployments > pencil > Version: New version > Deploy.\n */\nconst SECRET_KEY = '{{SECRET}}';      // filled in by Novyra Desk when you press \"Copy the script\"\nconst NOTIFY_TO = '{{NOTIFY_TO}}';    // where acceptance emails go\nconst DESK_URL = '{{DESK_URL}}';    // this desk's address, filled in by Novyra Desk\nconst PROJECT = 'novyra-studio';\nconst API_KEY = 'AIzaSyBaFNF3r8iehEU00BRO0XKnal0THv9pXs4'; // public web key, only reads client links\nconst P = () => PropertiesService.getScriptProperties();\nconst SECRET = () => P().getProperty('SECRET') || SECRET_KEY;\nconst TO = () => P().getProperty('NOTIFY_TO') || NOTIFY_TO;\n\nfunction doPost(e) {\n  let body = {};\n  try { body = JSON.parse(e.postData.contents || '{}'); } catch (err) { return out({ ok: false, error: 'Bad request' }); }\n  try { return out(handle(body)); } catch (err) { return out({ ok: false, error: String(err && err.message || err) }); }\n}\nfunction out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }\n\nfunction handle(b) {\n  // the client page reports an acceptance; we check it against the database ourselves\n  if (/\\{\\{/.test(SECRET())) return { ok: false, error: 'This script has no key yet. Copy it again from Novyra Desk > Settings > Email and paste it in.' };\n  if (b.action === 'clientAccepted') return clientAccepted(String(b.share || ''));\n  if (!b.secret || b.secret !== SECRET()) return { ok: false, error: 'Wrong secret key. Copy the script again from Novyra Desk > Settings > Email and paste it in.' };\n  switch (b.action) {\n    case 'ping': return { ok: true, quota: MailApp.getRemainingDailyQuota() };\n    case 'notify': return notify(b.key, b.to || TO(), b.subject, b.text);\n    case 'payslip': return payslip(b);\n  }\n  return { ok: false, error: 'Unknown action' };\n}\n\n/* ---------- acceptance emails (never sent twice) ---------- */\nfunction notify(key, to, subject, text) {\n  const lock = LockService.getScriptLock(); lock.waitLock(20000);\n  try {\n    const k = 'sent:' + key;\n    if (key && !String(key).startsWith('test-') && P().getProperty(k)) return { ok: true, duplicate: true, quota: MailApp.getRemainingDailyQuota() };\n    GmailApp.sendEmail(to, subject, text, { name: 'Novyra Desk' });\n    if (key) P().setProperty(k, new Date().toISOString());\n    return { ok: true, quota: MailApp.getRemainingDailyQuota() };\n  } finally { lock.releaseLock(); }\n}\n/* ---------- payslips: one employee at a time, with the locked PDF attached ---------- */\nfunction payslip(b) {\n  const to = String(b.to || '').trim();\n  if (!/^[^\\s@,;]+@[^\\s@,;]+\\.[^\\s@,;]+$/.test(to)) return { ok: false, error: 'The employee’s email address isn’t valid' };\n  if (!b.pdf || String(b.pdf).length > 15000000) return { ok: false, error: 'The payslip PDF is missing or too big' };\n  const name = String(b.filename || 'Payslip.pdf').replace(/[\\\\/:*?\"<>|]/g, '').slice(0, 150);\n  const pdf = Utilities.newBlob(Utilities.base64Decode(String(b.pdf)), 'application/pdf', /\\.pdf$/i.test(name) ? name : name + '.pdf');\n  GmailApp.sendEmail(to, String(b.subject || 'Your payslip').slice(0, 250), String(b.text || ''), { name: String(b.from || 'Novyra Desk').slice(0, 80), attachments: [pdf] });\n  return { ok: true, quota: MailApp.getRemainingDailyQuota() };\n}\nfunction clientAccepted(share) {\n  if (!/^[A-Za-z0-9_-]{16,}$/.test(share)) return { ok: false, error: 'Bad link' };\n  const r = UrlFetchApp.fetch(`https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents/shares/${share}?key=${API_KEY}`, { muteHttpExceptions: true });\n  if (r.getResponseCode() !== 200) return { ok: false, error: 'Link not found' };\n  const f = JSON.parse(r.getContentText()).fields || {}, v = x => x ? (x.stringValue != null ? x.stringValue : x.integerValue != null ? Number(x.integerValue) : x.doubleValue != null ? x.doubleValue : null) : null;\n  if (v(f.status) !== 'Accepted' || !f.response || !f.response.mapValue) return { ok: false, error: 'Not accepted' };\n  const resp = f.response.mapValue.fields || {}, name = v(resp.name) || 'The client', business = v(f.business) || '', title = v(f.title) || '';\n  const key = `${v(f.quoteId)}:${v(f.rev) || 1}`;\n  const subject = `Quote ${v(f.ref)}${title ? ' – ' + title : ''} has been accepted by ${name}${business ? ' (' + business + ')' : ''}`;\n  const when = v(resp.at) ? Utilities.formatDate(new Date(v(resp.at)), 'Africa/Johannesburg', \"d MMMM yyyy, HH:mm\") : '';\n  const text = [`${v(f.ref)}${title ? ' – ' + title : ''} has been accepted online.`, '', `Accepted by: ${name}`, `Company: ${business || '—'}`, `Date and time: ${when}`,\n    `Quote total: R ${Number(v(f.total) || 0).toFixed(2)}`, v(resp.note) ? `Their note: ${v(resp.note)}` : '', '', `Open it in Novyra Desk: ${DESK_URL}#quote-${v(f.quoteId)}`].filter(x => x !== null).join('\\n');\n  return notify(key, TO(), subject, text);\n}\n\n/* ---------- run once from the editor so Google asks for permission ---------- */\nfunction setup() {\n  UrlFetchApp.fetch('https://novyradesk.com/', { muteHttpExceptions: true });\n  Logger.log('Ready. Emails left today: ' + MailApp.getRemainingDailyQuota());\n}\n";
 function activityHTML(n) {
   const list = state.activity.slice(0, n);
   if (!list.length) return '<p class="sub" style="margin:0">Nothing yet. New activity is listed from now on.</p>';
@@ -3995,6 +4048,7 @@ function setTeamHTML() {
   return `<div class="tm-grid">${owner}${us.map(card).join('')}${invite}</div>${roles}`;
 }
 function bindList(main) {
+  if (view.sub === 'payroll') bindPayroll(main);
   $$('[data-open]', main).forEach(tr => { const open = () => go(tr.dataset.open); tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
   $$('[data-filter]', main).forEach(b => b.addEventListener('click', () => { view.filter = b.dataset.filter; view.limit = PAGE; render(); }));
   $$('[data-more]', main).forEach(b => b.addEventListener('click', () => { view.limit = (view.limit === 'all' ? 0 : (view.limit || PAGE)) + PAGE; render(); }));
@@ -4228,7 +4282,7 @@ async function backup() {
   const downloads = await claude.use('downloads');
   if (!downloads) { toast('Downloads aren’t available in this view.'); return; }
   const strip = a => a.map(({ id, ...d }) => ({ id, ...d }));
-  const data = { app: 'Novyra Quotes & Invoices', made: new Date().toISOString(), clients: strip(state.clients), quotes: strip(state.quotes), invoices: strip(state.invoices), prices: state.prices, bank: state.bank, profile: state.profile, business: state.biz, plans: strip(state.plans), expenses: strip(state.expenses), calendar: strip(state.calendar), users: strip(state.users), trash: strip(state.trash) };
+  const data = { app: 'Novyra Quotes & Invoices', made: new Date().toISOString(), clients: strip(state.clients), quotes: strip(state.quotes), invoices: strip(state.invoices), prices: state.prices, bank: state.bank, profile: state.profile, business: state.biz, plans: strip(state.plans), expenses: strip(state.expenses), calendar: strip(state.calendar), users: strip(state.users), trash: strip(state.trash), ...(state.payOn && can('payroll') ? { employees: strip(state.employees || []), payslips: strip(state.payslips || []), payroll: state.payset } : {}) };
   const name = `${fileSafe(BN())} Backup ${todayIso()}.json`;
   try {
     await downloads.save({ filename: name, data: new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }) });
@@ -4240,16 +4294,16 @@ async function restoreDialog(file) {
   let data; try { data = JSON.parse(await file.text()); } catch { toast('That file isn’t a Novyra Desk backup.'); return; }
   if (!data || data.app !== 'Novyra Quotes & Invoices') { toast('That file isn’t a Novyra Desk backup.'); return; }
   const missing = (arr, have) => (arr || []).filter(x => x && x.id && !have.some(h => h.id === x.id));
-  const add = { clients: missing(data.clients, state.clients), quotes: missing(data.quotes, state.quotes), invoices: missing(data.invoices, state.invoices), plans: missing(data.plans, state.plans), expenses: missing(data.expenses, state.expenses) };
+  const add = { clients: missing(data.clients, state.clients), quotes: missing(data.quotes, state.quotes), invoices: missing(data.invoices, state.invoices), plans: missing(data.plans, state.plans), expenses: missing(data.expenses, state.expenses), ...(state.payOn && can('payroll') ? { employees: missing(data.employees, state.employees || []), payslips: missing(data.payslips, state.payslips || []) } : {}) };
   const extra = [];
   if (!state.prices && data.prices && Array.isArray(data.prices.items)) extra.push(['settings/prices', data.prices, 'your price list']);
   if (!state.bank && data.bank && data.bank.accountNumber) extra.push(['settings/bank', data.bank, 'your payment details']);
   if (!state.profile && data.profile && data.profile.name) extra.push(['settings/profile', data.profile, 'your details']);
   // business info: put back unless it has been edited since this desk was emptied (a fresh desk only has the starting details)
   if (data.business && data.business.name && (!state.biz || !state.biz.updatedAt)) extra.push(['settings/business', { ...data.business, updatedAt: new Date().toISOString() }, 'your business info']);
-  const n = add.clients.length + add.quotes.length + add.invoices.length + add.plans.length + add.expenses.length + extra.length;
+  const n = Object.values(add).reduce((a, l) => a + l.length, 0) + extra.length;
   openModal(dlg('Restore from backup', `<p class="lead">Backup made <b>${esc(fmtWhen(data.made))}</b>.</p>
-      ${n ? `<p>This puts back <b>${add.clients.length} customer${add.clients.length === 1 ? '' : 's'}</b>, <b>${add.quotes.length} quote${add.quotes.length === 1 ? '' : 's'}</b> and <b>${add.invoices.length} invoice${add.invoices.length === 1 ? '' : 's'}</b>${(() => { const more = [add.plans.length ? `${add.plans.length} monthly billing plan${add.plans.length === 1 ? '' : 's'}` : '', add.expenses.length ? `${add.expenses.length} expense${add.expenses.length === 1 ? '' : 's'}` : '', ...extra.map(x => x[2])].filter(Boolean); return more.length ? ', plus ' + listAnd(more) : ''; })()} that are missing now.</p><p class="sub">Nothing you have now is changed or replaced; only missing records are added back.</p>`
+      ${n ? `<p>This puts back <b>${add.clients.length} customer${add.clients.length === 1 ? '' : 's'}</b>, <b>${add.quotes.length} quote${add.quotes.length === 1 ? '' : 's'}</b> and <b>${add.invoices.length} invoice${add.invoices.length === 1 ? '' : 's'}</b>${(() => { const more = [add.plans.length ? `${add.plans.length} monthly billing plan${add.plans.length === 1 ? '' : 's'}` : '', (add.employees || []).length ? `${add.employees.length} employee${add.employees.length === 1 ? '' : 's'}` : '', (add.payslips || []).length ? `${add.payslips.length} payslip${add.payslips.length === 1 ? '' : 's'}` : '', add.expenses.length ? `${add.expenses.length} expense${add.expenses.length === 1 ? '' : 's'}` : '', ...extra.map(x => x[2])].filter(Boolean); return more.length ? ', plus ' + listAnd(more) : ''; })()} that are missing now.</p><p class="sub">Nothing you have now is changed or replaced; only missing records are added back.</p>`
         : '<p>Everything in this backup is already in Novyra Desk. Nothing needs restoring.</p>'}`,
     `<button class="btn ghost" data-close>${n ? 'Cancel' : 'Close'}</button>${n ? '<button class="btn primary" data-do-restore>Restore missing records</button>' : ''}`), m => {
     const b = $('[data-do-restore]', m); if (!b) return;
@@ -4961,6 +5015,510 @@ async function confirmAct(cf) {
 }
 
 if (!location.hash) history.replaceState(null, '', '#home');
+/* ---------- payroll: employees and South African payslips ----------
+   Each payslip is made for one employee and one pay period, and sent to that employee by hand.
+   The PDF is locked with the employee's ID (or passport) number. Only people with Payroll access see any of it. */
+// SARS tables by tax year (the year is named after the February it ends in). New years are added here when the Budget is out.
+const TAX_YEARS = {
+  2026: { label: '2025/26', brackets: [[237100, 0.18], [370500, 0.26], [512800, 0.31], [673000, 0.36], [857900, 0.39], [1817000, 0.41], [Infinity, 0.45]],
+    rebates: [17235, 9444, 3145], med: [364, 364, 246], retCap: 350000 },
+  2027: { label: '2026/27', brackets: [[245100, 0.18], [383100, 0.26], [530200, 0.31], [695800, 0.36], [887000, 0.39], [1878600, 0.41], [Infinity, 0.45]],
+    rebates: [17820, 9765, 3249], med: [376, 376, 254], retCap: 430000 }
+};
+const UIF_CAP_MONTH = 17712, UIF_RATE = 0.01, SDL_RATE = 0.01;
+const PAY_FREQ = { monthly: ['Monthly', 12], fortnightly: ['Every two weeks', 26], weekly: ['Weekly', 52] };
+const EARN_KINDS = [['basic', 'Basic salary'], ['hours', 'Normal hours'], ['overtime', 'Overtime (1.5×)'], ['sunday', 'Sunday work (2×)'], ['holiday', 'Public holiday (2×)'], ['commission', 'Commission'],
+  ['bonus', 'Bonus or 13th cheque'], ['leavepay', 'Leave pay'], ['backpay', 'Back pay'], ['allowance', 'Allowance (taxable)'], ['travel', 'Travel allowance'], ['cell', 'Cellphone allowance'],
+  ['reimburse', 'Reimbursement (not taxed)'], ['other', 'Other earning']];
+const DED_KINDS = [['pension', 'Pension fund'], ['provident', 'Provident fund'], ['ra', 'Retirement annuity'], ['medical', 'Medical aid'], ['union', 'Union fees'], ['loan', 'Loan repayment'],
+  ['advance', 'Salary advance'], ['garnishee', 'Garnishee order'], ['purchase', 'Staff purchases'], ['other', 'Other deduction']];
+const RETIRE_KINDS = ['pension', 'provident', 'ra'];
+const earnLabel = k => (EARN_KINDS.find(x => x[0] === k) || [k, 'Earning'])[1];
+const dedLabel = k => (DED_KINDS.find(x => x[0] === k) || [k, 'Deduction'])[1];
+const PAY_EARN_RATE = { overtime: 1.5, sunday: 2, holiday: 2 };
+
+// the tax year a payment falls in (SARS taxes pay in the year it is paid)
+const taxYearOf = d => { const [y, m] = String(d || todayIso()).split('-').map(Number); return m >= 3 ? y + 1 : y; };
+const tablesFor = y => { const keys = Object.keys(TAX_YEARS).map(Number).sort((a, b) => a - b); const k = keys.includes(y) ? y : y > keys[keys.length - 1] ? keys[keys.length - 1] : keys[0]; return { ...TAX_YEARS[k], year: k, exact: k === y }; };
+const taxOn = (annual, T) => { let tax = 0, lo = 0; for (const [hi, rate] of T.brackets) { if (annual <= lo) break; tax += (Math.min(annual, hi) - lo) * rate; lo = hi; } return tax; };
+// SA ID numbers: 13 digits, YYMMDD first, with a check digit (Luhn)
+const idOk = id => { const s = String(id || '').replace(/\s/g, ''); if (!/^\d{13}$/.test(s)) return false; let sum = 0;
+  for (let i = 0; i < 13; i++) { let d = +s[12 - i]; if (i % 2) { d *= 2; if (d > 9) d -= 9; } sum += d; } return sum % 10 === 0; };
+const dobFromId = id => { const s = String(id || '').replace(/\s/g, ''); if (!/^\d{6}/.test(s)) return ''; const yy = +s.slice(0, 2), now = new Date().getFullYear() % 100;
+  const y = (yy > now ? 1900 : 2000) + yy, m = s.slice(2, 4), d = s.slice(4, 6); return +m >= 1 && +m <= 12 && +d >= 1 && +d <= 31 ? `${y}-${m}-${d}` : ''; };
+const ageAt = (dob, on) => { if (!dob) return 30; const [y, m, d] = dob.split('-').map(Number), [Y, M, D] = on.split('-').map(Number); return Y - y - ((M < m || (M === m && D < d)) ? 1 : 0); };
+const empDob = e => e.dob || (e.idType !== 'passport' ? dobFromId(e.idNumber) : '');
+const empName = e => [e.firstName, e.lastName].filter(Boolean).join(' ').trim() || 'Employee';
+const pwOf = e => String((e && e.idNumber) || '').replace(/\s/g, '');
+const maskAcc = a => { const s = String(a || '').replace(/\s/g, ''); return s.length > 4 ? '•••• ' + s.slice(-4) : s; };
+const psRef = p => p.number ? `PS-${String(p.number).padStart(4, '0')}` : 'Draft payslip';
+const freqOf = p => PAY_FREQ[p.freq] ? p.freq : 'monthly';
+const periodsOf = p => PAY_FREQ[freqOf(p)][1];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const periodLabel = p => { if (freqOf(p) === 'monthly' && p.periodStart) { const [y, m] = p.periodStart.split('-').map(Number); return `${MONTHS[m - 1]} ${y}`; } return `${fmtDate(p.periodStart)} to ${fmtDate(p.periodEnd)}`; };
+const monthEnd = ym => { const [y, m] = ym.split('-').map(Number); return iso(new Date(y, m, 0)); };
+const paySet = () => state.payset || {};
+
+// works out a payslip: gross, the taxable amount, PAYE, UIF, SDL and net pay
+function payCalc(p, emp) {
+  const e = emp || {}, P = periodsOf(p), ty = taxYearOf(p.payDate || p.periodEnd), T = tablesFor(ty);
+  const earn = (p.earnings || []).map(x => ({ ...x, amount: r2(x.qty != null && x.rate != null && x.qty !== '' && x.rate !== '' ? (Number(x.qty) || 0) * (Number(x.rate) || 0) : Number(x.amount) || 0) }));
+  const ded = (p.deductions || []).map(x => ({ ...x, amount: r2(Number(x.amount) || 0) }));
+  const emr = (p.employer || []).map(x => ({ ...x, amount: r2(Number(x.amount) || 0) }));
+  const sum = a => r2(a.reduce((s, x) => s + x.amount, 0));
+  const gross = sum(earn);
+  const taxed = x => x.kind === 'reimburse' ? 0 : x.kind === 'travel' ? x.amount * 0.8 : x.taxFree ? 0 : x.amount;
+  const once = earn.filter(x => x.kind === 'bonus'), regular = earn.filter(x => x.kind !== 'bonus');
+  // employer pension, provident and medical aid contributions are taxable fringe benefits for the employee
+  const fringeRet = sum(emr.filter(x => RETIRE_KINDS.includes(x.kind))), fringeMed = sum(emr.filter(x => x.kind === 'medical'));
+  const regTaxable = r2(regular.reduce((s, x) => s + taxed(x), 0) + fringeRet + fringeMed), onceTaxable = r2(once.reduce((s, x) => s + taxed(x), 0));
+  const retire = r2(ded.filter(x => RETIRE_KINDS.includes(x.kind)).reduce((s, x) => s + x.amount, 0) + fringeRet);
+  const retireCap = Math.min(retire, 0.275 * regTaxable, T.retCap / P);
+  const age = ageAt(empDob(e), `${ty}-02-28`);
+  const rebate = T.rebates[0] + (age >= 65 ? T.rebates[1] : 0) + (age >= 75 ? T.rebates[2] : 0);
+  const members = Math.max(0, Math.floor(Number(e.medMembers) || 0));
+  const medMonth = members ? T.med[0] + (members > 1 ? T.med[1] : 0) + Math.max(0, members - 2) * T.med[2] : 0;
+  const annual = Math.max(0, (regTaxable - retireCap) * P);
+  const taxYear = Math.max(0, taxOn(annual, T) - rebate);
+  let payeReg = Math.max(0, taxYear / P - medMonth * 12 / P);
+  // a bonus is taxed as a once-off amount: the extra tax it adds to a full year's pay
+  const payeOnce = onceTaxable ? Math.max(0, taxOn(annual + onceTaxable, T) - taxOn(annual, T)) : 0;
+  let paye = r2(payeReg + payeOnce);
+  const payeAuto = paye;
+  if (p.payeManual && p.payeOverride !== '' && p.payeOverride != null) paye = r2(Number(p.payeOverride) || 0);
+  // UIF: 1% from the employee and 1% from the employer, on pay up to the monthly limit (commission is left out)
+  const uifBase = earn.filter(x => !['commission', 'reimburse'].includes(x.kind) && !x.taxFree).reduce((s, x) => s + x.amount, 0);
+  const uifCap = UIF_CAP_MONTH * 12 / P, uifOn = e.uif !== false;
+  const uif = uifOn ? r2(Math.min(uifBase, uifCap) * UIF_RATE) : 0;
+  const sdlBase = earn.filter(x => x.kind !== 'reimburse' && !x.taxFree).reduce((s, x) => s + x.amount, 0);
+  const sdl = paySet().sdl ? r2(sdlBase * SDL_RATE) : 0;
+  const allDed = [{ kind: 'paye', label: 'PAYE (income tax)', amount: paye }, ...(uifOn ? [{ kind: 'uif', label: 'UIF', amount: uif }] : []), ...ded];
+  const allEmr = [...(uifOn ? [{ kind: 'uif', label: 'UIF (employer)', amount: uif }] : []), ...(sdl ? [{ kind: 'sdl', label: 'Skills Development Levy (SDL)', amount: sdl }] : []), ...emr];
+  const totalDed = r2(allDed.reduce((s, x) => s + x.amount, 0)), net = r2(gross - totalDed);
+  return { earn, ded: allDed, emr: allEmr, gross, taxable: r2(regTaxable + onceTaxable), retireCap: r2(retireCap), paye, payeAuto, uif, sdl, totalDed, net, cost: r2(gross + allEmr.reduce((s, x) => s + x.amount, 0)),
+    T, ty, age, rebate, medCredit: r2(medMonth * 12 / P), annual: r2(annual), fringe: r2(fringeRet + fringeMed) };
+}
+// year-to-date totals: this payslip plus the employee's other final payslips paid earlier in the same tax year
+function payYtd(p) {
+  const ty = taxYearOf(p.payDate || p.periodEnd), emp = state.employees.find(e => e.id === p.employeeId) || p.emp || {};
+  const same = state.payslips.filter(x => x.id !== p.id && x.employeeId === p.employeeId && x.status !== 'Draft' && taxYearOf(x.payDate || x.periodEnd) === ty && (x.payDate || x.periodEnd) <= (p.payDate || p.periodEnd));
+  const t = { gross: 0, taxable: 0, paye: 0, uif: 0, net: 0 };
+  [...same, p].forEach(x => { const c = payCalc(x, x.id === p.id ? emp : (x.emp || emp)); t.gross += c.gross; t.taxable += c.taxable; t.paye += c.paye; t.uif += c.uif; t.net += c.net; });
+  Object.keys(t).forEach(k => t[k] = r2(t[k])); return t;
+}
+// leave balances after this payslip: opening balance + days earned per period − days taken on final payslips up to it
+function leaveAfter(p) {
+  const emp = state.employees.find(e => e.id === p.employeeId) || p.emp || {}, L = emp.leave || {}, since = L.since || emp.startDate || '0000';
+  const upto = state.payslips.filter(x => x.employeeId === p.employeeId && x.id !== p.id && x.status !== 'Draft' && (x.periodEnd || '') >= since && (x.periodEnd || '') <= (p.periodEnd || '')).concat([p]);
+  const taken = k => upto.reduce((s, x) => s + (Number((x.leave || {})[k]) || 0), 0);
+  const accrue = Number(L.accrual != null && L.accrual !== '' ? L.accrual : freqOf(emp) === 'monthly' ? 1.25 : freqOf(emp) === 'fortnightly' ? 0.58 : 0.29) || 0;
+  return { annual: r2((Number(L.annual) || 0) + accrue * upto.length - taken('annual')), sick: r2((Number(L.sick) || 0) - taken('sick')), family: r2((Number(L.family) || 0) - taken('family')),
+    takenAnnual: Number((p.leave || {}).annual) || 0, takenSick: Number((p.leave || {}).sick) || 0, takenFamily: Number((p.leave || {}).family) || 0 };
+}
+
+/* ---- loading: payroll records load only for people allowed to see them ---- */
+function ensurePayroll() {
+  if (state.payOn || !db || !can('payroll')) return; state.payOn = true;
+  state.employees = state.employees || []; state.payslips = state.payslips || [];
+  const quiet = k => e => { console.warn('payroll', k, e && e.code); state.payErr = true; if (view.sub === 'payroll') render(); };
+  db.collection('employees').onSnapshot(s => { state.employees = s.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => empName(a).localeCompare(empName(b), 'en', { sensitivity: 'base' })); state.payLoaded = (state.payLoaded || 0) | 1; if (view.sub === 'payroll') render(); }, quiet('employees'));
+  db.collection('payslips').onSnapshot(s => { state.payslips = s.docs.map(x => ({ id: x.id, ...x.data() })); state.payLoaded = (state.payLoaded || 0) | 2; if (view.sub === 'payroll') render(); }, quiet('payslips'));
+  db.doc('payroll/settings').onSnapshot(s => { state.payset = s.exists ? s.data() : null; state.payLoaded = (state.payLoaded || 0) | 4; if (view.sub === 'payroll') render(); }, quiet('settings'));
+}
+
+/* ---- the Payroll page ---- */
+function payrollHTML() {
+  if (!can('payroll')) return `<div class="notice">You don’t have access to Payroll. Ask the owner to give it to you.</div>`;
+  ensurePayroll();
+  if (state.payErr) return `<div class="notice bad">Payroll couldn’t be opened. Reload the page, or ask the owner to check your access.</div>`;
+  if ((state.payLoaded || 0) !== 7) return `<div class="notice">Loading payroll…</div>`;
+  const tab = view.ptab || 'payslips', act = state.employees.filter(e => e.active !== false);
+  const cur = todayIso().slice(0, 7), months = state.payslips.map(p => (p.payDate || p.periodEnd || '').slice(0, 7)).filter(Boolean).sort();
+  const month = view.pmonth || (months.includes(cur) || !months.length ? cur : months[months.length - 1]);
+  const inMonth = state.payslips.filter(p => (p.payDate || p.periodEnd || '').slice(0, 7) === month);
+  const fin = inMonth.filter(p => p.status !== 'Draft');
+  const tot = fin.reduce((a, p) => { const c = payCalc(p, p.emp); a.gross += c.gross; a.net += c.net; a.sars += c.paye + c.uif * 2 + c.sdl; return a; }, { gross: 0, net: 0, sars: 0 });
+  const [yy, mm] = month.split('-').map(Number);
+  const strip = `<section class="strip three" aria-label="Summary"><div class="stat"><span class="label">Employees</span><b class="num">${act.length}</b><span class="sub">${state.employees.length - act.length ? `${state.employees.length - act.length} no longer working here` : 'Active on payroll'}</span></div>
+    <div class="stat"><span class="label">Paid in ${MONTHS[mm - 1]}</span><b class="num">${money0(tot.net)}</b><span class="sub">Net pay on ${fin.length} final payslip${fin.length === 1 ? '' : 's'} · gross ${money0(tot.gross)}</span></div>
+    <div class="stat"><span class="label">To SARS for ${MONTHS[mm - 1]}</span><b class="num spark">${money(tot.sars)}</b><span class="sub">PAYE, UIF${paySet().sdl ? ' and SDL' : ''} on the EMP201, due by the 7th</span></div></section>`;
+  const tabs = `<div class="filters ptabs"><button class="chipbtn" data-ptab="payslips" aria-pressed="${tab === 'payslips'}">Payslips</button><button class="chipbtn" data-ptab="employees" aria-pressed="${tab === 'employees'}">Employees</button><button class="chipbtn" data-ptab="settings" aria-pressed="${tab === 'settings'}">Payroll settings</button></div>`;
+  let body = '';
+  if (tab === 'employees') {
+    const rows = state.employees.map(e => `<tr data-emp="${e.id}" tabindex="0" class="${e.active === false ? 'faded' : ''}"><td><div class="client">${esc(empName(e))}</div><div class="sub">${esc(e.jobTitle || '')}${e.employeeNo ? ' · ' + esc(e.employeeNo) : ''}</div></td>
+      <td class="sub">${esc(PAY_FREQ[freqOf(e)][0])}</td><td class="r num"><b>${e.payBasis === 'hourly' ? money(e.hourlyRate) + '<span class="sub"> /hour</span>' : money(e.salary)}</b></td>
+      <td>${e.email ? esc(e.email) : '<span class="sub">No email</span>'}</td><td>${e.active === false ? '<span class="pill cancelled">Left</span>' : !pwOf(e) ? '<span class="pill overdue">Needs ID number</span>' : '<span class="pill paid">Active</span>'}</td></tr>`).join('');
+    body = state.employees.length ? `<div class="table-wrap"><table class="list lpe"><thead><tr><th>Employee</th><th>Paid</th><th class="r">Pay</th><th>Email</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`
+      : emptyBox('No employees yet', 'Add the people you pay. Their payslips are worked out from their pay details.');
+  } else if (tab === 'settings') {
+    const s = paySet();
+    body = `<section class="panel pset"><h3>Employer details on payslips</h3>
+      <div class="grid2"><label class="field"><span>PAYE reference number</span><input id="pset-paye" value="${esc(s.payeRef || '')}" placeholder="7xxxxxxxxx"></label><label class="field"><span>UIF reference number</span><input id="pset-uif" value="${esc(s.uifRef || '')}" placeholder="U…"></label></div>
+      <div class="grid2"><label class="field"><span>SDL reference number</span><input id="pset-sdlref" value="${esc(s.sdlRef || '')}" placeholder="L…"></label><label class="field"><span>Usual pay day of the month</span><input id="pset-day" type="number" min="1" max="31" value="${esc(s.payDay || 25)}"></label></div>
+      <label class="field"><span>Employer address on payslips</span><textarea id="pset-addr" rows="2" placeholder="Street, suburb, city, postal code">${esc(s.address || addrOf(biz()) || '')}</textarea></label>
+      <label class="chk"><input type="checkbox" id="pset-sdl" ${s.sdl ? 'checked' : ''}><span>This business pays the Skills Development Levy (SDL: 1% of pay, for businesses paying more than R500 000 a year in salaries)</span></label>
+      <div class="pset-foot"><button class="btn primary" data-pset-save>Save payroll settings</button></div></section>
+      <section class="panel pset"><h3>How Novyra Desk works out pay</h3><ul class="pnotes">
+      <li>PAYE uses the SARS tables for the tax year the pay date falls in (now ${tablesFor(taxYearOf(todayIso())).label}), with the age rebates from the ID number and medical aid tax credits.</li>
+      <li>Bonuses and 13th cheques are taxed as once-off pay. 80% of a travel allowance is taxed. Employer pension, provident and medical aid contributions are added as taxable fringe benefits.</li>
+      <li>Retirement fund contributions lower the tax, up to 27.5% of pay and ${money0(tablesFor(taxYearOf(todayIso())).retCap)} a year.</li>
+      <li>UIF is 1% from the employee and 1% from the employer, on pay up to ${money0(UIF_CAP_MONTH)} a month.</li>
+      <li>You can always type the PAYE amount yourself on a payslip. Check the amounts with your accountant or the SARS tables; the business stays responsible for them.</li></ul></section>`;
+  } else {
+    const list = state.payslips.slice().sort((a, b) => (b.payDate || b.periodEnd || '').localeCompare(a.payDate || a.periodEnd || '') || (b.number || 0) - (a.number || 0));
+    const shown = view.pfilter === 'month' ? list.filter(p => (p.payDate || p.periodEnd || '').slice(0, 7) === month) : list;
+    const rows = shown.map(p => { const c = payCalc(p, p.emp), st = p.status || 'Draft'; return `<tr data-ps="${p.id}" tabindex="0"><td>${p.number ? `<b class="num">${esc(psRef(p))}</b>` : '<span class="sub">—</span>'}</td><td><div class="client">${esc(empName(p.emp || {}))}</div><div class="sub">${esc(periodLabel(p))}</div></td>
+      <td class="num">${fmtDate(p.payDate)}</td><td class="r num">${money(c.gross)}</td><td class="r num"><b>${money(c.net)}</b></td>
+      <td><span class="pill ${st === 'Sent' ? 'paid' : st === 'Final' ? 'open' : 'draft'}">${st === 'Final' ? 'Ready to send' : st}</span>${p.sent && p.sent.length ? `<div class="sub">${esc(fmtWhen(p.sent[p.sent.length - 1].at))}</div>` : ''}</td></tr>`; }).join('');
+    body = `<div class="toolbar pbar"><div class="filters"><button class="chipbtn" data-pfilter="all" aria-pressed="${view.pfilter !== 'month'}">All</button><button class="chipbtn" data-pfilter="month" aria-pressed="${view.pfilter === 'month'}">One month</button></div>
+      ${view.pfilter === 'month' ? `<label class="pmonth"><span class="vh">Month</span><input type="month" id="pmonth" value="${esc(month)}"></label>` : ''}</div>
+      ${shown.length ? `<div class="table-wrap"><table class="list lps"><thead><tr><th>No</th><th>Employee and period</th><th>Pay date</th><th class="r">Gross</th><th class="r">Net pay</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`
+        : emptyBox(state.employees.length ? 'No payslips yet' : 'Start by adding an employee', state.employees.length ? 'Press Prepare payslips to make this month’s payslips for everyone, or New payslip for one person.' : 'Payslips are made from each employee’s pay details. Go to Employees and add someone.')}`;
+  }
+  return `<div class="head"><div class="actions"><button class="btn" data-add-emp>Add employee</button>${act.length ? `<button class="btn" data-run-pay>Prepare payslips</button><button class="btn primary" data-new-ps>New payslip</button>` : ''}</div></div>${strip}${tabs}${body}`;
+}
+function bindPayroll(main) {
+  $$('[data-ptab]', main).forEach(b => b.addEventListener('click', () => { view.ptab = b.dataset.ptab; render(); }));
+  $$('[data-pfilter]', main).forEach(b => b.addEventListener('click', () => { view.pfilter = b.dataset.pfilter; render(); }));
+  const pm = $('#pmonth', main); if (pm) pm.addEventListener('change', () => { if (pm.value) { view.pmonth = pm.value; render(); } });
+  $$('[data-add-emp]', main).forEach(b => b.addEventListener('click', () => employeeDialog(null)));
+  $$('[data-new-ps]', main).forEach(b => b.addEventListener('click', () => payslipDialog(null)));
+  $$('[data-run-pay]', main).forEach(b => b.addEventListener('click', () => runPayDialog()));
+  const open = (sel, key, fn) => $$(sel, main).forEach(tr => { const o = () => fn(tr.dataset[key]); tr.addEventListener('click', o); tr.addEventListener('keydown', e => { if (e.key === 'Enter') o(); }); });
+  open('[data-emp]', 'emp', id => employeeDialog(state.employees.find(e => e.id === id)));
+  open('[data-ps]', 'ps', id => payslipView(state.payslips.find(p => p.id === id)));
+  const ps = $('[data-pset-save]', main); if (ps) ps.addEventListener('click', async () => {
+    const rec = { payeRef: $('#pset-paye', main).value.trim(), uifRef: $('#pset-uif', main).value.trim(), sdlRef: $('#pset-sdlref', main).value.trim(), payDay: Math.min(31, Math.max(1, Number($('#pset-day', main).value) || 25)),
+      address: $('#pset-addr', main).value.trim(), sdl: $('#pset-sdl', main).checked, updatedAt: new Date().toISOString() };
+    ps.disabled = true; try { await db.doc('payroll/settings').set(rec); toast('Payroll settings saved'); } catch { toast('Not saved. Check your connection and try again.'); } ps.disabled = false;
+  });
+}
+
+/* ---- employee details ---- */
+function employeeDialog(e) {
+  const isNew = !e;
+  const x = { firstName: '', lastName: '', idType: 'id', idNumber: '', dob: '', taxNumber: '', employeeNo: '', jobTitle: '', department: '', startDate: todayIso(), email: '', phone: '', address: '',
+    freq: 'monthly', payBasis: 'salary', salary: '', hourlyRate: '', hours: '', uif: true, medMembers: 0, recurring: [], bank: {}, leave: { annual: 0, sick: 30, family: 3, accrual: '', since: todayIso() }, active: true, notes: '', ...(e ? clone(e) : {}) };
+  x.bank = x.bank || {}; x.leave = { annual: 0, sick: 30, family: 3, accrual: '', since: x.startDate || todayIso(), ...(x.leave || {}) }; x.recurring = x.recurring || [];
+  const recRow = (r, i) => `<div class="prow" data-rec="${i}"><select data-rk>${[['earn', 'Earning'], ['ded', 'Deduction'], ['emr', 'Employer pays']].map(([k, l]) => `<option value="${k}" ${r.type === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <select data-rkind>${(r.type === 'earn' ? EARN_KINDS.filter(k => !['basic', 'hours', 'overtime', 'sunday', 'holiday'].includes(k[0])) : r.type === 'emr' ? [['pension', 'Pension fund'], ['provident', 'Provident fund'], ['medical', 'Medical aid'], ['other', 'Other']] : DED_KINDS).map(([k, l]) => `<option value="${k}" ${r.kind === k ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <input data-rlabel value="${esc(r.label || '')}" placeholder="Name on the payslip"><input data-ramt type="number" min="0" step="0.01" value="${esc(r.amount)}" placeholder="0.00"><button type="button" class="btn ghost small" data-rdel aria-label="Remove">✕</button></div>`;
+  const body = () => `<div class="cgrid"><div class="ccol">
+    <section class="cbox"><div class="sec-h"><span class="label">Person</span></div>
+      <div class="grid2"><label class="field"><span>First names</span><input id="em-first" value="${esc(x.firstName)}" ${isNew ? 'autofocus' : ''}></label><label class="field"><span>Surname</span><input id="em-last" value="${esc(x.lastName)}"></label></div>
+      <div class="grid2"><label class="field"><span>ID type</span><select id="em-idtype"><option value="id" ${x.idType !== 'passport' ? 'selected' : ''}>South African ID</option><option value="passport" ${x.idType === 'passport' ? 'selected' : ''}>Passport</option></select></label>
+        <label class="field"><span>${x.idType === 'passport' ? 'Passport number' : 'ID number'}</span><input id="em-id" value="${esc(x.idNumber)}" inputmode="${x.idType === 'passport' ? 'text' : 'numeric'}" autocomplete="off"></label></div>
+      <p class="sub fine" id="em-idmsg">The payslip PDF opens with this number, so only the employee can read it.</p>
+      <div class="grid2"><label class="field"><span>Date of birth</span><input id="em-dob" type="date" value="${esc(x.dob || dobFromId(x.idNumber))}"></label><label class="field"><span>Income tax number</span><input id="em-tax" value="${esc(x.taxNumber)}" inputmode="numeric" placeholder="10 digits"></label></div>
+      <div class="grid2"><label class="field"><span>Email (payslips go here)</span><input id="em-email" type="email" value="${esc(x.email)}"></label><label class="field"><span>Phone</span><input id="em-phone" value="${esc(x.phone)}"></label></div>
+      <label class="field"><span>Home address</span><input id="em-addr" value="${esc(x.address)}"></label></section>
+    <section class="cbox"><div class="sec-h"><span class="label">Job</span></div>
+      <div class="grid2"><label class="field"><span>Job title</span><input id="em-job" value="${esc(x.jobTitle)}"></label><label class="field"><span>Department</span><input id="em-dept" value="${esc(x.department)}"></label></div>
+      <div class="grid2"><label class="field"><span>Employee number</span><input id="em-no" value="${esc(x.employeeNo)}" placeholder="For example E001"></label><label class="field"><span>Start date</span><input id="em-start" type="date" value="${esc(x.startDate)}"></label></div>
+      <label class="chk"><input type="checkbox" id="em-active" ${x.active !== false ? 'checked' : ''}><span>Still working here</span></label></section></div>
+    <div class="ccol"><section class="cbox"><div class="sec-h"><span class="label">Pay</span></div>
+      <div class="grid2"><label class="field"><span>Paid</span><select id="em-freq">${Object.entries(PAY_FREQ).map(([k, [l]]) => `<option value="${k}" ${x.freq === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        <label class="field"><span>Pay by</span><select id="em-basis"><option value="salary" ${x.payBasis !== 'hourly' ? 'selected' : ''}>A fixed salary</option><option value="hourly" ${x.payBasis === 'hourly' ? 'selected' : ''}>The hour</option></select></label></div>
+      <div class="grid2"><label class="field" ${x.payBasis === 'hourly' ? 'hidden' : ''} id="em-salf"><span>Salary each pay period (R)</span><input id="em-sal" type="number" min="0" step="0.01" value="${esc(x.salary)}"></label>
+        <label class="field" ${x.payBasis !== 'hourly' ? 'hidden' : ''} id="em-ratef"><span>Rate per hour (R)</span><input id="em-rate" type="number" min="0" step="0.01" value="${esc(x.hourlyRate)}"></label>
+        <label class="field"><span>Normal hours each period</span><input id="em-hours" type="number" min="0" step="0.25" value="${esc(x.hours)}" placeholder="${x.freq === 'weekly' ? '45' : x.freq === 'fortnightly' ? '90' : '195'}"></label></div>
+      <div class="grid2"><label class="field"><span>People on medical aid</span><input id="em-med" type="number" min="0" step="1" value="${esc(x.medMembers || 0)}"><small class="sub">Main member plus dependants, for the tax credit</small></label>
+        <label class="chk" style="align-self:center"><input type="checkbox" id="em-uif" ${x.uif !== false ? 'checked' : ''}><span>Pays UIF (most employees do)</span></label></div>
+      <div class="sec-h"><span class="label">Every payslip also has</span><span class="sub">Allowances, deductions and what the business pays</span></div>
+      <div id="em-recs">${x.recurring.map(recRow).join('')}</div><button type="button" class="btn small" data-addrec>+ Add</button></section>
+    <section class="cbox"><div class="sec-h"><span class="label">Bank account</span><span class="sub">Shown on the payslip with only the last 4 digits</span></div>
+      <div class="grid2"><label class="field"><span>Bank</span><input id="em-bank" value="${esc(x.bank.bank || '')}"></label><label class="field"><span>Account holder</span><input id="em-holder" value="${esc(x.bank.holder || '')}"></label></div>
+      <div class="grid2"><label class="field"><span>Account number</span><input id="em-acc" value="${esc(x.bank.account || '')}" inputmode="numeric" autocomplete="off"></label><label class="field"><span>Branch code</span><input id="em-branch" value="${esc(x.bank.branch || '')}" inputmode="numeric"></label></div></section>
+    <section class="cbox"><div class="sec-h"><span class="label">Leave</span><span class="sub">Balances on the date below</span></div>
+      <div class="grid3"><label class="field"><span>Annual leave (days)</span><input id="em-la" type="number" step="0.25" value="${esc(x.leave.annual)}"></label><label class="field"><span>Sick leave (days)</span><input id="em-ls" type="number" step="0.25" value="${esc(x.leave.sick)}"></label><label class="field"><span>Family responsibility</span><input id="em-lf" type="number" step="0.25" value="${esc(x.leave.family)}"></label></div>
+      <div class="grid2"><label class="field"><span>Balances on</span><input id="em-lsince" type="date" value="${esc(x.leave.since)}"></label><label class="field"><span>Annual leave earned each period</span><input id="em-lacc" type="number" step="0.01" min="0" value="${esc(x.leave.accrual)}" placeholder="${x.freq === 'weekly' ? '0.29' : x.freq === 'fortnightly' ? '0.58' : '1.25'}"></label></div></section></div></div>`;
+  const read = m => {
+    x.firstName = $('#em-first', m).value.trim(); x.lastName = $('#em-last', m).value.trim(); x.idType = $('#em-idtype', m).value; x.idNumber = $('#em-id', m).value.replace(/\s/g, '').toUpperCase();
+    x.dob = $('#em-dob', m).value; x.taxNumber = $('#em-tax', m).value.replace(/\s/g, ''); x.email = $('#em-email', m).value.trim(); x.phone = $('#em-phone', m).value.trim(); x.address = $('#em-addr', m).value.trim();
+    x.jobTitle = $('#em-job', m).value.trim(); x.department = $('#em-dept', m).value.trim(); x.employeeNo = $('#em-no', m).value.trim(); x.startDate = $('#em-start', m).value; x.active = $('#em-active', m).checked;
+    x.freq = $('#em-freq', m).value; x.payBasis = $('#em-basis', m).value; x.salary = $('#em-sal', m).value === '' ? '' : r2(Number($('#em-sal', m).value)); x.hourlyRate = $('#em-rate', m).value === '' ? '' : r2(Number($('#em-rate', m).value));
+    x.hours = $('#em-hours', m).value === '' ? '' : Number($('#em-hours', m).value); x.medMembers = Math.max(0, Math.floor(Number($('#em-med', m).value) || 0)); x.uif = $('#em-uif', m).checked;
+    x.recurring = $$('[data-rec]', m).map(r => ({ type: $('[data-rk]', r).value, kind: $('[data-rkind]', r).value, label: $('[data-rlabel]', r).value.trim(), amount: r2(Number($('[data-ramt]', r).value) || 0) }));
+    x.bank = { bank: $('#em-bank', m).value.trim(), holder: $('#em-holder', m).value.trim(), account: $('#em-acc', m).value.replace(/\s/g, ''), branch: $('#em-branch', m).value.trim() };
+    x.leave = { annual: Number($('#em-la', m).value) || 0, sick: Number($('#em-ls', m).value) || 0, family: Number($('#em-lf', m).value) || 0, since: $('#em-lsince', m).value || x.startDate || todayIso(), accrual: $('#em-lacc', m).value === '' ? '' : Number($('#em-lacc', m).value) };
+  };
+  const foot = `${!isNew ? '<button class="btn ghost danger" data-em-del style="margin-right:auto">Delete</button>' : ''}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-em-save>${isNew ? 'Add employee' : 'Save changes'}</button>`;
+  const bindAll = m => {
+    const idMsg = () => { const v = $('#em-id', m).value.replace(/\s/g, ''), t = $('#em-idtype', m).value, msg = $('#em-idmsg', m);
+      if (t === 'id' && v && !idOk(v)) { msg.textContent = 'That isn’t a valid South African ID number. Check the 13 digits.'; msg.className = 'sub fine bad'; }
+      else { msg.textContent = 'The payslip PDF opens with this number, so only the employee can read it.'; msg.className = 'sub fine'; }
+      if (t === 'id' && idOk(v) && !$('#em-dob', m).dataset.touched) $('#em-dob', m).value = dobFromId(v); };
+    $('#em-id', m).addEventListener('input', idMsg); $('#em-dob', m).addEventListener('input', ev => ev.target.dataset.touched = '1');
+    const rerender = () => { read(m); $('.dialog .dbody', m).innerHTML = body(); bindAll(m); };
+    $('#em-idtype', m).addEventListener('change', rerender); $('#em-basis', m).addEventListener('change', rerender); $('#em-freq', m).addEventListener('change', rerender);
+    $('[data-addrec]', m).addEventListener('click', () => { read(m); x.recurring.push({ type: 'earn', kind: 'allowance', label: '', amount: '' }); rerender(); });
+    $$('[data-rec]', m).forEach(r => { $('[data-rdel]', r).addEventListener('click', () => { read(m); x.recurring.splice(+r.dataset.rec, 1); rerender(); }); $('[data-rk]', r).addEventListener('change', () => { read(m); const i = +r.dataset.rec; x.recurring[i].kind = x.recurring[i].type === 'earn' ? 'allowance' : x.recurring[i].type === 'emr' ? 'pension' : 'pension'; rerender(); }); });
+  };
+  openModal(dlg(isNew ? 'Add employee' : empName(x), `<div class="dbody">${body()}</div>`, foot, 'wide'), m => {
+    bindAll(m);
+    $('[data-em-save]', m).addEventListener('click', async ev => {
+      read(m);
+      if (!x.firstName || !x.lastName) { toast('Type the employee’s first names and surname.'); return; }
+      if (!x.idNumber) { toast('Add the ID or passport number. The payslip PDF is locked with it.'); $('#em-id', m).focus(); return; }
+      if (x.idType === 'id' && !idOk(x.idNumber)) { toast('That ID number isn’t valid. Check the 13 digits.'); $('#em-id', m).focus(); return; }
+      if (x.taxNumber && !/^[0-39]\d{9}$/.test(x.taxNumber)) { toast('An income tax number has 10 digits and starts with 0, 1, 2, 3 or 9.'); $('#em-tax', m).focus(); return; }
+      if (x.email && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(x.email)) { toast('That email address doesn’t look right.'); $('#em-email', m).focus(); return; }
+      const now = new Date().toISOString(), id = x.id || uid(); const { id: _, ...rec } = x;
+      ev.currentTarget.disabled = true;
+      try { await db.collection('employees').doc(id).set(JSON.parse(JSON.stringify({ ...rec, createdAt: x.createdAt || now, updatedAt: now, updatedBy: ME.name }))); }
+      catch { ev.currentTarget.disabled = false; toast('Not saved. Check your connection and try again.'); return; }
+      closeModal(); toast(isNew ? `${empName(x)} added` : 'Employee updated'); if (isNew) { view.ptab = 'employees'; render(); }
+    });
+    const del = $('[data-em-del]', m); if (del) del.addEventListener('click', () => {
+      const has = state.payslips.some(p => p.employeeId === x.id);
+      openModal(dlg('Delete employee', has ? `<p class="lead"><b>${esc(empName(x))}</b> has payslips, so they can’t be deleted.</p><p class="sub">Untick “Still working here” instead. Their payslips stay for your records (keep payroll records for at least 5 years).</p>`
+        : `<p class="lead">Delete <b>${esc(empName(x))}</b>? This can’t be undone.</p>`, has ? '<button class="btn primary" data-close>OK</button>' : '<button class="btn ghost" data-close>Cancel</button><button class="btn danger" data-em-really>Delete</button>', 'small'), m2 => {
+        const r = $('[data-em-really]', m2); if (r) r.addEventListener('click', async () => { try { await db.collection('employees').doc(x.id).delete(); closeModal(); toast('Employee deleted'); } catch { toast('Not deleted. Check your connection.'); } });
+      });
+    });
+  });
+}
+
+/* ---- making and editing a payslip ---- */
+function draftFor(emp, periodEnd, freq) {
+  const f = freq || freqOf(emp), end = periodEnd, start = f === 'monthly' ? end.slice(0, 8) + '01' : addDays(end, f === 'weekly' ? -6 : -13);
+  const day = Math.min(Number(paySet().payDay) || 25, Number(monthEnd(end.slice(0, 7)).slice(8)));
+  const payDate = f === 'monthly' ? `${end.slice(0, 8)}${String(day).padStart(2, '0')}` : end;
+  const earnings = emp.payBasis === 'hourly' ? [{ kind: 'hours', label: 'Normal hours', qty: Number(emp.hours) || 0, rate: Number(emp.hourlyRate) || 0 }]
+    : [{ kind: 'basic', label: 'Basic salary', amount: Number(emp.salary) || 0 }];
+  const R = emp.recurring || [];
+  R.filter(r => r.type === 'earn').forEach(r => earnings.push({ kind: r.kind, label: r.label || earnLabel(r.kind), amount: r.amount }));
+  return { employeeId: emp.id, freq: f, periodStart: start, periodEnd: end, payDate, earnings,
+    deductions: R.filter(r => r.type === 'ded').map(r => ({ kind: r.kind, label: r.label || dedLabel(r.kind), amount: r.amount })),
+    employer: R.filter(r => r.type === 'emr').map(r => ({ kind: r.kind, label: r.label || (r.kind === 'medical' ? 'Medical aid' : r.kind === 'provident' ? 'Provident fund' : r.kind === 'pension' ? 'Pension fund' : 'Other'), amount: r.amount })),
+    hours: { normal: Number(emp.hours) || '', overtime: '' }, leave: { annual: 0, sick: 0, family: 0 }, status: 'Draft', payeManual: false, payeOverride: '', note: '' };
+}
+const empSnap = e => { const { recurring, leave, notes, createdAt, updatedAt, updatedBy, ...s } = clone(e); return s; };
+const nextPayslipNo = () => Math.max(0, ...state.payslips.map(p => Number(p.number) || 0)) + 1;
+function payslipDialog(existing, preset) {
+  const isNew = !existing;
+  const active = state.employees.filter(e => e.active !== false);
+  let p = existing ? clone(existing) : null;
+  const pickEmp = id => state.employees.find(e => e.id === id);
+  if (!p) { const e = preset && preset.emp || active[0]; if (!e) { toast('Add an employee first.'); return; }
+    const end = freqOf(e) === 'monthly' ? monthEnd(todayIso().slice(0, 7)) : todayIso(); p = draftFor(e, end); }
+  const locked = p.status && p.status !== 'Draft';
+  const emp = () => pickEmp(p.employeeId) || p.emp || {};
+  const lineRow = (l, i, grp) => { const kinds = grp === 'earnings' ? EARN_KINDS : grp === 'deductions' ? DED_KINDS : [['pension', 'Pension fund'], ['provident', 'Provident fund'], ['medical', 'Medical aid'], ['other', 'Other']];
+    const qtyRate = grp === 'earnings' && (['hours', 'overtime', 'sunday', 'holiday'].includes(l.kind));
+    return `<div class="pline" data-grp="${grp}" data-i="${i}"><select data-k ${locked ? 'disabled' : ''}>${kinds.map(([k, t]) => `<option value="${k}" ${l.kind === k ? 'selected' : ''}>${t}</option>`).join('')}</select>
+      <input data-l value="${esc(l.label || '')}" placeholder="Name on the payslip" ${locked ? 'disabled' : ''}>
+      ${qtyRate ? `<input data-q type="number" min="0" step="0.25" value="${esc(l.qty)}" placeholder="Hours" title="Hours" ${locked ? 'disabled' : ''}><span class="px">×</span><input data-r type="number" min="0" step="0.01" value="${esc(l.rate)}" placeholder="Rate" title="Rate per hour" ${locked ? 'disabled' : ''}>`
+        : `<input data-a type="number" step="0.01" value="${esc(l.amount)}" placeholder="0.00" class="wide" ${locked ? 'disabled' : ''}>`}
+      ${locked ? '' : `<button type="button" class="btn ghost small" data-del aria-label="Remove line">✕</button>`}</div>`; };
+  const sumHTML = () => { const c = payCalc(p, emp()), T = c.T;
+    return `<div class="psum"><div><span>Gross pay</span><b>${money(c.gross)}</b></div><div><span>Taxable pay</span><b>${money(c.taxable)}</b></div>
+      ${c.ded.map(d => `<div class="sm"><span>${esc(d.label || dedLabel(d.kind))}</span><b>-${money(d.amount)}</b></div>`).join('')}
+      <div class="big"><span>Net pay</span><b>${money(c.net)}</b></div>
+      ${c.emr.length ? `<div class="sm mut"><span>The business also pays</span><b>${money(c.emr.reduce((s, x) => s + x.amount, 0))}</b></div>` : ''}
+      <p class="sub fine">PAYE ${p.payeManual ? 'typed in by hand' : 'worked out'} with the ${esc(T.label)} SARS tables${T.exact ? '' : ` (the ${tablesFor(c.ty).year === c.ty ? '' : `${c.ty - 1}/${String(c.ty).slice(2)} tables aren’t out yet`})`}, age ${c.age}${c.medCredit ? `, medical credit ${money(c.medCredit)}` : ''}${c.retireCap ? `, retirement deduction ${money(c.retireCap)}` : ''}.</p></div>`; };
+  const body = () => { const e = emp(), f = freqOf(p);
+    return `<div class="cgrid"><div class="ccol"><section class="cbox">
+      <div class="grid2"><label class="field"><span>Employee</span><select id="ps-emp" ${isNew ? '' : 'disabled'}>${(isNew ? active : [e]).map(x => `<option value="${x.id}" ${x.id === p.employeeId ? 'selected' : ''}>${esc(empName(x))}</option>`).join('')}</select></label>
+        ${f === 'monthly' ? `<label class="field"><span>Month</span><input id="ps-month" type="month" value="${esc((p.periodEnd || '').slice(0, 7))}" ${locked ? 'disabled' : ''}></label>`
+          : `<label class="field"><span>Period ends</span><input id="ps-end" type="date" value="${esc(p.periodEnd)}" ${locked ? 'disabled' : ''}></label>`}</div>
+      <div class="grid2"><label class="field"><span>Pay date</span><input id="ps-paydate" type="date" value="${esc(p.payDate)}" ${locked ? 'disabled' : ''}></label><div class="field"><span>Period</span><p class="pper">${esc(periodLabel(p))}<br><small class="sub">${esc(PAY_FREQ[f][0])} pay</small></p></div></div></section>
+      <section class="cbox"><div class="sec-h"><span class="label">Earnings</span></div>${p.earnings.map((l, i) => lineRow(l, i, 'earnings')).join('')}${locked ? '' : '<button type="button" class="btn small" data-add="earnings">+ Add earning</button>'}</section>
+      <section class="cbox"><div class="sec-h"><span class="label">Deductions</span><span class="sub">PAYE and UIF are added by themselves</span></div>${p.deductions.map((l, i) => lineRow(l, i, 'deductions')).join('')}${locked ? '' : '<button type="button" class="btn small" data-add="deductions">+ Add deduction</button>'}
+        <label class="chk"><input type="checkbox" id="ps-manual" ${p.payeManual ? 'checked' : ''} ${locked ? 'disabled' : ''}><span>Type the PAYE amount myself</span></label>
+        <label class="field" ${p.payeManual ? '' : 'hidden'} id="ps-payef"><span>PAYE (R)</span><input id="ps-paye" type="number" min="0" step="0.01" value="${esc(p.payeOverride)}" ${locked ? 'disabled' : ''}></label></section>
+      <section class="cbox"><div class="sec-h"><span class="label">The business pays</span><span class="sub">UIF${paySet().sdl ? ' and SDL are' : ' is'} added by themselves</span></div>${p.employer.map((l, i) => lineRow(l, i, 'employer')).join('')}${locked ? '' : '<button type="button" class="btn small" data-add="employer">+ Add contribution</button>'}</section></div>
+      <div class="ccol"><section class="cbox"><div class="sec-h"><span class="label">Payslip</span></div><div id="ps-sum">${sumHTML()}</div></section>
+      <section class="cbox"><div class="sec-h"><span class="label">Hours and leave this period</span></div>
+        <div class="grid2"><label class="field"><span>Normal hours worked</span><input id="ps-hn" type="number" min="0" step="0.25" value="${esc((p.hours || {}).normal)}" ${locked ? 'disabled' : ''}></label><label class="field"><span>Overtime hours</span><input id="ps-ho" type="number" min="0" step="0.25" value="${esc((p.hours || {}).overtime)}" ${locked ? 'disabled' : ''}></label></div>
+        <div class="grid3"><label class="field"><span>Annual leave taken</span><input id="ps-la" type="number" min="0" step="0.25" value="${esc(p.leave.annual)}" ${locked ? 'disabled' : ''}></label><label class="field"><span>Sick leave taken</span><input id="ps-ls" type="number" min="0" step="0.25" value="${esc(p.leave.sick)}" ${locked ? 'disabled' : ''}></label><label class="field"><span>Family leave taken</span><input id="ps-lf" type="number" min="0" step="0.25" value="${esc(p.leave.family)}" ${locked ? 'disabled' : ''}></label></div>
+        <label class="field"><span>Message on the payslip (optional)</span><textarea id="ps-note" rows="2" ${locked ? 'disabled' : ''}>${esc(p.note || '')}</textarea></label></section></div></div>`; };
+  const read = m => {
+    if (locked) return;
+    const f = freqOf(p);
+    if (f === 'monthly') { const mo = $('#ps-month', m).value; if (mo && mo !== (p.periodEnd || '').slice(0, 7)) { p.periodEnd = monthEnd(mo); p.periodStart = mo + '-01'; const day = Math.min(Number(paySet().payDay) || 25, Number(p.periodEnd.slice(8))); p.payDate = `${mo}-${String(day).padStart(2, '0')}`; $('#ps-paydate', m).value = p.payDate; } }
+    else { const en = $('#ps-end', m).value; if (en && en !== p.periodEnd) { p.periodEnd = en; p.periodStart = addDays(en, f === 'weekly' ? -6 : -13); p.payDate = en; $('#ps-paydate', m).value = en; } }
+    p.payDate = $('#ps-paydate', m).value || p.payDate;
+    ['earnings', 'deductions', 'employer'].forEach(g => { p[g] = $$(`.pline[data-grp="${g}"]`, m).map(r => { const o = { kind: $('[data-k]', r).value, label: $('[data-l]', r).value.trim() };
+      if ($('[data-q]', r)) { o.qty = $('[data-q]', r).value === '' ? '' : Number($('[data-q]', r).value); o.rate = $('[data-r]', r).value === '' ? '' : Number($('[data-r]', r).value); } else o.amount = $('[data-a]', r).value === '' ? '' : Number($('[data-a]', r).value); return o; }); });
+    p.payeManual = $('#ps-manual', m).checked; p.payeOverride = $('#ps-paye', m).value === '' ? '' : Number($('#ps-paye', m).value);
+    p.hours = { normal: $('#ps-hn', m).value === '' ? '' : Number($('#ps-hn', m).value), overtime: $('#ps-ho', m).value === '' ? '' : Number($('#ps-ho', m).value) };
+    p.leave = { annual: Number($('#ps-la', m).value) || 0, sick: Number($('#ps-ls', m).value) || 0, family: Number($('#ps-lf', m).value) || 0 }; p.note = $('#ps-note', m).value.trim();
+  };
+  const foot = locked ? `<button class="btn ghost" data-close>Close</button>` : `${!isNew ? '<button class="btn ghost danger" data-ps-del style="margin-right:auto">Delete draft</button>' : ''}<button class="btn ghost" data-close>Cancel</button><button class="btn" data-ps-save>Save draft</button><button class="btn primary" data-ps-final>Finish payslip</button>`;
+  openModal(dlg(isNew ? 'New payslip' : `${psRef(p)} · ${empName(emp())}`, `<div class="dbody">${body()}</div>`, foot, 'wide'), m => {
+    const paint = () => { $('.dialog .dbody', m).innerHTML = body(); bindAll(); };
+    const bindAll = () => {
+      const sel = $('#ps-emp', m); if (sel && isNew) sel.addEventListener('change', () => { const e = pickEmp(sel.value); p = draftFor(e, freqOf(e) === 'monthly' ? monthEnd((p.periodEnd || todayIso()).slice(0, 7)) : todayIso()); paint(); });
+      $$('input,select,textarea', $('.dialog .dbody', m)).forEach(el => el.addEventListener('input', () => { read(m); $('#ps-sum', m).innerHTML = sumHTML(); if (el.id === 'ps-month' || el.id === 'ps-end') $('.pper', m).innerHTML = `${esc(periodLabel(p))}<br><small class="sub">${esc(PAY_FREQ[freqOf(p)][0])} pay</small>`; }));
+      $$('[data-k]', m).forEach(el => el.addEventListener('change', () => { read(m); const r = el.closest('.pline'), g = r.dataset.grp, l = p[g][+r.dataset.i], e = emp();
+        l.label = g === 'earnings' ? earnLabel(l.kind) : g === 'deductions' ? dedLabel(l.kind) : ({ pension: 'Pension fund', provident: 'Provident fund', medical: 'Medical aid' }[l.kind] || 'Other');
+        if (g === 'earnings' && ['hours', 'overtime', 'sunday', 'holiday'].includes(l.kind)) { const base = Number(e.hourlyRate) || (Number(e.salary) && Number(e.hours) ? r2(Number(e.salary) / Number(e.hours)) : 0); l.rate = r2(base * (PAY_EARN_RATE[l.kind] || 1)); l.qty = l.qty || ''; delete l.amount; }
+        else if (l.qty != null) { delete l.qty; delete l.rate; l.amount = ''; }
+        paint(); }));
+      $$('[data-del]', m).forEach(b => b.addEventListener('click', () => { read(m); const r = b.closest('.pline'); p[r.dataset.grp].splice(+r.dataset.i, 1); paint(); }));
+      $$('[data-add]', m).forEach(b => b.addEventListener('click', () => { read(m); const g = b.dataset.add; p[g].push(g === 'earnings' ? { kind: 'allowance', label: earnLabel('allowance'), amount: '' } : g === 'deductions' ? { kind: 'other', label: dedLabel('other'), amount: '' } : { kind: 'pension', label: 'Pension fund', amount: '' }); paint(); }));
+      const man = $('#ps-manual', m); if (man) man.addEventListener('change', () => { read(m); if (p.payeManual && (p.payeOverride === '' || p.payeOverride == null)) p.payeOverride = payCalc({ ...p, payeManual: false }, emp()).paye; paint(); });
+    };
+    bindAll();
+    const store = async (final, btn) => {
+      read(m); const e = emp();
+      if (!p.earnings.length || payCalc(p, e).gross <= 0) { toast('Add the pay for this period first.'); return; }
+      const dup = state.payslips.find(x => x.id !== p.id && x.employeeId === p.employeeId && x.periodEnd === p.periodEnd);
+      if (dup && isNew) { toast(`${empName(e)} already has a payslip for ${periodLabel(p)} (${psRef(dup)}).`); return; }
+      if (payCalc(p, e).net < 0) { toast('The deductions are more than the pay. Check the amounts.'); return; }
+      const now = new Date().toISOString(), id = p.id || uid(); const { id: _, ...rec } = p;
+      rec.emp = empSnap(e);
+      if (final) { rec.status = 'Final'; rec.number = rec.number || nextPayslipNo(); rec.finalAt = now; rec.finalBy = ME.name; }
+      rec.createdAt = rec.createdAt || now; rec.updatedAt = now; rec.updatedBy = ME.name;
+      btn.disabled = true;
+      try { await db.collection('payslips').doc(id).set(JSON.parse(JSON.stringify(rec))); } catch { btn.disabled = false; toast('Not saved. Check your connection and try again.'); return; }
+      closeModal(); toast(final ? `${psRef(rec)} is ready to send` : 'Draft saved'); view.ptab = 'payslips'; render();
+      if (final) setTimeout(() => payslipView({ id, ...rec }), 250);
+    };
+    const sv = $('[data-ps-save]', m); if (sv) sv.addEventListener('click', ev => store(false, ev.currentTarget));
+    const fn = $('[data-ps-final]', m); if (fn) fn.addEventListener('click', ev => store(true, ev.currentTarget));
+    const dl = $('[data-ps-del]', m); if (dl) dl.addEventListener('click', () => openModal(dlg('Delete draft payslip', `<p class="lead">Delete this draft for <b>${esc(empName(emp()))}</b> (${esc(periodLabel(p))})? This can’t be undone.</p>`,
+      '<button class="btn ghost" data-close>Cancel</button><button class="btn danger" data-really>Delete</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
+        try { await db.collection('payslips').doc(p.id).delete(); closeModal(); toast('Draft deleted'); } catch { toast('Not deleted. Check your connection.'); } })));
+  });
+}
+// one draft for every active employee who doesn't have a payslip for the period yet
+function runPayDialog() {
+  const ym = todayIso().slice(0, 7);
+  openModal(dlg('Prepare payslips', `<p class="lead">Make draft payslips for everyone who is paid monthly and doesn’t have one for the month yet. Weekly and fortnightly payslips are made one at a time with New payslip.</p>
+    <label class="field"><span>Month</span><input id="rp-month" type="month" value="${ym}"></label><p class="sub fine" id="rp-who"></p>`,
+    '<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-rp-go>Make drafts</button>', 'small'), m => {
+    const who = () => { const mo = $('#rp-month', m).value || ym, end = monthEnd(mo); return state.employees.filter(e => e.active !== false && freqOf(e) === 'monthly' && !state.payslips.some(p => p.employeeId === e.id && p.periodEnd === end)); };
+    const say = () => { const w = who(); $('#rp-who', m).textContent = w.length ? `Drafts for: ${w.map(empName).join(', ')}.` : 'Everyone paid monthly already has a payslip for this month.'; $('[data-rp-go]', m).disabled = !w.length; };
+    $('#rp-month', m).addEventListener('input', say); say();
+    $('[data-rp-go]', m).addEventListener('click', async ev => { const mo = $('#rp-month', m).value || ym, list = who(); ev.currentTarget.disabled = true; const now = new Date().toISOString();
+      try { for (const e of list) { const d = draftFor(e, monthEnd(mo)); await db.collection('payslips').doc(uid()).set(JSON.parse(JSON.stringify({ ...d, emp: empSnap(e), createdAt: now, updatedAt: now, updatedBy: ME.name }))); } }
+      catch { toast('Not all drafts were made. Check your connection.'); ev.currentTarget.disabled = false; return; }
+      closeModal(); view.ptab = 'payslips'; view.pfilter = 'month'; view.pmonth = mo; render(); toast(`${list.length} draft payslip${list.length === 1 ? '' : 's'} made. Check each one, then finish and send it.`); });
+  });
+}
+
+/* ---- the payslip document (preview and PDF) ---- */
+function payslipPaperHTML(p) {
+  const e = p.emp || state.employees.find(x => x.id === p.employeeId) || {}, c = payCalc(p, e), y = payYtd(p), lv = leaveAfter(p), s = paySet(), bank = e.bank || {};
+  const P = { title: 'PAYSLIP', number: psRef(p) };
+  const row = (a, b) => `<tr><td>${a}</td><td class="r nw">${b}</td></tr>`;
+  const earnRows = c.earn.map(l => `<tr><td>${esc(l.label || earnLabel(l.kind))}${l.kind === 'travel' ? '<span class="per">80% taxed</span>' : l.kind === 'reimburse' || l.taxFree ? '<span class="per">Not taxed</span>' : ''}</td><td class="r nw">${l.qty !== undefined && l.qty !== '' && l.rate !== undefined ? `${l.qty} × ${money(l.rate)}` : ''}</td><td class="r nw"><b>${money(l.amount)}</b></td></tr>`).join('');
+  const dedRows = c.ded.map(d => row(esc(d.label || dedLabel(d.kind)), `<b>${money(d.amount)}</b>`)).join('');
+  const emrRows = c.emr.map(d => row(esc(d.label), money(d.amount))).join('') + (c.fringe ? row('Taxable fringe benefits included above', money(c.fringe)) : '');
+  const addr = s.address || addrOf(biz());
+  return `<div class="paper payslip">${bandHTML(P, 0)}<div class="body">
+    <div class="facts"><div><div class="l">Payslip no</div><div class="v">${esc(psRef(p))}</div></div><div><div class="l">Pay period</div><div class="v">${esc(periodLabel(p))}</div></div>
+      <div><div class="l">Pay date</div><div class="v">${fmtDate(p.payDate)}</div></div><div><div class="l">Tax year</div><div class="v">${esc(c.T.year === c.ty ? c.T.label : `${c.ty - 1}/${String(c.ty).slice(2)}`)}</div></div>
+      <div class="total"><div class="l">Net pay</div><div class="v">${money(c.net)}</div></div></div>
+    <div class="parties"><div><div class="l">Employer</div><p class="n">${esc(BN())}</p>${addr ? `<p>${esc(addr)}</p>` : ''}${s.payeRef ? `<p>PAYE ref: ${esc(s.payeRef)}</p>` : ''}${s.uifRef ? `<p>UIF ref: ${esc(s.uifRef)}</p>` : ''}${s.sdl && s.sdlRef ? `<p>SDL ref: ${esc(s.sdlRef)}</p>` : ''}</div>
+      <div><div class="l">Employee</div><p class="n">${esc(empName(e))}</p><p>${esc([e.jobTitle, e.department].filter(Boolean).join(' · ') || '')}</p>
+        <p>${e.employeeNo ? `Employee no: ${esc(e.employeeNo)} · ` : ''}${e.idType === 'passport' ? 'Passport' : 'ID'}: ${esc(e.idNumber || '—')}</p>
+        <p>${e.taxNumber ? `Tax no: ${esc(e.taxNumber)} · ` : ''}Started: ${fmtDate(e.startDate) || '—'}</p></div></div>
+    <div class="psgrid"><div><table><thead><tr><th>Earnings</th><th class="r">Hours × rate</th><th class="r">Amount</th></tr></thead><tbody>${earnRows}</tbody>
+        <tfoot><tr><td colspan="2">Gross pay</td><td class="r nw"><b>${money(c.gross)}</b></td></tr></tfoot></table></div>
+      <div><table><thead><tr><th>Deductions</th><th class="r">Amount</th></tr></thead><tbody>${dedRows}</tbody><tfoot><tr><td>Total deductions</td><td class="r nw"><b>${money(c.totalDed)}</b></td></tr></tfoot></table>
+        ${c.emr.length ? `<table class="emr"><thead><tr><th>Paid by the employer</th><th class="r">Amount</th></tr></thead><tbody>${emrRows}</tbody></table>` : ''}</div></div>
+    <div class="lower"><div class="pay"><div class="l">Paid into</div><dl><dt>Bank</dt><dd>${esc(bank.bank || '—')}</dd><dt>Account</dt><dd>${esc(maskAcc(bank.account) || '—')}</dd>${bank.holder ? `<dt>Account holder</dt><dd>${esc(bank.holder)}</dd>` : ''}</dl>
+        <div class="l" style="margin-top:10px">Hours and leave</div><dl>${(p.hours || {}).normal !== '' && (p.hours || {}).normal != null ? `<dt>Normal hours</dt><dd>${esc(p.hours.normal)}</dd>` : ''}${(p.hours || {}).overtime ? `<dt>Overtime hours</dt><dd>${esc(p.hours.overtime)}</dd>` : ''}
+          <dt>Annual leave</dt><dd>${lv.takenAnnual ? `${lv.takenAnnual} taken · ` : ''}${lv.annual} days left</dd><dt>Sick leave</dt><dd>${lv.takenSick ? `${lv.takenSick} taken · ` : ''}${lv.sick} days left</dd>${lv.takenFamily ? `<dt>Family responsibility</dt><dd>${lv.takenFamily} taken · ${lv.family} left</dd>` : ''}</dl></div>
+      <div class="tot"><div><span>Gross pay</span><span>${money(c.gross)}</span></div><div><span>Total deductions</span><span>-${money(c.totalDed)}</span></div><div class="big"><span>NET PAY</span><span>${money(c.net)}</span></div>
+        <div class="ytdh">Tax year to date</div><div><span>Gross pay</span><span>${money(y.gross)}</span></div><div><span>Taxable pay</span><span>${money(y.taxable)}</span></div><div><span>PAYE</span><span>${money(y.paye)}</span></div><div><span>UIF</span><span>${money(y.uif)}</span></div><div><span>Net pay</span><span>${money(y.net)}</span></div></div></div>
+    ${p.note ? `<div class="terms notes"><div class="l">Message</div><p>${esc(p.note).replace(/\n/g, '<br>')}</p></div>` : ''}
+    <div class="terms"><div class="l">Good to know</div><p>This payslip is confidential. Check it and tell ${esc(BN())} straight away if anything is wrong. Keep it: you need it for SARS, loans and UIF claims.</p></div>
+    </div>${footHTML(0, 1)}</div>`;
+}
+const payslipFile = p => `${fileSafe(BN())} Payslip ${periodLabel(p).replace(/ to /, ' - ')} - ${fileSafe(empName(p.emp || {}))}.pdf`;
+// makes the PDF, locked with the employee's ID or passport number
+async function payslipPDF(p) {
+  if (!window.html2canvas || !window.jspdf) throw new Error('The PDF tools didn’t load. Reload the page and try again.');
+  const pw = pwOf(p.emp || state.employees.find(e => e.id === p.employeeId)); if (!pw) throw new Error('Add the employee’s ID or passport number first. The PDF is locked with it.');
+  await document.fonts.ready;
+  const host = $('#render-host'); host.innerHTML = payslipPaperHTML(p);
+  await Promise.all($$('img', host).map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  const pdf = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4', encryption: { userPassword: pw, ownerPassword: uid() + uid(), userPermissions: ['print'] } });
+  pdf.setProperties({ title: `Payslip ${periodLabel(p)} - ${empName(p.emp || {})}`, author: BN(), creator: 'Novyra Desk' });
+  const canvas = await html2canvas($('.paper', host), { scale: 2, backgroundColor: '#ffffff', useCORS: true, logging: false });
+  pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 595.28, 841.89);
+  host.innerHTML = '';
+  return pdf.output('blob');
+}
+const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(b); });
+function payslipView(p0) {
+  if (!p0) return; const p = state.payslips.find(x => x.id === p0.id) || p0, e = p.emp || {}, st = p.status || 'Draft';
+  const sentList = (p.sent || []).map(s => `<li>${esc(fmtWhen(s.at))} · ${esc(s.how)}${s.to ? ' to ' + esc(s.to) : ''} · ${esc(s.by || '')}</li>`).join('');
+  openModal(dlg(`${psRef(p)} · ${empName(e)}`, `<div class="psview"><div class="paper-holder"><div class="paper-scale">${payslipPaperHTML(p)}</div></div>
+      <aside class="psside">${st === 'Draft' ? `<p class="notice">This is a draft. Finish it to send it.</p>` : `<p class="sub">${st === 'Sent' ? 'Sent' : 'Ready to send'}. The PDF opens with ${esc(empName(e).split(' ')[0])}’s ${e.idType === 'passport' ? 'passport' : 'ID'} number.</p>`}
+      ${sentList ? `<h4>Sent</h4><ul class="pslog">${sentList}</ul>` : ''}</aside></div>`,
+    `${st === 'Draft' ? '<button class="btn" data-ps-edit>Edit draft</button>' : '<button class="btn ghost" data-ps-undo style="margin-right:auto">Change it</button><button class="btn" data-ps-dl>Download PDF</button><button class="btn primary" data-ps-send>Send to employee</button>'}<button class="btn ghost" data-close>Close</button>`, 'wide'), m => {
+    requestAnimationFrame(fitPreview);
+    const ed = $('[data-ps-edit]', m); if (ed) ed.addEventListener('click', () => { closeModal(); payslipDialog(p); });
+    const dl = $('[data-ps-dl]', m); if (dl) dl.addEventListener('click', async () => { dl.disabled = true;
+      try { const blob = await payslipPDF(p), downloads = await claude.use('downloads'); await downloads.save({ filename: payslipFile(p), data: blob }); toast('Saved. It opens with the employee’s ID number.'); }
+      catch (err) { toast(err && err.code === 'declined' ? 'Download cancelled.' : (err && err.message) || 'The PDF couldn’t be made.'); } dl.disabled = false; });
+    const sd = $('[data-ps-send]', m); if (sd) sd.addEventListener('click', () => sendPayslipDialog(p));
+    const un = $('[data-ps-undo]', m); if (un) un.addEventListener('click', () => openModal(dlg('Change this payslip', `<p class="lead">Turn ${esc(psRef(p))} back into a draft so you can change it?</p><p class="sub">It keeps its number.${(p.sent || []).length ? ' It was already sent, so send the corrected one again and tell the employee.' : ''}</p>`,
+      '<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-really>Make it a draft</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
+        try { await db.collection('payslips').doc(p.id).update({ status: 'Draft', updatedAt: new Date().toISOString(), updatedBy: ME.name }); closeModal(); toast('It’s a draft again'); setTimeout(() => payslipDialog({ ...p, status: 'Draft' }), 200); } catch { toast('Not changed. Check your connection.'); } })));
+  });
+}
+async function markSent(p, how, to) {
+  const rec = { at: new Date().toISOString(), how, to: to || '', by: ME.name };
+  try { await db.collection('payslips').doc(p.id).update({ status: 'Sent', sent: [...(p.sent || []), rec], updatedAt: rec.at }); } catch {}
+  logActivity('sent', `Payslip ${psRef(p)} sent`, '');
+}
+function sendPayslipDialog(p) {
+  const e = p.emp || {}, to0 = (state.employees.find(x => x.id === p.employeeId) || e).email || '', first = empName(e).split(' ')[0];
+  const subject = `Your payslip for ${periodLabel(p)} from ${BN()}`;
+  const text = `Hi ${first},\n\nYour payslip for ${periodLabel(p)} is attached.\n\nThe PDF is protected. Open it with your ${e.idType === 'passport' ? 'passport' : 'ID'} number (no spaces).\n\nKind regards,\n${ME.name || BN()}\n${BN()}`;
+  const canShare = !!(navigator.canShare && navigator.share);
+  openModal(dlg('Send payslip', `<label class="field"><span>To</span><input id="sp-to" type="email" value="${esc(to0)}" placeholder="employee@example.com"></label>
+    <label class="field"><span>Message</span><textarea id="sp-text" rows="7">${esc(text)}</textarea></label>
+    <p class="sub fine">The PDF is locked with ${esc(first)}’s ${e.idType === 'passport' ? 'passport' : 'ID'} number. Nobody else can open it without it.</p>`,
+    `${canShare ? '<button class="btn" data-sp-share>Share…</button>' : ''}<button class="btn" data-sp-mailapp title="Downloads the PDF and opens your email app">Use my email app</button>${mailReady() ? '<button class="btn primary" data-sp-send>Send email</button>' : ''}`, ''), m => {
+    const busy = on => $$('.dialog footer .btn', m).forEach(b => b.disabled = on);
+    const sendBtn = $('[data-sp-send]', m); if (sendBtn) sendBtn.addEventListener('click', async () => {
+      const to = $('#sp-to', m).value.trim(); if (!/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(to)) { toast('Type the employee’s email address.'); return; }
+      busy(true);
+      try { const blob = await payslipPDF(p); await mailCall({ action: 'payslip', to, subject, text: $('#sp-text', m).value, filename: payslipFile(p), pdf: await blobB64(blob), from: BN() });
+        await markSent(p, 'Email', to); closeModal(); toast(`Payslip emailed to ${to}`); }
+      catch (err) { busy(false); const msg = (err && err.message) || '';
+        toast(/Unknown action/i.test(msg) ? 'Your email script is an older version. Copy it again in Settings, Email, and paste it into Google Apps Script.' : msg || 'Not sent. Check your connection.'); }
+    });
+    const sh = $('[data-sp-share]', m); if (sh) sh.addEventListener('click', async () => { busy(true);
+      try { const blob = await payslipPDF(p), file = new File([blob], payslipFile(p), { type: 'application/pdf' });
+        if (!navigator.canShare({ files: [file] })) throw new Error('This device can’t share files. Use your email app instead.');
+        await navigator.share({ files: [file], title: subject, text: $('#sp-text', m).value }); await markSent(p, 'Shared', ''); closeModal(); toast('Payslip shared'); }
+      catch (err) { busy(false); if (!err || err.name !== 'AbortError') toast((err && err.message) || 'Not shared.'); } });
+    $('[data-sp-mailapp]', m).addEventListener('click', async () => { busy(true);
+      try { const blob = await payslipPDF(p), downloads = await claude.use('downloads'); await downloads.save({ filename: payslipFile(p), data: blob });
+        const to = $('#sp-to', m).value.trim(); location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent($('#sp-text', m).value + '\n\n(Attach the payslip PDF you just saved.)')}`;
+        await markSent(p, 'Own email app', to); closeModal(); toast('PDF saved. Attach it to the email that opened.'); }
+      catch (err) { busy(false); toast(err && err.code === 'declined' ? 'Download cancelled.' : (err && err.message) || 'The PDF couldn’t be made.'); } });
+  });
+}
+
+/* ---------- updates: everyone is on the newest Novyra Desk ----------
+   The desk is one web page, so a new version reaches every account the next time the page loads. A page left open
+   checks every 10 minutes and when you come back to it; it reloads by itself while you're away (never over unsaved
+   work), or offers a Reload button. Records live in the database, so updating never touches anyone's data. */
+(function updates() {
+  let first = null, ready = false;
+  const busy = () => (typeof isDirty === 'function' && isDirty()) || !$('#modal').hidden;
+  const bar = $('#updbar');
+  const show = () => { if (bar.hidden && !bar.dataset.later) bar.hidden = false; };
+  const check = async () => {
+    if (ready || !/^https?:/.test(location.protocol)) return;
+    try { const r = await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' }); const tag = r.headers.get('etag') || r.headers.get('last-modified'); if (!tag) return;
+      if (first === null) { first = tag; return; } if (tag !== first) { ready = true; if (document.hidden && !busy()) location.reload(); else show(); } } catch {}
+  };
+  bar.querySelector('[data-upd-go]').addEventListener('click', () => { if (typeof isDirty === 'function' && isDirty()) { toast('Save your changes first, then reload.'); return; } location.reload(); });
+  bar.querySelector('[data-upd-later]').addEventListener('click', () => { bar.hidden = true; bar.dataset.later = '1'; setTimeout(() => { delete bar.dataset.later; if (ready) show(); }, 30 * 60000); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (ready && !busy()) location.reload(); } else check(); });
+  setTimeout(check, 5000); setInterval(check, 10 * 60000);
+})();
+
 route(); boot();
 })();
 </script>

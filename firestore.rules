@@ -23,8 +23,15 @@ service cloud.firestore {
 
     // Novyra's team: accounts the owner created. Viewers read, admins and staff also write. Only the owner changes the team.
     match /{col}/{document=**} {
-      allow read: if member() && !(col in ['users', 'companies', 'usernames', 'brands', 'signin', 'deskCompanies']);
-      allow write: if editor() && !(col in ['users', 'companies', 'usernames', 'brands', 'signin', 'deskCompanies']);
+      allow read: if member() && !(col in ['users', 'companies', 'usernames', 'brands', 'signin', 'deskCompanies', 'employees', 'payslips', 'payroll']);
+      allow write: if editor() && !(col in ['users', 'companies', 'usernames', 'brands', 'signin', 'deskCompanies', 'employees', 'payslips', 'payroll']);
+    }
+    // Payroll (employees, payslips and payroll settings) holds ID numbers, salaries and bank details. Besides the owner, only
+    // admins and team members who were given Payroll access can see it; viewers with that access can only look.
+    function payAccess() { return member() && (get(userDoc()).data.role == 'admin' || get(userDoc()).data.get('access', {}).get('payroll', false) == true); }
+    match /{col}/{document=**} {
+      allow read: if col in ['employees', 'payslips', 'payroll'] && payAccess();
+      allow write: if col in ['employees', 'payslips', 'payroll'] && payAccess() && editor();
     }
     // deskCompanies/<address>: Novyra's own note of each company it set up (name, date, who for, pause, who pays).
     // Kept by Novyra's owner only (the rule above). A company never sees it.
@@ -92,6 +99,9 @@ service cloud.firestore {
     function coMember(c) { return coIn(c) && live(c); }
     function coEditor(c) { return (coOwner(c) || coRole(c, ['owner', 'admin', 'staff'])) && live(c); }
     function coManager(c) { return (coOwner(c) || coRole(c, ['owner', 'admin'])) && live(c); }
+    function payCols() { return ['employees', 'payslips', 'payroll']; }
+    function coPay(c) { return coManager(c) || (live(c) && ((coTeam(c) && get(teamDoc(c)).data.get('access', {}).get('payroll', false) == true)
+      || (coOldTeam(c) && get(oldTeamDoc(c)).data.get('access', {}).get('payroll', false) == true))); }
     // fields only Novyra's owner sets on a company: its pause and which of Novyra's customers pays for it
     function novyraOnly() { return ['paused', 'pausedAt', 'pausedReason', 'billingClient']; }
     function hasOwner(d) { return (d.get('owners', []) is list && d.get('owners', []).size() > 0) || (d.get('ownerUids', []) is list && d.get('ownerUids', []).size() > 0); }
@@ -129,9 +139,14 @@ service cloud.firestore {
 
       // everything else the company keeps: customers, quotes, invoices, settings, calendar, expenses…
       match /{col}/{document=**} {
-        allow read: if coMember(c) && col != 'shares';
-        allow write: if coEditor(c) && col != 'users' && col != 'shares';
+        allow read: if coMember(c) && col != 'shares' && !(col in payCols());
+        allow write: if coEditor(c) && col != 'users' && col != 'shares' && !(col in payCols());
         // Novyra's owner has no way in: nothing here mentions isOwner()
+      }
+      // payroll: only the company's owners and admins, and team members given Payroll access (viewers can only look)
+      match /{col}/{document=**} {
+        allow read: if col in payCols() && coPay(c);
+        allow write: if col in payCols() && coPay(c) && coEditor(c);
       }
     }
 

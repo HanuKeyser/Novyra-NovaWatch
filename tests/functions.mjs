@@ -260,6 +260,36 @@ await step('Add a team member with their own sign-in', async () => {
   }
 });
 
+console.log('7c. Payroll');
+await step('Add an employee and send a locked payslip', async () => {
+  await go('payroll'); await W(1200);
+  check('Payroll page opens for the owner', (await text()).includes('Payslips'));
+  await pg.click('[data-add-emp]'); await W(600);
+  await pg.fill('#em-first', 'Lindiwe'); await pg.fill('#em-last', 'Mokoena'); await pg.fill('#em-id', '8804120123084'); await W(200);
+  check('A wrong ID number is pointed out', (await pg.textContent('#em-idmsg')).includes('isn’t a valid'));
+  await pg.fill('#em-id', '8804120123085'); await pg.fill('#em-sal', '18500'); await pg.fill('#em-email', 'lindiwe@karoo.test'); await pg.fill('#em-med', '2');
+  await pg.click('[data-em-save]'); await W(1500);
+  const em = await list(CO + 'employees'); if (em) check('Employee is saved inside the company', em.some(e => e.idNumber === '8804120123085'));
+  await pg.click('[data-ptab=payslips]'); await W(500);
+  await pg.click('[data-run-pay]'); await W(600); await pg.click('[data-rp-go]'); await W(1800);
+  check('Prepare payslips makes a draft', (await text()).includes('Lindiwe Mokoena'));
+  await pg.locator('tr[data-ps]', { hasText: 'Lindiwe' }).first().click(); await W(900);
+  await pg.click('[data-ps-edit]'); await W(900);
+  const sum = (await pg.textContent('#ps-sum')).replace(/\s+/g, ' ');
+  // R18 500 a month at 38: R222 000 a year, R39 960 − R17 820 rebate = R22 140 → R1 845 a month, less 2 × R376 medical credits = R1 093
+  check('PAYE is worked out from the SARS tables', sum.includes('R 1,093.00'), sum.slice(0, 160));
+  check('UIF is capped at R177.12', sum.includes('R 177.12'));
+  await pg.click('[data-ps-final]'); await W(1800);
+  const ps = await list(CO + 'payslips'); if (ps) check('Payslip is final and numbered', ps.some(p => p.status === 'Final' && p.number === 1));
+  const [dl] = await Promise.all([pg.waitForEvent('download', { timeout: 20000 }), pg.click('[data-ps-dl]')]);
+  const pdf = readFileSync(await dl.path()).toString('latin1');
+  check('The payslip PDF is password-locked', pdf.includes('/Encrypt'));
+  check('The PDF name says whose payslip it is', /Payslip .* - Lindiwe Mokoena\.pdf$/.test(dl.suggestedFilename()), dl.suggestedFilename());
+  await pg.click('[data-ps-send]'); await W(600);
+  check('Sending offers the employee’s email address', (await pg.inputValue('#sp-to')) === 'lindiwe@karoo.test');
+  await pg.keyboard.press('Escape'); await W(500);
+});
+
 console.log('8. Search and settings');
 await step('Search finds the customer', async () => {
   await pg.click('#top-q'); await pg.keyboard.type('Function Test'); await W(800);

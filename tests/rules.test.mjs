@@ -198,6 +198,36 @@ await t('A company owner can’t pause or relink their own billing', assertFails
 await t('A company owner still renames their company', assertSucceeds(updateDoc(doc(stallO, 'companies/stall'), { name: 'Stall Company' })));
 await t('Another company can’t pause this one', assertFails(updateDoc(doc(karoo, 'companies/stall'), { paused: true })));
 
+console.log('Payroll (ID numbers, salaries and bank details)');
+await env.withSecurityRulesDisabled(async c => { const db = c.firestore();
+  await setDoc(doc(db, 'companies/karoo/employees/e1'), { firstName: 'Lindiwe', idNumber: '8804120123085', salary: 18500 });
+  await setDoc(doc(db, 'companies/karoo/payslips/p1'), { employeeId: 'e1', status: 'Final' });
+  await setDoc(doc(db, 'companies/karoo/users/payclerk@karoo.test'), { email: 'payclerk@karoo.test', role: 'staff', active: true, access: { payroll: true } });
+  await setDoc(doc(db, 'companies/karoo/users/payviewer@karoo.test'), { email: 'payviewer@karoo.test', role: 'viewer', active: true, access: { payroll: true } });
+  await setDoc(doc(db, 'companies/karoo/users/admin@karoo.test'), { email: 'admin@karoo.test', role: 'admin', active: true });
+  await setDoc(doc(db, 'employees/ne1'), { firstName: 'Novyra employee', idNumber: '0102145678086' });
+  await setDoc(doc(db, 'users/nov-pay'), { uid: 'nov-pay', role: 'staff', active: true, access: { payroll: true } }); });
+const clerk = as('payclerk@karoo.test'), payViewer = as('payviewer@karoo.test'), kAdmin = as('admin@karoo.test');
+await t('A company owner reads their employees', assertSucceeds(getDoc(doc(karoo, 'companies/karoo/employees/e1'))));
+await t('A company owner makes a payslip', assertSucceeds(setDoc(doc(karoo, 'companies/karoo/payslips/p2'), { employeeId: 'e1', status: 'Draft' })));
+await t('A company admin reads payslips', assertSucceeds(getDocs(collection(kAdmin, 'companies/karoo/payslips'))));
+await t('Staff given Payroll access read and write payslips', assertSucceeds(setDoc(doc(clerk, 'companies/karoo/payslips/p3'), { employeeId: 'e1' })));
+await t('Staff without Payroll access can’t read employees', assertFails(getDoc(doc(staff, 'companies/karoo/employees/e1'))));
+await t('Staff without Payroll access can’t list payslips', assertFails(getDocs(collection(staff, 'companies/karoo/payslips'))));
+await t('Staff without Payroll access can’t write payroll settings', assertFails(setDoc(doc(staff, 'companies/karoo/payroll/settings'), { sdl: true })));
+await t('A viewer without Payroll access can’t read payslips', assertFails(getDoc(doc(viewer, 'companies/karoo/payslips/p1'))));
+await t('A viewer with Payroll access reads payslips', assertSucceeds(getDoc(doc(payViewer, 'companies/karoo/payslips/p1'))));
+await t('A viewer with Payroll access can’t change payslips', assertFails(setDoc(doc(payViewer, 'companies/karoo/payslips/p1'), { status: 'Draft' })));
+await t('Another company can’t read these employees', assertFails(getDoc(doc(fern, 'companies/karoo/employees/e1'))));
+await t('Novyra’s owner can’t read a company’s employees', assertFails(getDoc(doc(hanu, 'companies/karoo/employees/e1'))));
+await t('Novyra’s owner can’t list a company’s payslips', assertFails(getDocs(collection(hanu, 'companies/karoo/payslips'))));
+await t('Novyra’s owner reads Novyra’s own employees', assertSucceeds(getDoc(doc(hanu, 'employees/ne1'))));
+await t('A company can’t read Novyra’s employees', assertFails(getDoc(doc(karoo, 'employees/ne1'))));
+await t('Novyra staff without Payroll access can’t read Novyra’s employees', assertFails(getDoc(doc(acct('nov-staff', 'thandi@novyra.desk.novyradesk.com'), 'employees/ne1'))));
+await t('Novyra viewer can’t read Novyra’s payslips', assertFails(getDocs(collection(acct('nov-viewer', 'v@novyra.desk.novyradesk.com'), 'payslips'))));
+await t('Novyra staff given Payroll access read Novyra’s employees', assertSucceeds(getDoc(doc(acct('nov-pay', 'pay@novyra.desk.novyradesk.com'), 'employees/ne1'))));
+await t('A customer link can’t reach payslips', assertFails(getDoc(doc(anon, 'companies/karoo/payslips/p1'))));
+
 await env.cleanup();
 console.log(`\nRules: ${n - bad} of ${n} checks passed`);
 if (bad) process.exit(1);
