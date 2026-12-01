@@ -2510,7 +2510,8 @@ const ICON_BAN = svgI('<circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/>')
 const ICON_X = svgI('<path d="M18 6 6 18M6 6l12 12"/>');
 const stLabel = s => ({ Draft: 'Not sent', Open: 'Sent' })[s] || s;
 const pillClass = s => s.toLowerCase().replace(/\s/g, '');
-const qBase = q => `${q && q.proforma ? 'PF' : 'Q'}-${q.number}`;   // also the payment reference
+// A quote keeps the same reference when it is sent as a pro forma invoice (Q-1001 either way); it is also the payment reference
+const qBase = q => `Q-${q.number}`;
 const qKind = q => q && q.proforma ? 'Pro forma invoice' : 'Quote';
 const qRef = q => qBase(q) + ((q.rev || 1) > 1 ? ` Rev ${q.rev}` : '');
 const docNo = (d, kind) => kind === 'quote' ? qRef(d) : (d.number ? `INV-${d.number}` : 'New invoice');
@@ -4370,7 +4371,7 @@ function newQuoteDialog(preset) {
     <p class="hint">The number is also the payment reference. The date starts as today; change it if you need to.</p>`;
   openModal(dlg('New quote', body, `<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-create>Create quote</button>`, 'mid'), m => {
     const pc = $('.pick-card', m); let kind = 'quote';
-    $$('[data-nqk]', m).forEach(b => b.addEventListener('click', () => { kind = b.dataset.nqk; $$('[data-nqk]', m).forEach(o => o.setAttribute('aria-pressed', String(o === b))); $('#nq-ref', m).textContent = (kind === 'proforma' ? 'PF-' : 'Q-') + nextQuote(); }));
+    $$('[data-nqk]', m).forEach(b => b.addEventListener('click', () => { kind = b.dataset.nqk; $$('[data-nqk]', m).forEach(o => o.setAttribute('aria-pressed', String(o === b))); $('#nq-ref', m).textContent = 'Q-' + nextQuote(); }));
     const drawCard = () => {
       pc.innerHTML = card();
       const e = $('[data-edit-picked]', m); if (e) e.addEventListener('click', () => clientDialog(picked, c => newQuoteDialog(c), () => newQuoteDialog(picked)));
