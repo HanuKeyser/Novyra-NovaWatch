@@ -765,6 +765,16 @@ a.back{color:var(--soft);text-decoration:none;font-weight:600;font-size:13px;dis
 a.back:hover{text-decoration:underline}
 @media (max-width:700px){.actionbar .actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:10px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}.actionbar .actions::-webkit-scrollbar{display:none}.actionbar .actions .btn{flex:none}}
 /* monthly billing + expenses */
+.pmbar{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--ink2)}
+.pmbar .pm-dot{width:9px;height:9px;border-radius:50%;background:var(--dim);margin-top:5px;flex:none}
+.pmbar.ok .pm-dot{background:var(--good,#3fb27f)}.pmbar.late{border-color:var(--warn)}.pmbar.late .pm-dot{background:var(--warn)}
+.pmbar .pm-t{min-width:0}.pm-total{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;margin:0}
+.filters.ptabs{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}.filters.pm-range{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;align-items:center}.filters.pm-range input{margin-left:6px;min-width:150px}.filters.pm-mode{display:flex;width:fit-content;max-width:100%;margin:0 0 12px}
+.pm-set{display:grid;gap:14px}.pm-set h3,.pm-set p,.pm-set .field{margin:0}.pm-set .chk{display:flex;width:100%}.pm-total b{font-size:15px}.pm-note{margin:0 0 10px}.pm-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pm-invs{display:grid;gap:8px;margin-top:8px}.pm-inv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.pm-inv .sub{display:block}.pm-quick{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}.pm-depbox{padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.pm-over{color:var(--warn);margin:-4px 0 10px}.pm-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}.pm-set{max-width:640px}.pm-setfoot{margin-top:14px}
+
 .strip.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:700px){.strip.three{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px) and (min-width:701px){.strip.three .stat:last-child{grid-column:auto}}
@@ -1083,17 +1093,18 @@ details.hch[open] ul,details.adv[open]>*:not(summary){animation:fadein .18s ease
 .list td.r,.list th.r{white-space:nowrap}
 .li{min-width:820px}
 @media (max-width:760px){
-  .table-wrap:has(.lq,.li,.lc,.lp,.le){overflow:visible;border:0;background:none;box-shadow:none}
-  .list.lq,.list.li,.list.lc,.list.lp,.list.le{min-width:0 !important;display:block;border:0}
-  .list.lq thead,.list.li thead,.list.lc thead,.list.lp thead,.list.le thead{display:none}
-  .list.lq tbody,.list.li tbody,.list.lc tbody,.list.lp tbody,.list.le tbody{display:grid;gap:10px}
-  .list.lq tr,.list.li tr,.list.lc tr,.list.lp tr,.list.le tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center;padding:14px 16px;background:var(--ink2);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,48,.04)}
-  .list.lq td,.list.li td,.list.lc td,.list.lp td,.list.le td{display:block;padding:0 !important;border:0 !important;min-width:0;height:auto}
+  .table-wrap:has(.lq,.li,.lc,.lp,.le,.lpay){overflow:visible;border:0;background:none;box-shadow:none}
+  .list.lq,.list.li,.list.lc,.list.lp,.list.le,.list.lpay{min-width:0 !important;display:block;border:0}
+  .list.lq thead,.list.li thead,.list.lc thead,.list.lp thead,.list.le thead,.list.lpay thead{display:none}
+  .list.lq tbody,.list.li tbody,.list.lc tbody,.list.lp tbody,.list.le tbody,.list.lpay tbody{display:grid;gap:10px}
+  .list.lq tr,.list.li tr,.list.lc tr,.list.lp tr,.list.le tr,.list.lpay tr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:6px;align-items:center;padding:14px 16px;background:var(--ink2);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,48,.04)}
+  .list.lq td,.list.li td,.list.lc td,.list.lp td,.list.le td,.list.lpay td{display:block;padding:0 !important;border:0 !important;min-width:0;height:auto}
   .list td:nth-child(even){text-align:right}
   .lq td:nth-child(1){grid-area:1/1}.lq td:nth-child(6){grid-area:1/2}.lq td:nth-child(3){grid-area:2/1}.lq td:nth-child(4){grid-area:2/2}.lq td:nth-child(2){grid-area:3/1;color:var(--dim);font-size:12.5px}.lq td:nth-child(7){grid-area:3/2;justify-self:end;text-align:right}.lq td:nth-child(5),.lq td:nth-child(8){display:none !important}
   .li td:nth-child(1){grid-area:1/1}.li td:nth-child(7){grid-area:1/2}.li td:nth-child(3){grid-area:2/1}.li td:nth-child(5){grid-area:2/2}.li td:nth-child(2){grid-area:3/1;color:var(--dim);font-size:12.5px}.li td:nth-child(4){grid-area:3/2;color:var(--dim);font-size:12.5px}.li td:nth-child(6),.li td:nth-child(8){display:none !important}
   .lc td:nth-child(1){grid-area:1/1}.lc td:nth-child(6){grid-area:1/2}.lc td:nth-child(2){grid-area:2/1/2/3;text-align:left;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis}.lc td:nth-child(3),.lc td:nth-child(4),.lc td:nth-child(5){display:none !important}
   .lp td:nth-child(1){grid-area:1/1}.lp td:nth-child(6){grid-area:1/2}.lp td:nth-child(5){grid-area:2/1;text-align:left;color:var(--dim);font-size:12.5px}.lp td:nth-child(3){grid-area:2/2}.lp td:nth-child(2),.lp td:nth-child(4){display:none !important}
+  .lpay td:nth-child(2){grid-area:1/1;text-align:left}.lpay td:nth-child(5){grid-area:1/2}.lpay td:nth-child(1){grid-area:2/1;color:var(--dim);font-size:12.5px;text-align:left}.lpay td:nth-child(4){grid-area:2/2}.lpay td:nth-child(3){display:none !important}
   .le td:nth-child(2){grid-area:1/1;text-align:left}.le td:nth-child(5){grid-area:1/2}.le td:nth-child(1){grid-area:2/1;color:var(--dim);font-size:12.5px;text-align:left}.le td:nth-child(3){grid-area:2/2}.le td:nth-child(4){display:none !important}
 }
 /* settings tabs scroll sideways on phones instead of wrapping */
@@ -2412,9 +2423,9 @@ function loginDetailsDialog(title, who, acc, pass, slug) {
 }
 // Novyra's desk keeps Novyra's details until they are saved; every other company starts blank
 const isNovyraAccount = () => !SLUG && !DEMO && (!loginEmail() || isNovyraOwnerLogin());
-const ACCESS = [['quotes', 'Quotes'], ['invoices', 'Invoices and monthly billing'], ['clients', 'Customers'], ['calendar', 'Content calendar'], ['expenses', 'Expenses'], ['prices', 'Price list'], ['settings', 'Settings'], ['payroll', 'Payroll (employees and payslips)']];
+const ACCESS = [['quotes', 'Quotes'], ['invoices', 'Invoices and monthly billing'], ['clients', 'Customers'], ['calendar', 'Content calendar'], ['expenses', 'Expenses'], ['prices', 'Price list'], ['settings', 'Settings'], ['payroll', 'Payroll (employees and payslips)'], ['payments', 'Payments received']];
 const ROLES = { owner: ['Owner', 'Everything, including team members and settings.'], admin: ['Admin', 'Everything except managing the team.'], staff: ['Staff', 'Only the areas you tick.'], viewer: ['Viewer', 'Can look at the areas you tick, but not change them.'] };
-const can = area => { if (isOwnerLogin() || ME.role === 'owner' || ME.role === 'admin') return area !== 'team' || isOwnerLogin() || ME.role === 'owner'; return !!(ME.access || {})[area]; };
+const can = area => { if (area === 'payments' && !isOwnerLogin() && ME.role !== 'owner' && ME.role !== 'admin') return !!((ME.access || {}).payments || (ME.access || {}).invoices); if (isOwnerLogin() || ME.role === 'owner' || ME.role === 'admin') return area !== 'team' || isOwnerLogin() || ME.role === 'owner'; return !!(ME.access || {})[area]; };
 const AV_COLORS = ['#2f63d6', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#0d9488', '#0284c7', '#0b0f1e'];
 const userInitials = u => String(u.initials || initials(u.name) || '?').toUpperCase().slice(0, 2);
 const CLIENT_COLORS = ['#2f63d6', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#dc2626', '#ea580c', '#b45309', '#16a34a', '#0d9488', '#0284c7', '#475569'];
@@ -2947,6 +2958,8 @@ function demoSeed() {
     megan: { firstName: 'Megan', lastName: 'Botha', idType: 'id', idNumber: '0102145678086', taxNumber: '', employeeNo: 'E003', jobTitle: 'Office and bookings', department: 'Office', startDate: '2025-02-01', email: 'megan@greenleafgarden.example', freq: 'monthly', payBasis: 'salary', salary: 12500, hours: 160, uif: true, medMembers: 0,
       recurring: [{ type: 'earn', kind: 'cell', label: 'Cellphone allowance', amount: 350 }], bank: { bank: 'Example Bank', holder: 'M Botha', account: '1020304050', branch: '051001' }, leave: { annual: 4, sick: 28, family: 3, since: d(-60), accrual: '' }, active: true } };
   Object.entries(E).forEach(([id, e]) => { S['employees/' + id] = { ...e, createdAt: at(-60), updatedAt: at(-60) }; });
+  S['deposits/d1'] = { amount: 650, date: todayIso(), method: 'EFT', reference: 'PROFIT 4471', payer: 'KLOOF STREET CAFE', note: '', at: new Date().toISOString(), by: 'Demo' };
+  S['settings/payments'] = { to: ['finance@example.com'], time: '08:00', weekdays: true, waiting: true };
   S['payroll/settings'] = { payeRef: '7012345678', uifRef: 'U012345678', sdl: false, payDay: 25, address: '12 Kloof Street, Gardens, Cape Town, 8001' };
   const lm = (() => { const x = new Date(t + 'T00:00:00'); x.setDate(0); return iso(x).slice(0, 7); })();
   ['lindiwe', 'sipho', 'megan'].forEach((id, i) => { const e = { id, ...E[id] }, ps = draftFor(e, monthEnd(lm));
@@ -2997,7 +3010,7 @@ function route() {
   if (m) { view.tab = m[1] + 's'; view.open = { kind: m[1], id: m[2] }; }
   else {
     if (h === 'search') { history.replaceState(null, '', '#home'); setTimeout(() => openSearch(), 50); }
-    const SUBS = { home: 'overview', clients: 'clients', prices: 'prices', settings: 'settings', bank: 'settings', search: 'overview', profile: 'profile', plans: 'plans', expenses: 'expenses', calendar: 'calendar', company: 'company', team: 'team', trash: 'trash', payroll: 'payroll' };
+    const SUBS = { home: 'overview', clients: 'clients', prices: 'prices', settings: 'settings', bank: 'settings', search: 'overview', profile: 'profile', plans: 'plans', expenses: 'expenses', calendar: 'calendar', company: 'company', team: 'team', trash: 'trash', payroll: 'payroll', payments: 'payments' };
     const moved = { 'settings-profile': 'profile', 'settings-company': 'company', 'settings-team': 'team', 'settings-deleted': 'home', trash: 'home' };
     if (moved[h]) { history.replaceState(null, '', '#' + moved[h]); return route(); }
     const sm = h.match(/^settings-([a-z]+)$/);
@@ -3135,7 +3148,7 @@ const SUB_ICONS = {
   prices: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>' };
 function portalHTML() {
-  return ({ overview: homeHTML, clients: clientsHTML, prices: pricesHTML, settings: settingsHTML, profile: profilePageHTML, company: companyPageHTML, team: teamPageHTML, search: searchHTML, plans: plansHTML, expenses: expensesHTML, calendar: calendarHTML, payroll: payrollHTML }[view.sub || 'overview'])();
+  return ({ overview: homeHTML, clients: clientsHTML, prices: pricesHTML, settings: settingsHTML, profile: profilePageHTML, company: companyPageHTML, team: teamPageHTML, search: searchHTML, plans: plansHTML, expenses: expensesHTML, calendar: calendarHTML, payroll: payrollHTML, payments: paymentsHTML }[view.sub || 'overview'])();
 }
 const SIDE_ICONS = { ...SUB_ICONS,
   profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
@@ -3160,15 +3173,16 @@ const SIDE_ICONS = { ...SUB_ICONS,
   team: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
   activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
   trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>' };
+SIDE_ICONS.payments = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>';
 SIDE_ICONS.payroll = '<rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.6"/><path d="M6.5 9.5v6M17.5 9.5v6M7 3.5h10"/>';
 const sicon = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SIDE_ICONS[k]}</svg>`;
 const MENU = [
   { k: 'sales', l: 'Sales', items: [['clients', 'clients', 'Customers'], ['quotes', 'quotes', 'Quotes'], ['prices', 'prices', 'Price list']] },
-  { k: 'money', l: 'Finances', items: [['invoices', 'invoices', 'Invoices'], ['plans', 'plans', 'Monthly billing'], ['expenses', 'expenses', 'Expenses']] },
+  { k: 'money', l: 'Finances', items: [['invoices', 'invoices', 'Invoices'], ['payments', 'payments', 'Payments'], ['plans', 'plans', 'Monthly billing'], ['expenses', 'expenses', 'Expenses']] },
   { k: 'marketing', l: 'Marketing', items: [['calendar', 'calendar', 'Content calendar']] },
   { k: 'business', l: 'Business', items: [['company', 'company', 'Business info'], ['team', 'team', 'Team'], ['payroll', 'payroll', 'Payroll']] }];
 const MENU_V = 2;
-const AREA_OF = { quotes: 'quotes', invoices: 'invoices', plans: 'invoices', clients: 'clients', calendar: 'calendar', expenses: 'expenses', prices: 'prices', settings: 'settings', company: 'settings', team: 'team', activity: 'team', trash: 'settings', payroll: 'payroll' };
+const AREA_OF = { quotes: 'quotes', invoices: 'invoices', plans: 'invoices', clients: 'clients', calendar: 'calendar', expenses: 'expenses', prices: 'prices', settings: 'settings', company: 'settings', team: 'team', activity: 'team', trash: 'settings', payroll: 'payroll', payments: 'payments' };
 const menuKey = () => (loginEmail() || 'owner').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 function menuGroups() {
   const m = state.menu || {}, hidden = new Set(m.hidden || []);
@@ -3186,9 +3200,11 @@ function sideHTML() {
   const side = $('#side'); if (!side) return;
   const cur = view.open ? view.open.kind + 's' : view.tab === 'home' ? view.sub : view.tab;
   const ready = db && coreReady();
+  if (ready) ensurePayments();
   const late = ready ? state.invoices.filter(v => invoiceStatus(v) === 'Overdue').length : 0;
   const counts = !ready ? {} : { quotes: [state.quotes.filter(q => q.status === 'Open').length], invoices: [late || state.invoices.filter(v => v.status === 'Sent').length, late], plans: [state.plans.filter(p => p.active).length], clients: [state.clients.length], trash: [state.trash.length],
-    calendar: [calendarItems().filter(c => c.date >= todayIso() && c.date <= addDays(todayIso(), 7) && c.status !== 'Posted').length] };
+    calendar: [calendarItems().filter(c => c.date >= todayIso() && c.date <= addDays(todayIso(), 7) && c.status !== 'Posted').length],
+    payments: [(state.deposits || []).length, true] };
   const it = (k, h, l) => { const [n, hot] = counts[k] || []; return `<a class="it" href="#${h}" ${cur === k ? 'aria-current="page"' : ''} title="${l}">${sicon(k)}<span>${l}</span>${n ? `<em class="${hot ? 'hot' : ''}">${n}</em>` : ''}</a>`; };
   const groups = menuGroups().map(g => ({ ...g, items: g.items.filter(i => !i[3] && can(AREA_OF[i[0]])) })).filter(g => g.items.length);
   side.innerHTML = `${can('quotes') ? `<button class="new" type="button" data-side-new title="New quote">${sicon('plus')}<span>New quote</span></button>` : ''}
@@ -3338,6 +3354,9 @@ function homeHTML() {
   state.quotes.filter(q => q.status === 'Draft').forEach(q => items.push({ h: `quote-${q.id}`, tone: 'info', t: `${qRef(q)} hasn’t been sent`, s: `${q.client && q.client.business || 'No customer'} · not sent yet, ${money(calc(q).total)}`, d: q.date }));
   state.quotes.filter(q => q.status === 'Accepted' && !state.invoices.some(v => v.quoteId === q.id && v.status !== 'Cancelled')).forEach(q => items.push({ h: `quote-${q.id}`, tone: 'info', t: `${qRef(q)} was accepted`, s: `${q.client && q.client.business || 'No customer'} · create the invoice when the work is approved`, d: q.decidedAt ? q.decidedAt.slice(0, 10) : q.date }));
   state.invoices.filter(v => v.status === 'Draft').forEach(v => items.push({ h: `invoice-${v.id}`, tone: 'info', t: v.period ? `${monthLabel(v.period)} invoice is ready` : `${v.number ? 'INV-' + v.number : 'Invoice'} for ${v.quoteRef || 'a quote'} hasn’t been sent`, s: `${v.client && v.client.business || 'No customer'} · ${v.period ? 'monthly package, check it and send it' : 'send it when you’re ready'}`, d: v.date }));
+  if (can('payments') && state.pmLoaded === 3) { const du = pmDue(), fr = pmNewRows().length, un = state.deposits.length;
+    if (du.k === 'late') items.unshift({ h: 'payments', tone: 'warn', t: 'Today’s payments report hasn’t been sent', s: `Due by ${pmCfg().time || '08:00'} · ${fr} new payment${fr === 1 ? '' : 's'} to report` });
+    if (un) items.push({ h: 'payments', tone: 'warn', t: `${un} payment${un === 1 ? '' : 's'} not matched to an invoice`, s: 'Money received that still needs an invoice' }); }
   const recent = [...state.quotes.map(q => ({ h: `quote-${q.id}`, n: qRef(q), c: q.client && q.client.business, t: calc(q).total, st: quoteStatus(q), u: q.updatedAt || q.createdAt || '' })),
     ...state.invoices.map(v => ({ h: `invoice-${v.id}`, n: v.number ? 'INV-' + v.number : v.period ? monthLabel(v.period).replace(/ \d{4}$/, '') + '' : 'Invoice', c: v.client && v.client.business, t: calc(v).total, st: invoiceStatus(v), u: v.updatedAt || v.createdAt || '' }))].sort((a, b) => b.u.localeCompare(a.u)).slice(0, 6);
   return `<div class="head"><div class="actions"><button class="btn" data-add-client>Add customer</button><button class="btn primary" data-new>New quote</button></div></div>
@@ -3641,6 +3660,251 @@ function planDialog(plan, fromQuote) {
       $('[data-yes]', m2).addEventListener('click', async () => { try { await db.collection('plans').doc(p.id).update({ active: false, stoppedAt: new Date().toISOString(), stoppedBy: ME.name }); closeModal(); toast('Monthly billing stopped'); } catch { toast('Not removed. Check your connection.'); } }); }));
   });
   draw();
+}
+
+/* ---------- payments received: the log, payments not matched yet, and the morning report ---------- */
+const PM_METHODS = ['EFT', 'Cash', 'Card', 'Other'];
+const PM_RANGES = [['new', 'New since last report'], ['today', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This week'], ['month', 'This month'], ['date', 'Pick a date']];
+const pmCfg = () => ({ to: [], time: '08:00', weekdays: true, waiting: true, ...(state.pmset || {}) });
+const pmCust = v => (v.client && v.client.business) || 'No customer name';
+const pmTime = s => s ? new Date(s).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+const pmOpenInvoices = () => state.invoices.filter(v => v.status === 'Sent' && calc(v).due > 0.004);
+// payments land in the invoice itself (so its receipt and status stay right); only money nobody has matched yet is kept apart
+function ensurePayments() {
+  if (state.pmOn || !db || !can('payments')) return; state.pmOn = true; state.deposits = state.deposits || [];
+  const quiet = k => e => { console.warn('payments', k, e && e.code); state.pmErr = true; if (view.sub === 'payments') render(); };
+  db.collection('deposits').onSnapshot(s => { state.deposits = s.docs.map(x => ({ id: x.id, ...x.data() })).sort((a, b) => (b.at || '').localeCompare(a.at || '')); state.pmLoaded = (state.pmLoaded || 0) | 1; render(); }, quiet('deposits'));
+  db.doc('settings/payments').onSnapshot(s => { state.pmset = s.exists ? s.data() : {}; state.pmLoaded = (state.pmLoaded || 0) | 2; render(); }, quiet('settings'));
+}
+function payStanding(v) {
+  const c = calc(v);
+  if (v.status === 'Cancelled') return { k: 'cancelled', label: 'Invoice cancelled', text: 'This invoice was cancelled.' };
+  if (c.due <= 0.004) return { k: 'paid', label: 'Paid in full', text: 'PAID IN FULL. Cleared to proceed and to release the final files.' };
+  if (c.paid >= c.deposit - 0.005) return { k: 'paid', label: 'Cleared to start', text: `DEPOSIT RECEIVED. Cleared to start. ${money(c.due)} still to come.` };
+  return { k: 'partpaid', label: 'Not cleared yet', text: `PART PAID. Not cleared yet: ${money(c.deposit - c.paid)} more is needed to start. ${money(c.due)} still owed.` };
+}
+function pmIn(p, k, date) {
+  const t = todayIso(), d = p.date || (p.at ? iso(new Date(p.at)) : ''), s = pmCfg().lastSentAt;
+  if (k === 'new') return s ? (p.at || '') > s : (p.at ? iso(new Date(p.at)) === t : d === t);
+  if (k === 'today') return d === t;
+  if (k === 'yesterday') return d === addDays(t, -1);
+  if (k === 'week') { const dow = (new Date(t + 'T00:00:00').getDay() + 6) % 7; return d >= addDays(t, -dow) && d <= t; }
+  if (k === 'month') return d.slice(0, 7) === t.slice(0, 7);
+  return d === (date || t);
+}
+function pmRows(k, date) {
+  return state.invoices.flatMap(v => (v.payments || []).map((p, i) => ({ v, p, i }))).filter(r => pmIn(r.p, k, date))
+    .sort((a, b) => (b.p.at || b.p.date || '').localeCompare(a.p.at || a.p.date || ''));
+}
+const pmSum = rows => rows.reduce((a, r) => a + (Number((r.p || r).amount) || 0), 0);
+const pmWaiting = () => pmOpenInvoices().sort((a, b) => (a.dueDate || '9').localeCompare(b.dueDate || '9'));
+function pmRangeLabel() {
+  const k = view.pmRange || 'new', t = todayIso(), long = s => new Date(s + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  if (k === 'today') return `Received on ${long(t)}`; if (k === 'yesterday') return `Received on ${long(addDays(t, -1))}`;
+  if (k === 'week') return 'Received this week'; if (k === 'month') return 'Received this month'; if (k === 'date') return `Received on ${long(view.pmDate || t)}`;
+  const s = pmCfg().lastSentAt; return s ? `Received since the last report (${fmtWhen(s)})` : `Received today (${long(t)})`;
+}
+// where today's report stands: sent, still to come before the set time, late, or not needed (weekend)
+function pmDue() {
+  const c = pmCfg(), now = new Date(), t = todayIso();
+  if (c.lastSentAt && iso(new Date(c.lastSentAt)) === t) return { k: 'sent' };
+  if (c.weekdays && (now.getDay() === 0 || now.getDay() === 6)) return { k: 'off' };
+  const [h, m] = String(c.time || '08:00').split(':').map(Number), due = new Date(); due.setHours(h || 0, m || 0, 0, 0);
+  return { k: now >= due ? 'late' : 'soon' };
+}
+const pmNewRows = () => pmRows('new');
+
+function paymentsHTML() {
+  if (!can('payments')) return `<div class="notice">You don’t have access to Payments. Ask the owner to give it to you.</div>`;
+  ensurePayments();
+  if (state.pmErr) return `<div class="notice bad">Payments couldn’t be opened. Reload the page, or ask the owner to check your access.</div>`;
+  if ((state.pmLoaded || 0) !== 3) return `<div class="notice">Loading payments…</div>`;
+  const tab = view.pmtab || 'received', c = pmCfg(), dep = state.deposits, wait = pmWaiting(), t = todayIso();
+  const today = pmRows('today'), late = wait.filter(v => v.dueDate && t > v.dueDate), owed = wait.reduce((a, v) => a + calc(v).due, 0), depSum = dep.reduce((a, d) => a + (Number(d.amount) || 0), 0);
+  const n = (x, w) => `${x} ${w}${x === 1 ? '' : 's'}`;
+  const strip = `<section class="strip three" aria-label="Summary">
+    <div class="stat"><span class="label">Received today</span><b class="num ${today.length ? 'good' : ''}">${money0(pmSum(today))}</b><span class="sub">${today.length ? n(today.length, 'payment') : 'Nothing recorded yet today'}</span></div>
+    <div class="stat"><span class="label">Waiting for payment</span><b class="num spark">${money0(owed)}</b><span class="sub">${n(wait.length, 'invoice')}${late.length ? ` · ${late.length} overdue` : ''}</span></div>
+    <div class="stat"><span class="label">Not matched yet</span><b class="num ${dep.length ? 'warn' : ''}">${dep.length ? money0(depSum) : 'None'}</b><span class="sub">${dep.length ? n(dep.length, 'payment') + ' to match to an invoice' : 'Every payment is matched'}</span></div></section>`;
+  const du = pmDue(), fresh = pmNewRows().length;
+  const bar = du.k === 'sent' ? `<div class="pmbar ok"><i class="pm-dot"></i><span class="pm-t"><b>Today’s report was sent at ${esc(pmTime(c.lastSentAt))}</b> by ${esc(c.lastSentBy || 'someone')}${c.lastSentCount != null ? ` · ${n(c.lastSentCount, 'payment')}` : ''}${fresh ? `<br><span class="sub">${n(fresh, 'payment')} recorded since then</span>` : ''}</span></div>`
+    : du.k === 'late' ? `<div class="pmbar late"><i class="pm-dot"></i><span class="pm-t"><b>Today’s payments report hasn’t been sent</b><br><span class="sub">It was due by ${esc(c.time || '08:00')} · ${n(fresh, 'new payment')} to report</span></span></div>`
+    : `<div class="pmbar"><i class="pm-dot"></i><span class="pm-t"><b>${du.k === 'off' ? 'No report needed today' : `Send the payments report by ${esc(c.time || '08:00')}`}</b><br><span class="sub">${n(fresh, 'new payment')} since the last report</span></span></div>`;
+  const tabs = `<div class="filters ptabs"><button class="chipbtn" data-pm-tab="received" aria-pressed="${tab === 'received'}">Received</button><button class="chipbtn" data-pm-tab="unmatched" aria-pressed="${tab === 'unmatched'}">Not matched${dep.length ? ` (${dep.length})` : ''}</button><button class="chipbtn" data-pm-tab="waiting" aria-pressed="${tab === 'waiting'}">Waiting (${wait.length})</button><button class="chipbtn" data-pm-tab="settings" aria-pressed="${tab === 'settings'}">Report settings</button></div>`;
+  let body = '';
+  if (tab === 'received') {
+    const k = view.pmRange || 'new', rows = pmRows(k, view.pmDate), total = pmSum(rows);
+    const chips = `<div style="display:block;clear:both"></div><div class="filters pm-range" style="margin-top:10px">${PM_RANGES.map(([v, l]) => `<button class="chipbtn" data-pm-range="${v}" aria-pressed="${k === v}">${l}</button>`).join('')}${k === 'date' ? `<input type="date" id="pm-date" value="${esc(view.pmDate || t)}" max="${t}" aria-label="Day">` : ''}</div>`;
+    const tr = rows.map(({ v, p, i }) => { const st = payStanding(v);
+      return `<tr data-pm-inv="${v.id}" tabindex="0"><td class="num">${fmtDate(p.date)}${p.at ? `<div class="sub">${esc(pmTime(p.at))}</div>` : ''}</td>
+        <td><div class="client">${esc(pmCust(v))}</div><div class="sub">INV-${v.number}${p.by ? ` · recorded by ${esc(p.by)}` : ''}</div></td>
+        <td class="sub">${esc(p.method || '—')}${p.reference ? `<div>ref ${esc(p.reference)}</div>` : ''}</td>
+        <td><span class="pill ${st.k}">${esc(st.label)}</span></td><td class="r num"><b>${money(p.amount)}</b></td></tr>`; }).join('');
+    body = `${chips}<div class="table-wrap">${rows.length ? `<table class="list lpay"><thead><tr><th>Date</th><th>Customer and invoice</th><th>How</th><th>Invoice now</th><th class="r">Amount</th></tr></thead><tbody>${tr}</tbody></table>`
+      : emptyBox(k === 'new' ? 'Nothing new to report' : 'No payments here', k === 'new' ? 'Payments recorded since the last report show here. Press “Record payment” when money comes in.' : 'No payments were received in this period.')}</div>${rows.length ? `<p class="pm-total"><span>${n(rows.length, 'payment')}</span><b class="num">${money(total)}</b></p>` : ''}`;
+  } else if (tab === 'unmatched') {
+    const tr = dep.map(d => `<tr><td class="num">${fmtDate(d.date)}</td><td><div class="client">${esc(d.payer || 'Unknown payer')}</div><div class="sub">${d.reference ? `ref ${esc(d.reference)} · ` : ''}captured by ${esc(d.by || '—')}${d.note ? ` · ${esc(d.note)}` : ''}</div></td>
+      <td class="sub">${esc(d.method || '—')}</td><td class="pm-act"><button class="btn small primary" data-pm-match="${d.id}">Match to invoice</button><button class="btn small ghost danger" data-pm-del="${d.id}" aria-label="Remove">Remove</button></td><td class="r num"><b>${money(d.amount)}</b></td></tr>`).join('');
+    body = `<p class="sub pm-note">Money you can see in the bank but can’t place yet. When you know whose it is, press “Match to invoice”. It then counts as received on that invoice and goes into the next report.</p>
+      <div class="table-wrap">${dep.length ? `<table class="list lpay"><thead><tr><th>Date</th><th>Paid by</th><th>How</th><th></th><th class="r">Amount</th></tr></thead><tbody>${tr}</tbody></table>` : emptyBox('Nothing waiting to be matched', 'When a payment arrives and you don’t know which invoice it is for, record it as “not matched yet”.')}</div>`;
+  } else if (tab === 'waiting') {
+    const tr = wait.map(v => { const cc = calc(v), need = Math.max(0, r2(cc.deposit - cc.paid)), lateD = v.dueDate && t > v.dueDate ? ageDays(v.dueDate) : 0;
+      return `<tr data-pm-pay="${v.id}" tabindex="0"><td class="num">${v.dueDate ? fmtDate(v.dueDate) : '—'}${lateD ? `<div class="sub bad">${n(lateD, 'day')} late</div>` : ''}</td>
+        <td><div class="client">${esc(pmCust(v))}</div><div class="sub">INV-${v.number} · ${money(cc.total)} in total${cc.paid > 0 ? `, ${money(cc.paid)} paid` : ''}</div></td>
+        <td class="sub">${need > 0 ? `${money(need)} needed to start` : 'Cleared to start'}</td><td><span class="pill ${lateD ? 'overdue' : cc.paid > 0 ? 'partpaid' : 'unpaid'}">${lateD ? 'Overdue' : cc.paid > 0 ? 'Part paid' : 'Unpaid'}</span></td><td class="r num"><b>${money(cc.due)}</b></td></tr>`; }).join('');
+    body = `<p class="sub pm-note">Sent invoices that aren’t paid yet, oldest first. Press one when its payment comes in.</p><div class="table-wrap">${wait.length ? `<table class="list lpay"><thead><tr><th>Due</th><th>Customer and invoice</th><th>To start work</th><th>Status</th><th class="r">Still owed</th></tr></thead><tbody>${tr}</tbody></table>` : emptyBox('Nothing waiting', 'Every sent invoice has been paid.')}</div>`;
+  } else {
+    body = `<section class="panel pm-set"><h3>Morning payments report</h3>
+      <p class="sub">The report tells your team which payments came in and which jobs can go ahead. Novyra Desk can’t send it by itself at a set time. Open Payments at the start of the day and press “Send report”; this page and the Overview remind you if it hasn’t gone out by the time below.</p>
+      <label class="field"><span>Send the report to</span><textarea id="pm-to" rows="3" placeholder="One email address per line, or separated by commas">${esc((c.to || []).join('\n'))}</textarea></label>
+      <div class="grid2"><label class="field"><span>It should be sent by</span><input id="pm-time" type="time" value="${esc(c.time || '08:00')}"></label><div></div></div>
+      <label class="chk"><input type="checkbox" id="pm-wk" ${c.weekdays !== false ? 'checked' : ''}><span>Weekdays only (don’t remind me on Saturday or Sunday)</span></label>
+      <label class="chk"><input type="checkbox" id="pm-wt" ${c.waiting !== false ? 'checked' : ''}><span>Include invoices still waiting for payment in the report</span></label>
+      <div class="pm-setfoot"><button class="btn primary" data-pm-saveset>Save settings</button></div></section>`;
+  }
+  return `<div class="head"><button class="btn" data-pm-report>Send report</button><button class="btn primary" data-pm-new>Record payment</button></div>${strip}${bar}${tabs}${body}`;
+}
+
+async function pmAddToInvoice(v, pay) {
+  const d = clone(v), now = new Date().toISOString();
+  d.payments = d.payments || []; d.history = d.history || [];
+  d.payments.push({ amount: pay.amount, date: pay.date, note: pay.note || '', method: pay.method || '', reference: pay.reference || '', shareId: newToken(), at: now, by: ME.name });
+  d.history.push({ at: now, title: `Payment of ${money(pay.amount)} recorded`, note: pay.note || '', changes: [`Paid on ${fmtDate(pay.date)}${pay.method ? ' by ' + pay.method : ''}${pay.reference ? ' (ref ' + pay.reference + ')' : ''}`, `Still owed: ${money(calc(d).due)}`, `Recorded by ${ME.name}`] });
+  d.updatedAt = now;
+  await save('invoices', d);
+  syncDocShares(d, 'invoice'); logActivity('payment', `${money(pay.amount)} recorded on INV-${d.number}`, `invoice-${d.id}`);
+  return d;
+}
+
+function payDialog(pre) {
+  pre = pre || {}; const dep = pre.dep || null, open = pmOpenInvoices();
+  const key = v => v.clientId || norm(pmCust(v));
+  let x = { mode: pre.mode || 'invoice', cust: '', invoiceId: pre.invoiceId || '', amount: '', date: todayIso(), method: 'EFT', reference: '', payer: '', note: '' };
+  if (dep) Object.assign(x, { amount: dep.amount, date: dep.date || x.date, method: dep.method || 'EFT', reference: dep.reference || '', payer: dep.payer || '', note: dep.note || '' });
+  const pick = id => { const v = open.find(o => o.id === id); if (!v) return; x.invoiceId = id; x.cust = key(v); if (!dep) x.amount = calc(v).due; };
+  if (x.invoiceId) pick(x.invoiceId);
+  const custs = [...new Map(open.map(v => [key(v), pmCust(v)])).entries()].sort((a, b) => a[1].localeCompare(b[1], 'en', { sensitivity: 'base' }));
+  const read = m => ['amount', 'date', 'method', 'reference', 'payer', 'note'].forEach(k => { const e = $('#pm-' + k, m); if (e) x[k] = e.value; });
+  const body = () => {
+    const invs = open.filter(v => key(v) === x.cust), sel = open.find(o => o.id === x.invoiceId), cc = sel ? calc(sel) : null;
+    const modeBar = dep ? '' : `<div class="filters pm-mode" role="group" aria-label="What is it for"><button type="button" class="chipbtn" data-pm-mode="invoice" aria-pressed="${x.mode === 'invoice'}">For an invoice</button><button type="button" class="chipbtn" data-pm-mode="unmatched" aria-pressed="${x.mode === 'unmatched'}">I don’t know whose it is yet</button></div>`;
+    const depBox = dep ? `<div class="pm-depbox"><b>${money(dep.amount)}</b> from <b>${esc(dep.payer || 'an unknown payer')}</b> on ${fmtDate(dep.date)}${dep.reference ? ` · ref ${esc(dep.reference)}` : ''}</div>` : '';
+    const forInv = x.mode === 'invoice' ? `<section class="cbox"><div class="sec-h"><span class="label">Which invoice?</span></div>
+      <label class="field"><span>Customer</span><select id="pm-cust"><option value="">Choose a customer…</option>${custs.map(([k, n]) => `<option value="${esc(k)}" ${x.cust === k ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label>
+      ${x.cust ? `<div class="pm-invs">${invs.map(v => { const c2 = calc(v); return `<label class="pm-inv"><input type="radio" name="pm-inv" value="${v.id}" ${x.invoiceId === v.id ? 'checked' : ''}><span><b>INV-${v.number}</b><span class="sub">${v.dueDate ? 'Due ' + fmtDate(v.dueDate) : 'No due date'}${c2.paid > 0 ? ` · ${money(c2.paid)} paid already` : ''}</span></span><span class="num">${money(c2.due)} owed</span></label>`; }).join('')}</div>`
+        : `<p class="sub" style="margin:0">${open.length ? 'Choose the customer who paid and their invoices show here.' : 'There are no unpaid invoices. Record it as “I don’t know whose it is yet”, or send an invoice first.'}</p>`}</section>`
+      : `<section class="cbox"><label class="field"><span>Who paid? (name on the bank statement)</span><input id="pm-payer" value="${esc(x.payer)}" placeholder="For example: J SMITH TRADING" autofocus></label></section>`;
+    const quick = cc ? `<div class="pm-quick">${cc.deposit - cc.paid > 0.004 && cc.deposit < cc.due - 0.004 ? `<button type="button" class="chipbtn" data-pm-fill="${r2(cc.deposit - cc.paid)}">Deposit ${money(cc.deposit - cc.paid)}</button>` : ''}<button type="button" class="chipbtn" data-pm-fill="${cc.due}">Everything owed ${money(cc.due)}</button></div>` : '';
+    return `<div class="cgrid"><div class="ccol">${depBox}${modeBar}${forInv}</div>
+      <div class="ccol"><section class="cbox"><div class="grid2"><label class="field"><span>Amount received (R)</span><input id="pm-amount" type="number" min="0" step="0.01" value="${esc(x.amount)}" placeholder="0.00"></label>
+        <label class="field"><span>Date received</span><input id="pm-date" type="date" value="${esc(x.date)}" max="${todayIso()}"></label></div>${quick}<p class="sub pm-over" id="pm-over" hidden></p>
+        <div class="grid2"><label class="field"><span>How was it paid?</span><select id="pm-method">${PM_METHODS.map(m => `<option ${x.method === m ? 'selected' : ''}>${m}</option>`).join('')}</select></label>
+        <label class="field"><span>Bank reference</span><input id="pm-reference" value="${esc(x.reference)}" placeholder="As on the statement"></label></div>
+        ${x.mode === 'invoice' && !dep ? `<label class="field"><span>Paid by (optional)</span><input id="pm-payer" value="${esc(x.payer)}" placeholder="If it’s a different name than the customer"></label>` : ''}
+        <label class="field"><span>Note (optional)</span><textarea id="pm-note" rows="2">${esc(x.note)}</textarea></label></section></div></div>`;
+  };
+  const foot = () => `<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-pm-save>${dep ? 'Match payment' : x.mode === 'invoice' ? 'Record payment' : 'Save as not matched'}</button>`;
+  const draw = () => openModal(dlg(dep ? 'Match payment to an invoice' : 'Record a payment', body(), foot(), 'wide'), m => {
+    const over = () => { const sel = open.find(o => o.id === x.invoiceId), el = $('#pm-over', m); if (!el) return; const a = Number($('#pm-amount', m).value) || 0;
+      if (x.mode === 'invoice' && sel && a - calc(sel).due > 0.004) { el.hidden = false; el.textContent = `That’s ${money(a - calc(sel).due)} more than is still owed on INV-${sel.number}. Check the amount.`; } else el.hidden = true; };
+    $$('[data-pm-mode]', m).forEach(b => b.addEventListener('click', () => { read(m); x.mode = b.dataset.pmMode; draw(); }));
+    const cs = $('#pm-cust', m); if (cs) cs.addEventListener('change', () => { read(m); x.cust = cs.value; x.invoiceId = ''; const mine = open.filter(v => key(v) === x.cust); if (mine.length === 1) pick(mine[0].id); draw(); });
+    $$('[name=pm-inv]', m).forEach(r => r.addEventListener('change', () => { read(m); pick(r.value); draw(); }));
+    $$('[data-pm-fill]', m).forEach(b => b.addEventListener('click', () => { $('#pm-amount', m).value = b.dataset.pmFill; over(); }));
+    $('#pm-amount', m).addEventListener('input', over); over();
+    $('[data-pm-save]', m).addEventListener('click', async ev => {
+      read(m); const amount = r2(Number(x.amount) || 0), btn = ev.currentTarget;
+      if (amount <= 0) { toast('Type the amount that was received.'); $('#pm-amount', m).focus(); return; }
+      if (x.date > todayIso()) { toast('That date is in the future.'); return; }
+      const now = new Date().toISOString(), payer = (x.payer || '').trim();
+      if (x.mode === 'invoice') { const sv = open.find(o => o.id === x.invoiceId); if (!sv) { toast('Choose the customer and the invoice this payment is for.'); return; } if (amount - calc(sv).due > 0.004) { toast(`That is more than the ${money(calc(sv).due)} still owed on INV-${sv.number}. Check the amount.`); return; } }
+      else if (!payer && !x.reference.trim()) { toast('Type who paid or the bank reference, so it can be matched later.'); return; }
+      btn.disabled = true;
+      try {
+        if (x.mode === 'invoice') {
+          const v = open.find(o => o.id === x.invoiceId), d2 = await pmAddToInvoice(v, { amount, date: x.date, method: x.method, reference: x.reference.trim(), note: [payer && `Paid by ${payer}`, dep && 'Matched from a payment that wasn’t matched yet', x.note.trim()].filter(Boolean).join('. ') });
+          if (dep) await db.collection('deposits').doc(dep.id).delete();
+          closeModal(); view.pmtab = 'received'; view.pmRange = 'new'; toast(calc(d2).due <= 0.004 ? `Paid in full. INV-${d2.number} is cleared.` : `Payment recorded on INV-${d2.number}`); render();
+        } else {
+          await db.collection('deposits').doc(uid()).set(JSON.parse(JSON.stringify({ amount, date: x.date, method: x.method, reference: x.reference.trim(), payer, note: x.note.trim(), at: now, by: ME.name })));
+          logActivity('payment', `${money(amount)} received, not matched to an invoice yet${payer ? ' (' + payer + ')' : ''}`, 'payments');
+          closeModal(); view.pmtab = 'unmatched'; toast('Saved. Match it to an invoice when you know whose it is.'); render();
+        }
+      } catch { btn.disabled = false; toast('Not saved. Check your connection and try again.'); }
+    });
+  });
+  draw();
+}
+
+function pmReportText(rows, label, withWaiting) {
+  const L = [], t = todayIso(), n = (x, w) => `${x} ${w}${x === 1 ? '' : 's'}`;
+  L.push(`${BN()}: payments report`, `${label}`, `Reported by ${ME.name} at ${pmTime(new Date().toISOString())}`, '');
+  if (rows.length) {
+    L.push(`RECEIVED: ${n(rows.length, 'payment')} · ${money(pmSum(rows))}`, '');
+    rows.forEach(({ v, p }, i) => { L.push(`${i + 1}. ${pmCust(v)} · INV-${v.number} · ${money(p.amount)}${p.method ? ' · ' + p.method : ''}${p.reference ? ' · ref ' + p.reference : ''}`, `   ${payStanding(v).text}`); });
+    const clear = [...new Map(rows.filter(r => payStanding(r.v).k === 'paid').map(r => [r.v.id, r.v])).values()];
+    L.push('', clear.length ? `CLEARED TO PROCEED: ${clear.map(v => `${pmCust(v)} (INV-${v.number})`).join(', ')}` : 'CLEARED TO PROCEED: none from these payments');
+  } else L.push('RECEIVED: no payments in this period.');
+  const dep = state.deposits;
+  if (dep.length) { L.push('', `NOT MATCHED YET: ${n(dep.length, 'payment')} · ${money(dep.reduce((a, d) => a + (Number(d.amount) || 0), 0))}`, 'We can see these in the bank but don’t know which invoice they are for yet. Don’t start work on them.');
+    dep.forEach(d => L.push(`- ${money(d.amount)} · ${d.payer || 'unknown payer'}${d.reference ? ' · ref ' + d.reference : ''} · ${fmtDate(d.date)}`)); }
+  if (withWaiting) { const w = pmWaiting();
+    if (w.length) { L.push('', `STILL WAITING FOR PAYMENT: ${n(w.length, 'invoice')} · ${money(w.reduce((a, v) => a + calc(v).due, 0))}`);
+      w.slice(0, 15).forEach(v => { const c = calc(v), lateD = v.dueDate && t > v.dueDate ? ageDays(v.dueDate) : 0, need = Math.max(0, r2(c.deposit - c.paid));
+        L.push(`- ${pmCust(v)} · INV-${v.number} · ${money(c.due)} owed${need > 0 ? ` (${money(need)} needed to start)` : ' (cleared to start)'}${lateD ? ` · ${n(lateD, 'day')} overdue` : v.dueDate ? ` · due ${fmtDate(v.dueDate)}` : ''}`); });
+      if (w.length > 15) L.push(`…and ${w.length - 15} more in Novyra Desk.`); } }
+  return L.join('\n');
+}
+async function pmMarkSent(count, to) {
+  const c = { ...pmCfg(), lastSentAt: new Date().toISOString(), lastSentBy: ME.name, lastSentCount: count, to };
+  state.pmset = c; try { await db.doc('settings/payments').set(JSON.parse(JSON.stringify(c))); } catch (e) { console.warn('report mark', e); }
+  logActivity('payment', `Payments report sent (${count} payment${count === 1 ? '' : 's'})`, 'payments');
+}
+function pmReportDialog() {
+  const c = pmCfg(), rows = pmRows(view.pmRange || 'new', view.pmDate), label = pmRangeLabel(), mail = mailCfg(), ready = !!(mail.url && mail.secret);
+  let withWaiting = c.waiting !== false;
+  const parse = s => [...new Set(String(s || '').split(/[\s,;]+/).map(e => e.trim()).filter(Boolean))];
+  openModal(dlg('Send the payments report', `<p class="sub" style="margin:0 0 10px">${esc(label)} · ${rows.length} payment${rows.length === 1 ? '' : 's'}, ${money(pmSum(rows))}. Change the period on the Received tab first if you want a different one.</p>
+    <label class="field"><span>Send to</span><textarea id="pr-to" rows="2" placeholder="finance@… , team@…">${esc((c.to || []).join(', '))}</textarea></label>
+    <label class="chk"><input type="checkbox" id="pr-wait" ${withWaiting ? 'checked' : ''}><span>Include invoices still waiting for payment</span></label>
+    <label class="field"><span>Message (you can change it)</span><textarea id="pr-text" rows="16" class="pm-mono">${esc(pmReportText(rows, label, withWaiting))}</textarea></label>
+    ${ready ? '' : '<p class="sub" style="margin:0">Email sending isn’t set up (Settings, Email), so “Send email” opens your email app with the report ready to send.</p>'}`,
+    `<button class="btn ghost" data-close>Cancel</button><button class="btn" data-pr-copy>Copy</button><button class="btn" data-pr-wa>WhatsApp</button><button class="btn primary" data-pr-send>${ready ? 'Send email' : 'Open in email app'}</button>`, 'wide'), m => {
+    const text = () => $('#pr-text', m).value, to = () => parse($('#pr-to', m).value), subject = () => `${BN()} payments report: ${new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}`;
+    $('#pr-wait', m).addEventListener('change', e => { withWaiting = e.target.checked; $('#pr-text', m).value = pmReportText(rows, label, withWaiting); });
+    $('[data-pr-copy]', m).addEventListener('click', async () => { try { await navigator.clipboard.writeText(text()); } catch { $('#pr-text', m).select(); document.execCommand && document.execCommand('copy'); } await pmMarkSent(rows.length, to()); closeModal(); toast('Report copied. Paste it where your team will see it.'); render(); });
+    $('[data-pr-wa]', m).addEventListener('click', async () => { window.open('https://wa.me/?text=' + encodeURIComponent(text()), '_blank', 'noopener'); await pmMarkSent(rows.length, to()); closeModal(); toast('Choose who to send it to in WhatsApp'); render(); });
+    $('[data-pr-send]', m).addEventListener('click', async ev => {
+      const rec = to(), bad = rec.filter(e => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)); if (!rec.length) { toast('Type who the report goes to.'); $('#pr-to', m).focus(); return; } if (bad.length) { toast(`“${bad[0]}” isn’t a valid email address.`); return; }
+      if (!ready) { window.location.href = `mailto:${rec.join(',')}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(text())}`; await pmMarkSent(rows.length, rec); closeModal(); render(); return; }
+      const btn = ev.currentTarget; btn.disabled = true;
+      try { await mailCall({ action: 'notify', key: 'payreport-' + Date.now(), to: rec.join(','), subject: subject(), text: text() }); }
+      catch (e) { btn.disabled = false; toast('Not sent: ' + (e.message || 'check your connection') + '. You can copy it instead.'); return; }
+      await pmMarkSent(rows.length, rec); closeModal(); toast(`Report sent to ${rec.length} ${rec.length === 1 ? 'person' : 'people'}`); render();
+    });
+  });
+}
+
+function bindPayments(main) {
+  $$('[data-pm-tab]', main).forEach(b => b.addEventListener('click', () => { view.pmtab = b.dataset.pmTab; render(); }));
+  $$('[data-pm-range]', main).forEach(b => b.addEventListener('click', () => { view.pmRange = b.dataset.pmRange; render(); }));
+  const dt = $('#pm-date', main); if (dt) dt.addEventListener('change', () => { view.pmDate = dt.value || todayIso(); render(); });
+  $$('[data-pm-new]', main).forEach(b => b.addEventListener('click', () => payDialog()));
+  $$('[data-pm-report]', main).forEach(b => b.addEventListener('click', () => pmReportDialog()));
+  const act = (sel, fn) => $$(sel, main).forEach(tr => { const o = () => fn(tr); tr.addEventListener('click', e => { if (!e.target.closest('button')) o(); }); tr.addEventListener('keydown', e => { if (e.key === 'Enter') o(); }); });
+  act('[data-pm-inv]', tr => go('invoice-' + tr.dataset.pmInv));
+  act('[data-pm-pay]', tr => payDialog({ invoiceId: tr.dataset.pmPay }));
+  $$('[data-pm-match]', main).forEach(b => b.addEventListener('click', () => { const d = state.deposits.find(x => x.id === b.dataset.pmMatch); if (d) payDialog({ dep: d }); }));
+  $$('[data-pm-del]', main).forEach(b => b.addEventListener('click', () => { const d = state.deposits.find(x => x.id === b.dataset.pmDel); if (!d) return;
+    openModal(dlg('Remove this payment', `<p class="lead">Remove the ${money(d.amount)} from <b>${esc(d.payer || 'an unknown payer')}</b>?</p><p class="sub">Only do this if it was entered by mistake. It doesn’t change any invoice.</p>`, `<button class="btn ghost" data-close>Keep it</button><button class="btn danger-solid" data-yes>Remove</button>`, 'small'), m => {
+      $('[data-yes]', m).addEventListener('click', async () => { try { await db.collection('deposits').doc(d.id).delete(); closeModal(); toast('Removed'); } catch { toast('Not removed. Check your connection.'); } }); }); }));
+  const ss = $('[data-pm-saveset]', main);
+  if (ss) ss.addEventListener('click', async () => {
+    const to = [...new Set($('#pm-to', main).value.split(/[\s,;]+/).map(e => e.trim()).filter(Boolean))], bad = to.find(e => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+    if (bad) { toast(`“${bad}” isn’t a valid email address.`); return; }
+    const c = { ...pmCfg(), to, time: $('#pm-time', main).value || '08:00', weekdays: $('#pm-wk', main).checked, waiting: $('#pm-wt', main).checked };
+    ss.disabled = true; try { await db.doc('settings/payments').set(JSON.parse(JSON.stringify(c))); state.pmset = c; toast('Report settings saved'); } catch { toast('Not saved. Check your connection and try again.'); } ss.disabled = false; render();
+  });
 }
 
 /* ---------- expenses ---------- */
@@ -4056,6 +4320,7 @@ function setTeamHTML() {
 }
 function bindList(main) {
   if (view.sub === 'payroll') bindPayroll(main);
+  if (view.sub === 'payments') bindPayments(main);
   $$('[data-open]', main).forEach(tr => { const open = () => go(tr.dataset.open); tr.addEventListener('click', open); tr.addEventListener('keydown', e => { if (e.key === 'Enter') open(); }); });
   $$('[data-filter]', main).forEach(b => b.addEventListener('click', () => { view.filter = b.dataset.filter; view.limit = PAGE; render(); }));
   $$('[data-more]', main).forEach(b => b.addEventListener('click', () => { view.limit = (view.limit === 'all' ? 0 : (view.limit || PAGE)) + PAGE; render(); }));
