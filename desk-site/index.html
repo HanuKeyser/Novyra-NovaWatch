@@ -2425,7 +2425,7 @@ function loginDetailsDialog(title, who, acc, pass, slug) {
 const isNovyraAccount = () => !SLUG && !DEMO && (!loginEmail() || isNovyraOwnerLogin());
 const ACCESS = [['quotes', 'Quotes'], ['invoices', 'Invoices and monthly billing'], ['clients', 'Customers'], ['calendar', 'Content calendar'], ['expenses', 'Expenses'], ['prices', 'Price list'], ['settings', 'Settings'], ['payroll', 'Payroll (employees and payslips)'], ['payments', 'Payments received']];
 const ROLES = { owner: ['Owner', 'Everything, including team members and settings.'], admin: ['Admin', 'Everything except managing the team.'], staff: ['Staff', 'Only the areas you tick.'], viewer: ['Viewer', 'Can look at the areas you tick, but not change them.'] };
-const can = area => { if (area === 'payments' && !isOwnerLogin() && ME.role !== 'owner' && ME.role !== 'admin') return !!((ME.access || {}).payments || (ME.access || {}).invoices); if (isOwnerLogin() || ME.role === 'owner' || ME.role === 'admin') return area !== 'team' || isOwnerLogin() || ME.role === 'owner'; return !!(ME.access || {})[area]; };
+const can = area => { if (area === 'payments' && !isOwnerLogin() && ME.role !== 'owner' && ME.role !== 'admin') return !!(ME.access || {}).payments; if (isOwnerLogin() || ME.role === 'owner' || ME.role === 'admin') return area !== 'team' || isOwnerLogin() || ME.role === 'owner'; return !!(ME.access || {})[area]; };
 const AV_COLORS = ['#2f63d6', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#dc2626', '#ea580c', '#ca8a04', '#16a34a', '#0d9488', '#0284c7', '#0b0f1e'];
 const userInitials = u => String(u.initials || initials(u.name) || '?').toUpperCase().slice(0, 2);
 const CLIENT_COLORS = ['#2f63d6', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#dc2626', '#ea580c', '#b45309', '#16a34a', '#0d9488', '#0284c7', '#475569'];
@@ -3665,7 +3665,7 @@ function planDialog(plan, fromQuote) {
 /* ---------- payments received: the log, payments not matched yet, and the morning report ---------- */
 const PM_METHODS = ['EFT', 'Cash', 'Card', 'Other'];
 const PM_RANGES = [['new', 'New since last report'], ['today', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This week'], ['month', 'This month'], ['date', 'Pick a date']];
-const pmCfg = () => ({ to: [], time: '08:00', weekdays: true, waiting: true, ...(state.pmset || {}) });
+const pmCfg = () => ({ to: [], time: '08:00', weekdays: true, waiting: true, auto: false, ...(state.pmset || {}) });
 const pmCust = v => (v.client && v.client.business) || 'No customer name';
 const pmTime = s => s ? new Date(s).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
 const pmOpenInvoices = () => state.invoices.filter(v => v.status === 'Sent' && calc(v).due > 0.004);
@@ -3685,7 +3685,7 @@ function payStanding(v) {
 }
 function pmIn(p, k, date) {
   const t = todayIso(), d = p.date || (p.at ? iso(new Date(p.at)) : ''), s = pmCfg().lastSentAt;
-  if (k === 'new') return s ? (p.at || '') > s : (p.at ? iso(new Date(p.at)) === t : d === t);
+  if (k === 'new') return s ? (p.at || '') > s : (p.at ? p.at > new Date(Date.now() - 864e5).toISOString() : d === t);
   if (k === 'today') return d === t;
   if (k === 'yesterday') return d === addDays(t, -1);
   if (k === 'week') { const dow = (new Date(t + 'T00:00:00').getDay() + 6) % 7; return d >= addDays(t, -dow) && d <= t; }
@@ -3727,9 +3727,10 @@ function paymentsHTML() {
     <div class="stat"><span class="label">Waiting for payment</span><b class="num spark">${money0(owed)}</b><span class="sub">${n(wait.length, 'invoice')}${late.length ? ` · ${late.length} overdue` : ''}</span></div>
     <div class="stat"><span class="label">Not matched yet</span><b class="num ${dep.length ? 'warn' : ''}">${dep.length ? money0(depSum) : 'None'}</b><span class="sub">${dep.length ? n(dep.length, 'payment') + ' to match to an invoice' : 'Every payment is matched'}</span></div></section>`;
   const du = pmDue(), fresh = pmNewRows().length;
+  const auto = c.auto && (c.to || []).length;
   const bar = du.k === 'sent' ? `<div class="pmbar ok"><i class="pm-dot"></i><span class="pm-t"><b>Today’s report was sent at ${esc(pmTime(c.lastSentAt))}</b> by ${esc(c.lastSentBy || 'someone')}${c.lastSentCount != null ? ` · ${n(c.lastSentCount, 'payment')}` : ''}${fresh ? `<br><span class="sub">${n(fresh, 'payment')} recorded since then</span>` : ''}</span></div>`
-    : du.k === 'late' ? `<div class="pmbar late"><i class="pm-dot"></i><span class="pm-t"><b>Today’s payments report hasn’t been sent</b><br><span class="sub">It was due by ${esc(c.time || '08:00')} · ${n(fresh, 'new payment')} to report</span></span></div>`
-    : `<div class="pmbar"><i class="pm-dot"></i><span class="pm-t"><b>${du.k === 'off' ? 'No report needed today' : `Send the payments report by ${esc(c.time || '08:00')}`}</b><br><span class="sub">${n(fresh, 'new payment')} since the last report</span></span></div>`;
+    : du.k === 'late' ? `<div class="pmbar late"><i class="pm-dot"></i><span class="pm-t"><b>Today’s payments report hasn’t been sent</b><br><span class="sub">It was due by ${esc(c.time || '08:00')} · ${n(fresh, 'new payment')} to report${auto ? ' · it should go out automatically within 15 minutes, or press Send report' : ''}</span></span></div>`
+    : `<div class="pmbar"><i class="pm-dot"></i><span class="pm-t"><b>${du.k === 'off' ? 'No report needed today' : auto ? `The report goes out automatically at ${esc(c.time || '08:00')}` : `Send the payments report by ${esc(c.time || '08:00')}`}</b><br><span class="sub">${n(fresh, 'new payment')} since the last report</span></span></div>`;
   const tabs = `<div class="filters ptabs"><button class="chipbtn" data-pm-tab="received" aria-pressed="${tab === 'received'}">Received</button><button class="chipbtn" data-pm-tab="unmatched" aria-pressed="${tab === 'unmatched'}">Not matched${dep.length ? ` (${dep.length})` : ''}</button><button class="chipbtn" data-pm-tab="waiting" aria-pressed="${tab === 'waiting'}">Waiting (${wait.length})</button><button class="chipbtn" data-pm-tab="settings" aria-pressed="${tab === 'settings'}">Report settings</button></div>`;
   let body = '';
   if (tab === 'received') {
@@ -3754,13 +3755,17 @@ function paymentsHTML() {
         <td class="sub">${need > 0 ? `${money(need)} needed to start` : 'Cleared to start'}</td><td><span class="pill ${lateD ? 'overdue' : cc.paid > 0 ? 'partpaid' : 'unpaid'}">${lateD ? 'Overdue' : cc.paid > 0 ? 'Part paid' : 'Unpaid'}</span></td><td class="r num"><b>${money(cc.due)}</b></td></tr>`; }).join('');
     body = `<p class="sub pm-note">Sent invoices that aren’t paid yet, oldest first. Press one when its payment comes in.</p><div class="table-wrap">${wait.length ? `<table class="list lpay"><thead><tr><th>Due</th><th>Customer and invoice</th><th>To start work</th><th>Status</th><th class="r">Still owed</th></tr></thead><tbody>${tr}</tbody></table>` : emptyBox('Nothing waiting', 'Every sent invoice has been paid.')}</div>`;
   } else {
+    const team = (state.users || []).filter(u => u.active !== false && !u.removed), has = u => u.role === 'admin' || !!(u.access && u.access.payments);
+    const ppl = team.length ? team.map(u => `<label class="chk"><input type="checkbox" data-pm-acc="${esc(u.id)}" ${has(u) ? 'checked' : ''} ${u.role === 'admin' || !can('team') ? 'disabled' : ''}><span>${esc(u.name || u.login || u.email)}${u.role === 'admin' ? ' · admin, always has access' : ''}</span></label>`).join('') : '<p class="sub">No team members yet. You always have access.</p>';
     body = `<section class="panel pm-set"><h3>Morning payments report</h3>
-      <p class="sub">The report tells your team which payments came in and which jobs can go ahead. Novyra Desk can’t send it by itself at a set time. Open Payments at the start of the day and press “Send report”; this page and the Overview remind you if it hasn’t gone out by the time below.</p>
+      <p class="sub">The report tells your team which payments came in and which jobs can go ahead. Turn on automatic sending and Novyra Desk emails it by itself, once a day, a few minutes after the time you choose. Automatic sending needs Email to be set up in Settings.</p>
+      <label class="chk"><input type="checkbox" id="pm-auto" ${c.auto ? 'checked' : ''}><span><b>Send it automatically</b> every ${c.weekdays !== false ? 'weekday' : 'day'}</span></label>
+      <div class="grid2"><label class="field"><span>Send it at</span><input id="pm-time" type="time" value="${esc(c.time || '08:00')}"></label><label class="field"><span>On</span><select id="pm-days"><option value="wk" ${c.weekdays !== false ? 'selected' : ''}>Weekdays only</option><option value="all" ${c.weekdays === false ? 'selected' : ''}>Every day</option></select></label></div>
       <label class="field"><span>Send the report to</span><textarea id="pm-to" rows="3" placeholder="One email address per line, or separated by commas">${esc((c.to || []).join('\n'))}</textarea></label>
-      <div class="grid2"><label class="field"><span>It should be sent by</span><input id="pm-time" type="time" value="${esc(c.time || '08:00')}"></label><div></div></div>
-      <label class="chk"><input type="checkbox" id="pm-wk" ${c.weekdays !== false ? 'checked' : ''}><span>Weekdays only (don’t remind me on Saturday or Sunday)</span></label>
       <label class="chk"><input type="checkbox" id="pm-wt" ${c.waiting !== false ? 'checked' : ''}><span>Include invoices still waiting for payment in the report</span></label>
-      <div class="pm-setfoot"><button class="btn primary" data-pm-saveset>Save settings</button></div></section>`;
+      <div class="pm-setfoot"><button class="btn primary" data-pm-saveset>Save settings</button></div></section>
+      <section class="panel pm-set" style="margin-top:14px"><h3>Who can see Payments</h3>
+      <p class="sub">Admins and the owner always can. Tick anyone else who should record payments and see this page.${can('team') ? '' : ' Only the owner or an admin can change this.'}</p>${ppl}</section>`;
   }
   return `<div class="head"><button class="btn" data-pm-report>Send report</button><button class="btn primary" data-pm-new>Record payment</button></div>${strip}${bar}${tabs}${body}`;
 }
@@ -3898,11 +3903,16 @@ function bindPayments(main) {
   $$('[data-pm-del]', main).forEach(b => b.addEventListener('click', () => { const d = state.deposits.find(x => x.id === b.dataset.pmDel); if (!d) return;
     openModal(dlg('Remove this payment', `<p class="lead">Remove the ${money(d.amount)} from <b>${esc(d.payer || 'an unknown payer')}</b>?</p><p class="sub">Only do this if it was entered by mistake. It doesn’t change any invoice.</p>`, `<button class="btn ghost" data-close>Keep it</button><button class="btn danger-solid" data-yes>Remove</button>`, 'small'), m => {
       $('[data-yes]', m).addEventListener('click', async () => { try { await db.collection('deposits').doc(d.id).delete(); closeModal(); toast('Removed'); } catch { toast('Not removed. Check your connection.'); } }); }); }));
+  $$('[data-pm-acc]', main).forEach(cb => cb.addEventListener('change', async () => { const u = state.users.find(x => x.id === cb.dataset.pmAcc); if (!u) return;
+    const access = { ...(u.access || {}), payments: cb.checked }; if (!cb.checked) delete access.payments;
+    try { await db.collection('users').doc(u.id).update({ access }); toast(cb.checked ? `${u.name || 'They'} can now see Payments` : `${u.name || 'They'} can no longer see Payments`); } catch { cb.checked = !cb.checked; toast('Not changed. Check your connection.'); } }));
   const ss = $('[data-pm-saveset]', main);
   if (ss) ss.addEventListener('click', async () => {
     const to = [...new Set($('#pm-to', main).value.split(/[\s,;]+/).map(e => e.trim()).filter(Boolean))], bad = to.find(e => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
     if (bad) { toast(`“${bad}” isn’t a valid email address.`); return; }
-    const c = { ...pmCfg(), to, time: $('#pm-time', main).value || '08:00', weekdays: $('#pm-wk', main).checked, waiting: $('#pm-wt', main).checked };
+    const c = { ...pmCfg(), to, time: $('#pm-time', main).value || '08:00', weekdays: $('#pm-days', main).value !== 'all', waiting: $('#pm-wt', main).checked, auto: $('#pm-auto', main).checked };
+    if (c.auto && !to.length) { toast('Add at least one email address to send it to.'); return; }
+    if (c.auto && !mailReady()) { toast('Set up Email in Settings first, then automatic sending can work.'); return; }
     ss.disabled = true; try { await db.doc('settings/payments').set(JSON.parse(JSON.stringify(c))); state.pmset = c; toast('Report settings saved'); } catch { toast('Not saved. Check your connection and try again.'); } ss.disabled = false; render();
   });
 }
