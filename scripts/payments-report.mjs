@@ -72,7 +72,11 @@ export function isDue(cfg, now, tz) {
 
 async function run() {
   const roots = [{ name: 'novyra', pre: '' }];
-  for (const d of await db.collection('companies').listDocuments()) roots.push({ name: d.id, pre: `companies/${d.id}/` });
+  try { for (const d of await db.collection('companies').listDocuments()) roots.push({ name: d.id, pre: `companies/${d.id}/` }); }
+  catch (e) {
+    if (e.code === 7) { console.log('NOT SET UP: the GitHub service account cannot read Firestore. In Google Cloud, IAM, give the service account in the secret FIREBASE_SERVICE_ACCOUNT_NOVYRA_STUDIO the role "Cloud Datastore User". Nothing was sent.'); return; }
+    throw e;
+  }
   for (const { name, pre } of roots) {
     try {
       const cfgSnap = await db.doc(pre + 'settings/payments').get(); if (!cfgSnap.exists) continue;
