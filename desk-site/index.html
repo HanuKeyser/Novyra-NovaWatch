@@ -770,7 +770,7 @@ a.back:hover{text-decoration:underline}
 .pmbar.ok .pm-dot{background:var(--good,#3fb27f)}.pmbar.late{border-color:var(--warn)}.pmbar.late .pm-dot{background:var(--warn)}
 .pmbar .pm-t{min-width:0}.pm-total{display:flex;justify-content:space-between;gap:12px;padding:12px 4px;margin:0}
 .filters.ptabs{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none}.filters.pm-range{display:flex;width:fit-content;max-width:100%;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;align-items:center}.filters.pm-range input{margin-left:6px;min-width:150px}.filters.pm-mode{display:flex;width:fit-content;max-width:100%;margin:0 0 12px}
-.pm-set{display:grid;gap:14px}.pm-set h3,.pm-set p,.pm-set .field{margin:0}.pm-set .chk{display:flex;width:100%}.pm-total b{font-size:15px}.pm-note{margin:0 0 10px}.pm-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.pm-set{display:grid;gap:14px}.pm-set h3,.pm-set p,.pm-set .field{margin:0}.pm-set .chk{display:flex;width:100%}.pm-total b{font-size:15px}.pm-note{margin:0 0 10px}.pm-bar{margin:18px 0 12px !important}.pm-rangesel{display:flex;gap:8px;align-items:center}.pm-rangesel select{min-width:200px}.pm-act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
 .pm-invs{display:grid;gap:8px;margin-top:8px}.pm-inv{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
 .pm-inv .sub{display:block}.pm-quick{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}.pm-depbox{padding:12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
 .pm-over{color:var(--warn);margin:-4px 0 10px}.pm-mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.5}.pm-set{max-width:640px}.pm-setfoot{margin-top:14px}
@@ -3714,6 +3714,8 @@ function pmDue() {
 }
 const pmNewRows = () => pmRows('new');
 
+const pmRangeHTML = () => { const k = view.pmRange || 'new';
+  return `<div class="pm-rangesel"><select id="pm-range" aria-label="Period">${PM_RANGES.map(([v, l]) => `<option value="${v}" ${k === v ? 'selected' : ''}>${l}</option>`).join('')}</select>${k === 'date' ? `<input type="date" id="pm-date" value="${esc(view.pmDate || todayIso())}" max="${todayIso()}" aria-label="Day">` : ''}</div>`; };
 function paymentsHTML() {
   if (!can('payments')) return `<div class="notice">You don’t have access to Payments. Ask the owner to give it to you.</div>`;
   ensurePayments();
@@ -3730,11 +3732,11 @@ function paymentsHTML() {
   const bar = du.k === 'sent' ? `<div class="pmbar ok"><i class="pm-dot"></i><span class="pm-t"><b>Today’s report was sent at ${esc(pmTime(c.lastSentAt))}</b> by ${esc(c.lastSentBy || 'someone')}${c.lastSentCount != null ? ` · ${n(c.lastSentCount, 'payment')}` : ''}${fresh ? `<br><span class="sub">${n(fresh, 'payment')} recorded since then</span>` : ''}</span></div>`
     : du.k === 'late' ? `<div class="pmbar late"><i class="pm-dot"></i><span class="pm-t"><b>Today’s payments report hasn’t been sent</b><br><span class="sub">It was due by ${esc(c.time || '08:00')} · ${n(fresh, 'new payment')} to report</span></span></div>`
     : `<div class="pmbar"><i class="pm-dot"></i><span class="pm-t"><b>${du.k === 'off' ? 'No report needed today' : `Send the payments report by ${esc(c.time || '08:00')}`}</b><br><span class="sub">${n(fresh, 'new payment')} since the last report</span></span></div>`;
-  const tabs = `<div class="filters ptabs"><button class="chipbtn" data-pm-tab="received" aria-pressed="${tab === 'received'}">Received</button><button class="chipbtn" data-pm-tab="unmatched" aria-pressed="${tab === 'unmatched'}">Not matched${dep.length ? ` (${dep.length})` : ''}</button><button class="chipbtn" data-pm-tab="waiting" aria-pressed="${tab === 'waiting'}">Waiting (${wait.length})</button><button class="chipbtn" data-pm-tab="settings" aria-pressed="${tab === 'settings'}">Report settings</button></div>`;
+  const tabs = `<div class="toolbar pm-bar"><div class="filters"><button class="chipbtn" data-pm-tab="received" aria-pressed="${tab === 'received'}">Received</button><button class="chipbtn" data-pm-tab="unmatched" aria-pressed="${tab === 'unmatched'}">Not matched${dep.length ? ` (${dep.length})` : ''}</button><button class="chipbtn" data-pm-tab="waiting" aria-pressed="${tab === 'waiting'}">Waiting (${wait.length})</button><button class="chipbtn" data-pm-tab="settings" aria-pressed="${tab === 'settings'}">Report settings</button></div>${tab === 'received' ? pmRangeHTML() : ''}</div>`;
   let body = '';
   if (tab === 'received') {
     const k = view.pmRange || 'new', rows = pmRows(k, view.pmDate), total = pmSum(rows);
-    const chips = `<div style="display:block;clear:both"></div><div class="filters pm-range" style="margin-top:10px">${PM_RANGES.map(([v, l]) => `<button class="chipbtn" data-pm-range="${v}" aria-pressed="${k === v}">${l}</button>`).join('')}${k === 'date' ? `<input type="date" id="pm-date" value="${esc(view.pmDate || t)}" max="${t}" aria-label="Day">` : ''}</div>`;
+    const chips = '';
     const tr = rows.map(({ v, p, i }) => { const st = payStanding(v);
       return `<tr data-pm-inv="${v.id}" tabindex="0"><td class="num">${fmtDate(p.date)}${p.at ? `<div class="sub">${esc(pmTime(p.at))}</div>` : ''}</td>
         <td><div class="client">${esc(pmCust(v))}</div><div class="sub">INV-${v.number}${p.by ? ` · recorded by ${esc(p.by)}` : ''}</div></td>
@@ -3886,7 +3888,7 @@ function pmReportDialog() {
 
 function bindPayments(main) {
   $$('[data-pm-tab]', main).forEach(b => b.addEventListener('click', () => { view.pmtab = b.dataset.pmTab; render(); }));
-  $$('[data-pm-range]', main).forEach(b => b.addEventListener('click', () => { view.pmRange = b.dataset.pmRange; render(); }));
+  const rs = $('#pm-range', main); if (rs) rs.addEventListener('change', () => { view.pmRange = rs.value; render(); });
   const dt = $('#pm-date', main); if (dt) dt.addEventListener('change', () => { view.pmDate = dt.value || todayIso(); render(); });
   $$('[data-pm-new]', main).forEach(b => b.addEventListener('click', () => payDialog()));
   $$('[data-pm-report]', main).forEach(b => b.addEventListener('click', () => pmReportDialog()));
