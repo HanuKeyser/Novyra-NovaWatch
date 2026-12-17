@@ -97,6 +97,26 @@ html.side-mini .side h4{color:transparent} html.side-mini .side h4::after{opacit
   .page{padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 }
 @media (max-width:560px){.ib.wide{display:none}.appbar .sep{display:none}.appbar{gap:0}.avatar{margin-left:6px}}
+
+/* phone: a bottom tab bar for the four places used most, plus More (opens the full menu) */
+.tabbar{display:none}
+@media (max-width:900px){
+  :root{--tab:calc(62px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:33;height:var(--tab);padding:6px max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);border-top:1px solid var(--line)}
+  .tabbar .tb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--dim);font:700 11px/1 var(--body);text-decoration:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tabbar .tb svg{width:23px;height:23px}
+  .tabbar .tb[aria-current="page"]{color:var(--spark2,#2a5bd7)}
+  .tabbar .tb[aria-current="page"] svg{stroke-width:2.3}
+  .tabbar .tb em{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#d92d20;color:#fff;font:700 10px/17px var(--body);font-style:normal;text-align:center}
+  .page{padding-bottom:calc(var(--tab) + 28px)}
+  .side{bottom:var(--tab)}
+  .scrim{inset:var(--bar) 0 var(--tab) 0}
+  .actionbar{bottom:var(--tab)}
+  .ssave{bottom:calc(var(--tab) + 10px)}
+  .toast{bottom:calc(var(--tab) + 14px)}
+  .updbar{bottom:calc(var(--tab) + 12px)}
+  html.kbd .tabbar{display:none}
+}
 /* search page */
 .bigsearch{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line2);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(16,24,48,.06);margin-top:16px}
 .bigsearch:focus-within{border-color:var(--spark);box-shadow:0 0 0 4px rgba(74,134,247,.14)}
@@ -1216,6 +1236,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;bor
 .demo-bar .demo-ic{font-size:16px;opacity:.9}
 .demo-bar>span:nth-child(2){flex:1;min-width:0}
 .demo-bar .btn{background:#fff !important;color:var(--soft) !important;border:0 !important;flex:none}
+@media (max-width:560px){.demo-bar{flex-wrap:nowrap !important;gap:10px;padding-block:8px;font-size:12.5px;line-height:1.35}.demo-bar .demo-ic{display:none}.demo-bar>span:nth-child(2) b{display:block}.demo-bar .btn{padding:7px 12px;font-size:12px;white-space:nowrap;width:auto !important}}
 html:has(.demo-bar:not([hidden])) .side{top:calc(var(--bar) + 44px);height:calc(100vh - var(--bar) - 44px)}
 @media (max-width:640px){.demo-bar{font-size:13px;flex-wrap:wrap}.demo-bar .btn{width:100%}}
 .start{margin-bottom:16px;padding:20px 22px;border:1px solid #cfdcfa;border-radius:var(--r-card);background:linear-gradient(135deg,#f2f6ff,#fff 60%);box-shadow:var(--sh-card)}
@@ -1757,6 +1778,7 @@ table.list tr.faded{opacity:.55}
   <div class="scrim" data-nav="close"></div>
   <div class="page"><main id="main" aria-busy="true"></main></div>
 </div>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
 <div class="toast" id="toast" hidden></div>
 <div class="updbar" id="updbar" role="status" hidden><span>Novyra Desk has been updated.</span><button class="btn small primary" type="button" data-upd-go>Reload</button><button class="btn small ghost" type="button" data-upd-later>Later</button></div>
 <div class="overlay" id="modal" hidden></div>
@@ -2958,6 +2980,7 @@ function portalHTML() {
   return ({ overview: homeHTML, clients: clientsHTML, prices: pricesHTML, settings: settingsHTML, profile: profilePageHTML, company: companyPageHTML, team: teamPageHTML, search: searchHTML, plans: plansHTML, expenses: expensesHTML, calendar: calendarHTML, payroll: payrollHTML, payments: paymentsHTML, reports: reportsHTML, followups: followupsHTML, bills: billsHTML, stock: stockHTML }[view.sub || 'overview'])();
 }
 const SIDE_ICONS = { ...SUB_ICONS,
+  more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
   quotes: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
@@ -3007,7 +3030,18 @@ function menuGroups() {
   }
   return groups.map(g => ({ ...g, items: g.items.map(i => [...i, hidden.has(i[0])]) }));
 }
+
+function tabbarHTML() {
+  const t = $('#tabbar'); if (!t) return;
+  const cur = view.open ? view.open.kind + 's' : view.tab === 'home' ? view.sub : view.tab;
+  const ready = db && coreReady(), late = ready ? state.invoices.filter(v => invoiceStatus(v) === 'Overdue').length : 0;
+  const want = [['overview', 'home', 'Home', 'overview'], ['clients', 'clients', 'Customers', 'clients'], ['quotes', 'quotes', 'Quotes', 'quotes'], ['invoices', 'invoices', 'Invoices', 'invoices']];
+  const items = want.filter(w => w[0] === 'overview' || can(AREA_OF[w[0]])).map(([k, h, l]) => `<a class="tb" href="#${h}" ${cur === k ? 'aria-current="page"' : ''}>${sicon(k)}<span>${l}</span>${k === 'invoices' && late ? `<em>${late}</em>` : ''}</a>`);
+  t.innerHTML = items.join('') + `<button class="tb" type="button" data-nav="menu" aria-label="More">${sicon('more')}<span>More</span></button>`;
+  t.style.gridTemplateColumns = `repeat(${items.length + 1},1fr)`;
+}
 function sideHTML() {
+  try { tabbarHTML(); } catch (e) {}
   const side = $('#side'); if (!side) return;
   const cur = view.open ? view.open.kind + 's' : view.tab === 'home' ? view.sub : view.tab;
   const ready = db && coreReady();
