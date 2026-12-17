@@ -124,7 +124,9 @@ html.side-mini .side h4{color:transparent} html.side-mini .side h4::after{opacit
   /* touch: 16px fields so iPhone doesn't zoom in on tap, and finger-sized buttons */
   input,select,textarea{font-size:16px !important}
   .btn,.chipbtn{min-height:42px}.btn.small{min-height:36px}
-  .filters{gap:8px}.chipbtn{padding-inline:14px}
+  .dialog header{padding-top:max(14px,calc(env(safe-area-inset-top,0px) + 8px))}
+  .filters{gap:8px}.chipbtn{padding-inline:14px;flex:none}
+  .toolbar .filters,.pm-bar .filters{flex-wrap:nowrap !important;overflow-x:auto !important;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%}.toolbar .filters::-webkit-scrollbar{display:none}
   .swatch,.colors button,[aria-label^="Colour"]{min-width:34px;min-height:34px}
   [aria-label^="Move "]{min-width:38px;min-height:38px}
   /* a page that ends in a Save or Send bar gets the whole bottom for it */
