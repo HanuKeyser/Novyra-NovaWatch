@@ -40,7 +40,7 @@ const open = async (path, who) => { const ctx = await b.newContext({ viewport: {
   await pg.goto(URLB + path); return pg; };
 const signIn = async (pg, email, pw) => { await pg.waitForSelector('#g-email', { state: 'visible', timeout: 30000 }); await pg.fill('#g-email', email); await pg.click('#g-next'); await pg.waitForSelector('#g-pass', { state: 'visible', timeout: 15000 }); await pg.fill('#g-pass', pw); await pg.click('#g-submit'); };
 const inApp = pg => pg.waitForFunction(() => document.getElementById('gate') && document.getElementById('gate').hidden && document.querySelector('.appbar'), null, { timeout: 30000 }).then(() => true, () => false);
-const gateMsg = async pg => { await pg.waitForTimeout(3500); return pg.evaluate(() => ({ shown: !document.getElementById('gate').hidden, msg: (document.getElementById('g-msg') || {}).textContent || '' })); };
+const gateMsg = async pg => { await pg.waitForTimeout(3500); await pg.waitForFunction(() => { const m = document.getElementById('g-msg'); return document.getElementById('gate').hidden || !m || !/Signing you in/.test(m.textContent || ''); }, null, { timeout: 25000 }).catch(() => {}); return pg.evaluate(() => ({ shown: !document.getElementById('gate').hidden, msg: (document.getElementById('g-msg') || {}).textContent || '' })); };
 const W = ms => new Promise(r => setTimeout(r, ms));
 
 // people
