@@ -101,11 +101,12 @@ html.side-mini .side h4{color:transparent} html.side-mini .side h4::after{opacit
 /* phone: a bottom tab bar for the four places used most, plus More (opens the full menu) */
 .tabbar{display:none}
 @media (max-width:900px){
-  :root{--tab:calc(62px + env(safe-area-inset-bottom,0px))}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:33;height:var(--tab);padding:6px max(6px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(6px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);border-top:1px solid var(--line)}
+  :root{--tab:calc(78px + env(safe-area-inset-bottom,0px))}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));z-index:33;height:62px;padding:5px;border-radius:24px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:saturate(1.8) blur(24px);backdrop-filter:saturate(1.8) blur(24px);border:1px solid rgba(213,220,234,.9);box-shadow:0 10px 34px -8px rgba(16,24,48,.28),0 2px 6px rgba(16,24,48,.06);transition:transform .28s var(--ease),opacity .2s}
+  html.tb-hide .tabbar{transform:translateY(calc(100% + 24px));opacity:0;pointer-events:none}
   .tabbar .tb{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--dim);font:700 11px/1 var(--body);text-decoration:none;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
   .tabbar .tb svg{width:23px;height:23px}
-  .tabbar .tb[aria-current="page"]{color:var(--spark2,#2a5bd7)}
+  .tabbar .tb[aria-current="page"]{color:var(--spark2,#2a5bd7);background:rgba(74,134,247,.13)}
   .tabbar .tb[aria-current="page"] svg{stroke-width:2.3}
   .tabbar .tb em{position:absolute;top:3px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#d92d20;color:#fff;font:700 10px/17px var(--body);font-style:normal;text-align:center}
   .page{padding-bottom:calc(var(--tab) + 28px)}
@@ -2894,6 +2895,13 @@ function route() {
   if (!samePage) { const mm = $('#main'); mm.classList.remove('enter'); void mm.offsetWidth; mm.classList.add('enter'); }
 }
 addEventListener('hashchange', route);
+
+(function tabbarScroll() {
+  let last = scrollY, tick = false; const H = document.documentElement;
+  addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const y = scrollY, d = y - last;
+    if (Math.abs(d) > 8) { H.classList.toggle('tb-hide', d > 0 && y > 120); last = y; } if (y < 60) H.classList.remove('tb-hide'); }); }, { passive: true });
+  addEventListener('hashchange', () => H.classList.remove('tb-hide'));
+})();
 (function appbar() {
   const H = document.documentElement, mobile = () => matchMedia('(max-width:900px)').matches;
   try { if (localStorage.getItem('novyra-side-mini') === '1') H.classList.add('side-mini'); } catch {}
