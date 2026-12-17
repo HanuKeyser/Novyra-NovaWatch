@@ -133,6 +133,25 @@ html.side-mini .side h4{color:transparent} html.side-mini .side h4::after{opacit
   html:has(#modal:not([hidden])){--tab:env(safe-area-inset-bottom,0px)}
   html:has(.actionbar) .page{padding-bottom:calc(var(--tab) + 24px)}
 }
+
+/* phone: menus and pop-ups use the whole screen height; the top bar scrolls away to give the page room */
+.side .sq{display:none}
+@media (max-width:900px){
+  :root{--bar:env(safe-area-inset-top,0px)}
+  .appbar{position:relative;height:calc(54px + env(safe-area-inset-top,0px));box-sizing:border-box}
+  .appbar [data-nav="back"],.appbar a.ib[data-top="settings"]{display:none}
+  .side{top:0 !important;bottom:0 !important;height:100dvh !important;z-index:80;width:min(320px,88vw);padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
+  .scrim{inset:0 !important;z-index:79}
+  .side .sq{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin-bottom:10px}
+  .side .sq>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border:1px solid var(--line);border-radius:14px;background:var(--ink);color:var(--text);font:700 11.5px var(--body);text-decoration:none;cursor:pointer}
+  .side .sq svg{width:20px;height:20px}
+  .side .sq .sx{width:44px;font-size:16px;color:var(--muted)}
+  .overlay{inset:0 !important;z-index:90 !important;padding:0 !important;left:0 !important;background:var(--ink)}
+  .dialog,.dialog.small,.dialog.mid,.dialog.wide{min-height:100dvh !important}
+  .dialog .content{max-height:none !important}
+  .spop{top:calc(env(safe-area-inset-top,0px) + 8px) !important}
+  .tabbar{z-index:60}
+}
 /* search page */
 .bigsearch{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line2);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(16,24,48,.06);margin-top:16px}
 .bigsearch:focus-within{border-color:var(--spark);box-shadow:0 0 0 4px rgba(74,134,247,.14)}
@@ -3069,10 +3088,11 @@ function sideHTML() {
     payments: [(state.deposits || []).length, true], followups: [fuDue().length, true], bills: [billsOwing().filter(b => b.dueDate && b.dueDate < todayIso()).length, true], stock: [stLow().length, true] };
   const it = (k, h, l) => { const [n, hot] = counts[k] || []; return `<a class="it" href="#${h}" ${cur === k ? 'aria-current="page"' : ''} title="${l}">${sicon(k)}<span>${l}</span>${n ? `<em class="${hot ? 'hot' : ''}">${n}</em>` : ''}</a>`; };
   const groups = menuGroups().map(g => ({ ...g, items: g.items.filter(i => !i[3] && can(AREA_OF[i[0]])) })).filter(g => g.items.length);
-  side.innerHTML = `${can('quotes') ? `<button class="new" type="button" data-side-new title="New quote">${sicon('plus')}<span>New quote</span></button>` : ''}
+  side.innerHTML = `<div class="sq"><button type="button" data-side-search>${sicon('search')}<span>Search</span></button><a href="#settings">${sicon('settings')}<span>Settings</span></a><a href="#profile">${sicon('profile')}<span>You</span></a><button type="button" class="sx" data-nav="close" aria-label="Close menu">✕</button></div>${can('quotes') ? `<button class="new" type="button" data-side-new title="New quote">${sicon('plus')}<span>New quote</span></button>` : ''}
     ${it('overview', 'home', 'Overview')}
     ${groups.map(g => `<h4>${esc(g.l)}</h4>${g.items.map(i => it(i[0], i[1], i[2])).join('')}`).join('')}
     <a class="sfoot" href="#company" title="Business info"><span class="sm">${bizMarkHTML()}</span><span class="st"><b>${esc(BN())}</b><span>Novyra Desk</span></span></a>`;
+  const sb = $('[data-side-search]', side); if (sb) sb.addEventListener('click', () => { document.documentElement.classList.remove('nav-open'); openSearch(); });
   const nb = $('[data-side-new]', side); if (nb) nb.addEventListener('click', () => { if (ready) newQuoteDialog(); });
 }
 function searchHTML() {
