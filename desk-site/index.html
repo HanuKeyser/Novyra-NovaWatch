@@ -116,6 +116,14 @@ html.side-mini .side h4{color:transparent} html.side-mini .side h4::after{opacit
   .toast{bottom:calc(var(--tab) + 14px)}
   .updbar{bottom:calc(var(--tab) + 12px)}
   html.kbd .tabbar{display:none}
+  /* the bottom bar already has Home and More, so the top bar keeps only what's left: back, search, settings, you */
+  .appbar a.ib[data-top="overview"],.appbar [data-nav="menu"]{display:none}
+  .appbar .ib{width:40px;height:40px}
+  .demo-bar{flex-wrap:nowrap !important;gap:10px !important;padding-block:8px !important}.demo-bar>span:nth-child(2){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.35}.demo-bar .btn{width:auto !important;padding:7px 12px !important;font-size:12px;white-space:nowrap}
+  /* a page that ends in a Save or Send bar gets the whole bottom for it */
+  html:has(.actionbar){--tab:env(safe-area-inset-bottom,0px)}
+  html:has(.actionbar) .tabbar{display:none}
+  html:has(.actionbar) .page{padding-bottom:calc(var(--tab) + 24px)}
 }
 /* search page */
 .bigsearch{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line2);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(16,24,48,.06);margin-top:16px}
@@ -2618,6 +2626,7 @@ async function logActivity(type, text, ref) { try { await db.collection('activit
 async function save(col, doc) {
   const { id, ...data } = doc;
   data.updatedBy = ME.name;
+  if (col === 'invoices') { const cur = (state.invoices || []).find(x => x.id === id); if (cur && cur.stockDone && !data.stockDone) { data.stockDone = true; data.stockUsed = cur.stockUsed || []; } }
   await db.collection(col).doc(id).set(JSON.parse(JSON.stringify(data)));
 }
 /* ---------- loading: the page shows its shape straight away and fills in as records arrive ---------- */
@@ -2808,7 +2817,7 @@ function boot() {
     const done = k => { const was = coreReady(); state.loaded[k] = true; if (coreReady()) { clearTimeout(timer); $('#main').removeAttribute('aria-busy'); } if (coreReady() || was) render();
       if (!was && coreReady()) { const mm = $('#main'); mm.classList.remove('enter', 'reveal'); void mm.offsetWidth; mm.classList.add('reveal'); } };
     const fail = e => { clearTimeout(timer); state.failed = true; $('#main').innerHTML = `<div class="notice bad">Your records couldn’t be loaded right now (${esc(e && e.code || 'connection')}). They are still saved. Reload the page to try again.</div>`; };
-    const col = (name, key, sort) => db.collection(name).onSnapshot(s => { state[name] = s.docs.map(x => ({ id: x.id, ...x.data() })); if (sort) state[name].sort(sort); done(key); }, fail);
+    const col = (name, key, sort) => db.collection(name).onSnapshot(s => { state[name] = s.docs.map(x => ({ id: x.id, ...x.data() })); if (sort) state[name].sort(sort); done(key); if (name === 'invoices' && typeof stockSweepSoon === 'function') stockSweepSoon(); }, fail);
     col('quotes', 'q'); col('invoices', 'i'); col('clients', 'c', (a, b) => norm(a.business).localeCompare(norm(b.business)));
     col('plans', 'pl'); col('shares', 'sh'); col('expenses', 'ex', (a, b) => (b.date || '').localeCompare(a.date || ''));
     col('calendar', 'ca');
@@ -3823,7 +3832,7 @@ const MORE = { followups: 'clients', suppliers: 'bills', bills: 'bills', stock: 
 function ensureMore() {
   if (!db || state.moreOn) return; state.moreOn = true;
   for (const [col, area] of Object.entries(MORE)) { state[col] = state[col] || []; if (!can(area)) continue;
-    db.collection(col).onSnapshot(s => { state[col] = s.docs.map(x => ({ id: x.id, ...x.data() })); render(); }, e => console.warn(col, e && e.code)); }
+    db.collection(col).onSnapshot(s => { state[col] = s.docs.map(x => ({ id: x.id, ...x.data() })); render(); if (col === 'stock') stockSweepSoon(); }, e => console.warn(col, e && e.code)); }
 }
 const mNoAccess = n => `<div class="notice">You don’t have access to ${n}. Ask the owner to give it to you.</div>`;
 const mCount = (x, w) => `${x} ${w}${x === 1 ? '' : 's'}`;
@@ -4046,6 +4055,51 @@ function stockDialog(pre) {
       closeModal(); toast(old ? 'Item updated' : `${name} added`); if (view.sub !== 'stock') render();
     });
   });
+}
+
+/* ---- stock leaves the shelf when an invoice is fully paid ---- */
+// Only for items the company has added to its stock list (matched by the line's name or the item's code), only for invoices paid
+// after that item was added, and only once per invoice (stockDone), so the same sale is never taken off twice.
+let stSweepT = null, stSweeping = false;
+const stockSweepSoon = () => { clearTimeout(stSweepT); stSweepT = setTimeout(() => stockSweep().catch(() => {}), 1500); };
+const stPaidAt = v => { const ps = (v.payments || []).slice().sort((a, b) => String(a.at || a.date || '').localeCompare(String(b.at || b.date || ''))), l = ps[ps.length - 1];
+  return (l && (l.at || (l.date ? l.date + 'T23:59:59' : ''))) || v.updatedAt || ''; };
+function stUsage(v, stock) {
+  const paidAt = stPaidAt(v), used = new Map();
+  for (const it of (v.items || [])) {
+    const n = norm(it.item), q = Number(it.qty) || 0; if (!n || q <= 0) continue;
+    const s = stock.find(x => (norm(x.name) === n || (x.sku && norm(x.sku) === n)) && (x.createdAt || '') <= paidAt); if (!s) continue;
+    used.set(s.id, (used.get(s.id) || 0) + q);
+  }
+  return used;
+}
+async function stockSweep() {
+  if (stSweeping || !db || !coreReady() || !can('stock') || !can('invoices')) return;
+  const stock = state.stock || []; if (!stock.length) return;
+  const todo = state.invoices.filter(v => v.status === 'Sent' && !v.stockDone && invoiceStatus(v) === 'Paid' && stUsage(v, stock).size);
+  if (!todo.length) return;
+  stSweeping = true;
+  try {
+    for (const v of todo) {
+      const now = new Date().toISOString(), ref = db.doc('invoices/' + v.id);
+      const apply = async (read, write) => {
+        const cur = await read(ref); if (!cur.exists) return; const inv = { id: v.id, ...cur.data() }; if (inv.stockDone) return;
+        const used = stUsage(inv, stock), lines = [], writes = [];
+        for (const [id, q] of used) {
+          const sref = db.doc('stock/' + id), sd = await read(sref); if (!sd.exists) continue; const si = sd.data(), before = stQty(si), after = Math.max(0, r2(before - q));
+          writes.push([sref, { qty: after, moves: [...(si.moves || []), { at: now, by: 'Automatic', delta: -(before - after), reason: `Sold: INV-${inv.number}`, qtyAfter: after }].slice(-30), updatedAt: now }]);
+          lines.push({ id, name: si.name, qty: q, taken: r2(before - after) });
+        }
+        if (!lines.length) return;
+        const note = lines.map(l => `${fmtQty(l.taken)} × ${l.name}${l.taken < l.qty ? ` (only ${fmtQty(l.taken)} of ${fmtQty(l.qty)} were in stock)` : ''}`);
+        writes.push([ref, { stockDone: true, stockUsed: lines, history: [...(inv.history || []), { at: now, title: 'Stock updated after payment', changes: note }], updatedAt: inv.updatedAt || now }]);
+        await write(writes);
+      };
+      if (typeof db.runTransaction === 'function') await db.runTransaction(async tx => apply(r => tx.get(r), async w => w.forEach(([r, d]) => tx.update(r, d))));
+      else await apply(r => r.get(), async w => { for (const [r, d] of w) await r.update(d); });
+    }
+  } catch (e) { console.warn('stock', e && e.code); }
+  stSweeping = false;
 }
 function bindStock(main) {
   $$('[data-st-new]', main).forEach(b => b.addEventListener('click', () => stockDialog()));
