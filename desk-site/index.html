@@ -1790,6 +1790,32 @@ table.list tr.faded{opacity:.55}
 .paper.payslip .pay dt{color:#6e768c}.paper.payslip .pay dd{margin:0;color:#0b0f1e;font-weight:600}
 .paper.payslip .tot .ytdh{font:700 9px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#6e768c;margin-top:12px;padding-top:10px;border-top:1px solid #dce0ea}
 .updbar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;background:var(--ink2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 12px 30px rgba(16,24,48,.18);font-weight:600;max-width:calc(100vw - 32px)}
+/* phone: no cards inside cards. One panel, flat rows, thin dividers. */
+@media (max-width:900px){
+  .page .table-wrap{overflow:hidden}
+  .page .table-wrap tbody{display:block}
+  .page .table-wrap tbody tr{border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;background:transparent}
+  .page .table-wrap tbody tr + tr{border-top:1px solid var(--line) !important}
+  .page .cc-c{background:transparent !important;border-radius:0 !important;padding-inline:0 !important;padding-block:10px !important;border-top:1px solid var(--line)}
+  .page .att-list,.page .wk-list,.page .hp-empty,.page .sg-prev{border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding-inline:0 !important}
+  .page .scard .mnu-g,.page .scard .tm-roles,.page .scard .tm-roles > div{border-width:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important}
+  .page .scard .mnu-g,.page .scard .tm-roles > div{border-top:1px solid var(--line) !important;margin-inline:0 !important;padding-inline:0 !important}
+  .page .panel .pickcard,.page .panel .item,.page .panel .sa-o,.page .panel .person,.page .panel .payrow{border-width:1px 0 0 !important;border-style:solid !important;border-color:var(--line) !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding-inline:0 !important}
+  .page .scard .snums{display:block}
+  .page .scard .snums>span{display:flex;justify-content:space-between;align-items:center;border:0 !important;border-radius:0 !important;background:transparent !important;padding:10px 0 !important}
+  .page .scard .snums>span + span{border-top:1px solid var(--line) !important}
+  /* every document button readable: the main one gets its own row, the rest share the next with More */
+  .actionbar .actions{display:grid !important;grid-template-columns:1fr auto;align-items:end}
+  .actionbar .acts{display:contents !important}
+  .actionbar .acts .btn{justify-content:center;white-space:nowrap;min-width:0}
+  .actionbar .acts .btn.primary,.actionbar .acts .btn.ab-main{grid-column:1/-1;order:-1}
+  .actionbar .acts .btn:only-child{grid-column:1/-1}
+  .actionbar .more-menu{grid-column:-2;justify-self:end}
+  html:has(.actionbar) .page{padding-bottom:calc(var(--tab) + 40px)}
+  .actionbar .mm{max-height:55vh;overflow-y:auto}
+  .actionbar .mm .btn{width:100%;justify-content:flex-start;flex:none;border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important}
+  .page .panel .sa-o.on,.page .panel .person.on{box-shadow:inset 3px 0 0 var(--spark2,#2a5bd7) !important;padding-left:12px !important}
+}
 </style></head><body>
 
 <header class="appbar">
@@ -2898,6 +2924,20 @@ function route() {
 }
 addEventListener('hashchange', route);
 
+// Phones: a document's bar keeps the main button plus the next most useful one; the rest move into More.
+(function compactActionbar() {
+  const phone = matchMedia('(max-width:900px)');
+  const run = () => { if (!phone.matches) return; document.querySelectorAll('.actionbar:not([data-compact])').forEach(bar => {
+    const acts = bar.querySelector('.acts'), mm = bar.querySelector('.more-menu .mm'); if (!acts || !mm) return;
+    bar.dataset.compact = '1';
+    const all = [...acts.children].filter(e => e.matches('.btn') && !e.hidden); if (all.length < 2) return;
+    const main = all.find(e => e.classList.contains('primary')) || all[0], rest = all.filter(e => e !== main);
+    main.classList.add('ab-main');
+    const next = rest.find(e => /^save/i.test(e.textContent.trim())) || rest.find(e => /record payment|mark as (accepted|sent)/i.test(e.textContent)) || rest.find(e => /whatsapp/i.test(e.textContent)) || rest[0];
+    rest.filter(e => e !== next).reverse().forEach(e => mm.prepend(e));
+  }); };
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true }); run();
+})();
 (function tabbarScroll() {
   let last = scrollY, tick = false; const H = document.documentElement;
   addEventListener('scroll', () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; const y = scrollY, d = y - last;
