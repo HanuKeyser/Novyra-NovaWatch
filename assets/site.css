@@ -132,6 +132,8 @@ p{margin:0}
 .hero-main::after,.cta::after,.page-intro .wrap::after{content:"";position:absolute;z-index:-1;right:-60px;bottom:-60px;width:clamp(200px,24vw,360px);aspect-ratio:1;background:#fff;opacity:.12;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);animation:twinkle 7s ease-in-out infinite;pointer-events:none}
 @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.9) rotate(10deg)}}
 .hero-main .eyebrow{color:rgba(255,255,255,.85)}
+.nb{white-space:nowrap}
+p{text-wrap:pretty}
 .hero h1{font-size:clamp(42px,min(6.2vw,11svh),96px);font-weight:800;line-height:.98;letter-spacing:-.03em;color:#fff}
 .hero h1 .glow,.page-intro h1 .glow{background:linear-gradient(100deg,#fff 0%,#cfe0ff 55%,#9fc1ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-main .lead{color:rgba(255,255,255,.9)}
@@ -205,7 +207,7 @@ p{margin:0}
 /* Process: numbered cards with Desk's round markers */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;counter-reset:step}
 .step{position:relative;display:flex;flex-direction:column;gap:10px;padding:24px;background:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-card);box-shadow:var(--sh-card)}
-.step::before{counter-increment:step;content:counter(step);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;font:800 17px/1 var(--f-display);color:#fff;background:var(--panel);box-shadow:0 10px 20px -12px rgba(42,95,214,.9)}
+.step::before{counter-increment:step;content:counter(step);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin-bottom:6px;font:800 17px/1 var(--f-body);color:#fff;background:var(--panel);box-shadow:0 10px 20px -12px rgba(42,95,214,.9)}
 .step:not(:last-child)::after{content:"";position:absolute;top:44px;left:72px;right:-16px;height:2px;background:linear-gradient(90deg,var(--spark),transparent);opacity:.35}
 .step h3{font:700 20px/1.25 var(--f-body);letter-spacing:0}
 .step p{color:var(--muted);font-size:16px}
@@ -227,7 +229,7 @@ p{margin:0}
 /* Novyra Desk feature on the home page */
 .desk-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(26px,4.6vw,64px);align-items:center}
 .desk-text{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.desk-text h2{font-size:clamp(30px,3.6vw,50px);font-weight:800}
+.desk-text h2{font-size:clamp(27px,3vw,46px);font-weight:800}
 .desk-text .desk-logo{height:56px;width:auto}
 .app{display:grid;grid-template-columns:150px minmax(0,1fr);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;background:var(--ink);box-shadow:var(--sh-lift);font-size:13.5px}
 .app-side{background:var(--ink-2);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:3px}
@@ -583,3 +585,7 @@ section.section[id]{scroll-margin-top:84px}
 .mock{display:block;text-decoration:none;color:var(--text)}
 .mock:hover{color:var(--text)}
 .mock-rows strong{font-weight:700}
+
+/* two-phrase headlines shrink on phones so each phrase stays on one line */
+@media (max-width:560px){.cta h2.fit,.page-intro h1.fit{font-size:7.4vw}}
+.foot-grid a[href*="wa.me"]{white-space:nowrap}

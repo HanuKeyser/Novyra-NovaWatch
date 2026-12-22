@@ -1040,6 +1040,14 @@ details.hch[open] ul,details.adv[open]>*:not(summary){animation:fadein .18s ease
   .lps td:nth-child(2){grid-area:1/1;text-align:left}.lps td:nth-child(5){grid-area:1/2}.lps td:nth-child(1){grid-area:2/1;color:var(--dim);font-size:12.5px;text-align:left}.lps td:nth-child(6){grid-area:2/2}.lps td:nth-child(3),.lps td:nth-child(4){display:none !important}
   .le td:nth-child(2){grid-area:1/1;text-align:left}.le td:nth-child(5){grid-area:1/2}.le td:nth-child(1){grid-area:2/1;color:var(--dim);font-size:12.5px;text-align:left}.le td:nth-child(3){grid-area:2/2}.le td:nth-child(4){display:none !important}
 }
+@media (max-width:640px){
+  table.list.lrm{min-width:0;display:block}.lrm thead{display:none}.lrm tbody{display:block}
+  table.list.lrm tr{display:block;padding:4px 16px}.lrm tr+tr{border-top:1px solid var(--line)}
+  table.list.lrm td{display:flex;justify-content:space-between;gap:12px;border:0;padding:8px 0;text-align:left}
+  .lrm td:first-child{font-weight:700}.lrm td[data-l]::before{content:attr(data-l);color:var(--muted)}
+  .att-t b,.att-t span{white-space:normal}
+  .pm-rangesel:has(#st-q){flex-wrap:wrap}.pm-rangesel #st-q,.pm-rangesel #st-f{flex:1 1 100% !important;width:100% !important;min-width:0}
+}
 /* settings tabs scroll sideways on phones instead of wrapping */
 @media (max-width:760px){
   .stabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:auto;max-width:100%;-webkit-overflow-scrolling:touch}
@@ -1774,7 +1782,11 @@ table.list tr.faded{opacity:.55}
 .pline .px{color:var(--muted);text-align:center}
 .prow select,.prow input,.pline select,.pline input{font:inherit;font-size:14px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--ink2);color:var(--text)}
 .pline input[data-a],.pline input[data-q],.pline input[data-r],.prow input[data-ramt]{text-align:right;font-variant-numeric:tabular-nums}
-@media (max-width:640px){.prow,.pline,.pline:has([data-q]){grid-template-columns:1fr 1fr}.prow [data-rlabel],.pline [data-l]{grid-column:1/-1}}
+@media (max-width:640px){.prow{grid-template-columns:1fr 1fr}.prow [data-rlabel]{grid-column:1/-1}
+  .pline{grid-template-columns:minmax(0,1fr) auto;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+  .pline:has([data-q]){grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) auto}
+  .pline select,.pline [data-l]{grid-column:1/-1;width:100%}
+  .pline [data-del]{width:44px;justify-content:center}}
 .pper{margin:6px 0 0;font-weight:700}
 .psum{display:grid;gap:6px}.psum>div{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
 .psum>div.sm{font-size:13.5px;color:var(--muted)}.psum>div.mut{border-top:1px dashed var(--line);padding-top:6px}
@@ -1790,20 +1802,29 @@ table.list tr.faded{opacity:.55}
 .paper.payslip .pay dt{color:#6e768c}.paper.payslip .pay dd{margin:0;color:#0b0f1e;font-weight:600}
 .paper.payslip .tot .ytdh{font:700 9px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#6e768c;margin-top:12px;padding-top:10px;border-top:1px solid #dce0ea}
 .updbar{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:10px;background:var(--ink2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:10px 12px 10px 16px;box-shadow:0 12px 30px rgba(16,24,48,.18);font-weight:600;max-width:calc(100vw - 32px)}
+/* a full-page form starts under the demo banner, so the banner stays whole */
+@media (min-width:901px){html:has(.demo-bar:not([hidden])) .overlay{top:calc(var(--bar) + 44px)}}
+.paper h1,.paper h2,.paper .from b{text-wrap:balance}
+/* no cards inside cards, at any width: one panel, flat rows, thin dividers. */
+.page .cc-c{background:transparent !important;border-radius:0 !important;padding-inline:0 !important;padding-block:10px !important;border-top:1px solid var(--line)}
+.page .att-list,.page .wk-list,.page .hp-empty,.page .sg-prev{border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding-inline:0 !important}
+.page .scard .mnu-g,.page .scard .tm-roles,.page .scard .tm-roles > div{border-width:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important}
+.page .scard .mnu-g,.page .scard .tm-roles > div{border-top:1px solid var(--line) !important;margin-inline:0 !important;padding-inline:0 !important}
+.page .panel .pickcard,.page .panel .item,.page .panel .sa-o,.page .panel .person,.page .panel .payrow{border-width:1px 0 0 !important;border-style:solid !important;border-color:var(--line) !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding-inline:0 !important}
+.page .scard .snums{display:block}
+.page .scard .snums>span{display:flex;justify-content:space-between;align-items:center;border:0 !important;border-radius:0 !important;background:transparent !important;padding:10px 0 !important}
+.page .scard .snums>span + span{border-top:1px solid var(--line) !important}
+.page .un-list{gap:0;flex-direction:column}
+.page .un-list>.un-i{flex:none;border-width:1px 0 0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding-inline:0 !important;transform:none !important}
+.page .un-list>.un-i:first-child{border-top-width:0 !important}
+.page button.un-i:hover .un-m b{color:var(--soft)}
+.un-d b{font-family:var(--body) !important}
 /* phone: no cards inside cards. One panel, flat rows, thin dividers. */
 @media (max-width:900px){
   .page .table-wrap{overflow:hidden}
   .page .table-wrap tbody{display:block}
   .page .table-wrap tbody tr{border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;background:transparent}
   .page .table-wrap tbody tr + tr{border-top:1px solid var(--line) !important}
-  .page .cc-c{background:transparent !important;border-radius:0 !important;padding-inline:0 !important;padding-block:10px !important;border-top:1px solid var(--line)}
-  .page .att-list,.page .wk-list,.page .hp-empty,.page .sg-prev{border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding-inline:0 !important}
-  .page .scard .mnu-g,.page .scard .tm-roles,.page .scard .tm-roles > div{border-width:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important}
-  .page .scard .mnu-g,.page .scard .tm-roles > div{border-top:1px solid var(--line) !important;margin-inline:0 !important;padding-inline:0 !important}
-  .page .panel .pickcard,.page .panel .item,.page .panel .sa-o,.page .panel .person,.page .panel .payrow{border-width:1px 0 0 !important;border-style:solid !important;border-color:var(--line) !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;padding-inline:0 !important}
-  .page .scard .snums{display:block}
-  .page .scard .snums>span{display:flex;justify-content:space-between;align-items:center;border:0 !important;border-radius:0 !important;background:transparent !important;padding:10px 0 !important}
-  .page .scard .snums>span + span{border-top:1px solid var(--line) !important}
   /* every document button readable: the main one gets its own row, the rest share the next with More */
   .actionbar .actions{display:grid !important;grid-template-columns:1fr auto;align-items:end}
   .actionbar .acts{display:contents !important}
@@ -2863,7 +2884,7 @@ function demoSeed() {
 }
 function boot() {
   if (DEMO) { const b = $('#demo-bar'); if (b) b.hidden = false;
-    if (PUBLIC_DEMO && b) { $('#demo-msg', b).innerHTML = '<b>This is a live demo of Novyra Desk</b> for a made-up business. Click around and try anything; nothing is saved or sent.';
+    if (PUBLIC_DEMO && b) { $('#demo-msg', b).innerHTML = matchMedia('(max-width:560px)').matches ? '<b>Novyra Desk demo</b> Nothing is saved.' : '<b>This is a live demo of Novyra Desk</b> for a made-up business. Click around and try anything; nothing is saved or sent.';
       const x = $('[data-demo-off]', b); const a = document.createElement('a'); a.className = 'btn small'; a.href = 'https://www.novyra.co.za/contact'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Get Novyra Desk'; x.replaceWith(a); } }
   (DEMO ? Promise.resolve(memDb(demoSeed())) : claude.use('db')).then(async d => {
     db = d;
@@ -3870,9 +3891,9 @@ function repData(k) {
 function reportsHTML() {
   if (!can('reports')) return `<div class="notice">You don’t have access to Reports. Ask the owner to give it to you.</div>`;
   const k = view.repRange || 'month', d = repData(k), n = (x, w) => `${x} ${w}${x === 1 ? '' : 's'}`;
-  const bar = (v, max, cls) => `<span class="rep-bar ${cls || ''}"><i style="width:${max > 0 ? Math.max(2, v / max * 100) : 0}%"></i></span>`;
+  const bar = (v, max, cls) => `<span class="rep-bar ${cls || ''}"><i style="width:${max > 0 && v > 0 ? Math.max(2, v / max * 100) : 0}%"></i></span>`;
   const top = Math.max(1, ...d.cust.map(c => c[1])), topC = Math.max(1, ...d.cats.map(c => c[1])), topA = Math.max(1, ...d.age.map(a => a.v));
-  const mrows = d.months.map(([m, x]) => `<tr><td>${esc(monthLabel(m))}</td><td class="r num">${money(x.invoiced)}</td><td class="r num">${money(x.received)}</td><td class="r num">${money(x.spent)}</td><td class="r num"><b class="${x.received - x.spent < 0 ? 'bad' : ''}">${money(x.received - x.spent)}</b></td></tr>`).join('');
+  const mrows = d.months.map(([m, x]) => `<tr><td>${esc(monthLabel(m))}</td><td class="r num" data-l="Invoiced">${money(x.invoiced)}</td><td class="r num" data-l="Money in">${money(x.received)}</td><td class="r num" data-l="Spent">${money(x.spent)}</td><td class="r num" data-l="Profit"><b class="${x.received - x.spent < 0 ? 'bad' : ''}">${money(x.received - x.spent)}</b></td></tr>`).join('');
   const line = (l, v, max, cls) => `<div class="rep-line"><span class="rep-l">${esc(l)}</span>${bar(v, max, cls)}<b class="num">${money0(v)}</b></div>`;
   return `<div class="head"><button class="btn" data-rep-csv>Download for your accountant</button></div>
     <div class="toolbar pm-bar"><div class="pm-rangesel"><select id="rep-range" aria-label="Period">${REP_RANGES.map(([v, l]) => `<option value="${v}" ${k === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div><span class="sub">${k === 'all' ? 'Everything recorded so far' : `${fmtDate(d.r[0])} to ${fmtDate(d.r[1])}`}</span></div>
@@ -3884,7 +3905,7 @@ function reportsHTML() {
       <section class="panel hp"><header class="hp-h"><h3>Who owes you</h3><span class="sub">${money0(d.owed)} · ${n(d.owedN, 'invoice')}</span></header><div class="rep-list">${d.age.map((a, i) => line(`${a.l}${a.n ? ` (${a.n})` : ''}`, a.v, topA, i ? 'warn' : '')).join('')}</div></section>
       <section class="panel hp"><header class="hp-h"><h3>Best customers</h3><span class="sub">By amount invoiced</span></header>${d.cust.length ? `<div class="rep-list">${d.cust.map(([l, v]) => line(l, v, top)).join('')}</div>` : '<div class="hp-empty"><p>No invoices in this period.</p></div>'}</section>
       <section class="panel hp" style="grid-column:1/-1"><header class="hp-h"><h3>Where the money went</h3><span class="sub">${money0(d.spent)} spent</span></header>${d.cats.length ? `<div class="rep-list">${d.cats.map(([l, v]) => line(l, v, topC, 'warn')).join('')}</div>` : '<div class="hp-empty"><p>No expenses in this period.</p></div>'}</section></div>
-    <div class="table-wrap" style="margin-top:14px">${d.months.length ? `<table class="list"><thead><tr><th>Month</th><th class="r">Invoiced</th><th class="r">Money in</th><th class="r">Spent</th><th class="r">Profit</th></tr></thead><tbody>${mrows}</tbody></table>` : emptyBox('Nothing in this period', 'Choose a longer period to see more.')}</div>`;
+    <div class="table-wrap" style="margin-top:14px">${d.months.length ? `<table class="list lrm plain"><thead><tr><th>Month</th><th class="r">Invoiced</th><th class="r">Money in</th><th class="r">Spent</th><th class="r">Profit</th></tr></thead><tbody>${mrows}</tbody></table>` : emptyBox('Nothing in this period', 'Choose a longer period to see more.')}</div>`;
 }
 function repCSV(k) {
   const d = repData(k), q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`, rows = [['Date', 'Type', 'Reference', 'Customer or supplier', 'Description', 'Amount']];
