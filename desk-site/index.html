@@ -1820,11 +1820,13 @@ table.list tr.faded{opacity:.55}
 .page button.un-i:hover .un-m b{color:var(--soft)}
 .un-d b{font-family:var(--body) !important}
 /* phone: no cards inside cards. One panel, flat rows, thin dividers. */
-@media (max-width:900px){
+@media (max-width:760px){
   .page .table-wrap{overflow:hidden}
   .page .table-wrap tbody{display:block}
   .page .table-wrap tbody tr{border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;background:transparent}
   .page .table-wrap tbody tr + tr{border-top:1px solid var(--line) !important}
+}
+@media (max-width:900px){
   /* every document button readable: the main one gets its own row, the rest share the next with More */
   .actionbar .actions{display:grid !important;grid-template-columns:1fr auto;align-items:end}
   .actionbar .acts{display:contents !important}
@@ -1837,6 +1839,20 @@ table.list tr.faded{opacity:.55}
   .actionbar .mm .btn{width:100%;justify-content:flex-start;flex:none;border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important}
   .page .panel .sa-o.on,.page .panel .person.on{box-shadow:inset 3px 0 0 var(--spark2,#2a5bd7) !important;padding-left:12px !important}
 }
+@media (min-width:761px) and (max-width:900px){.page .table-wrap{overflow-x:auto}.list.lq tr>*:nth-child(n+7),.list.li tr>*:nth-child(8){display:none}.page .table-wrap table.list th,.page .table-wrap table.list td{padding-inline:8px}}
+@media (max-width:900px){
+.page table.list.prices{display:block;min-width:0 !important}
+.page table.list.prices colgroup,.page table.list.prices thead{display:none}
+.page table.list.prices tbody{display:block}
+.page table.list.prices tr{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 16px}
+.page table.list.prices td{display:block;border:0;padding:0;min-width:0;text-align:left}
+.page table.list.prices td[data-l]::before{content:attr(data-l);display:block;margin-bottom:4px;font:700 11px var(--body);color:var(--soft)}
+.page table.list.prices td input{width:100%;min-width:0}
+.page table.list.prices td[data-l="Details"]{grid-column:1/-1;order:2}
+.page table.list.prices td[data-l="Unit"],.page table.list.prices td[data-l="Price (R)"]{order:3}
+.page table.list.prices td:last-child{grid-column:1/-1;order:4;text-align:right}
+}
+@media (max-width:420px){.catpick3 button{gap:8px;padding-inline:8px}.catpick3 .cp-ic{width:30px;height:30px}.catpick3 .cp-t{font-size:11px;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal}}
 </style></head><body>
 
 <header class="appbar">
@@ -3418,9 +3434,9 @@ function priceEditHTML() {
   return `<div class="head"><div><a href="#prices" class="back" data-done-prices>← Back to the price sheet</a><h2 style="margin-top:8px">Edit prices</h2><p>Change a price here when it changes on the website. New quotes and the price sheet use it straight away; quotes you renew move to the new price.</p></div>
       <div class="actions"><button class="btn" data-add-price>Add item</button><button class="btn primary" data-save-prices>Save prices</button></div></div>
     <div class="table-wrap"><table class="list plain prices" style="min-width:900px"><colgroup><col style="width:14%"><col style="width:19%"><col style="width:33%"><col style="width:12%"><col style="width:12%"><col style="width:10%"></colgroup><thead><tr><th>Category</th><th>Item</th><th>Details</th><th>Unit</th><th class="r">Price (R)</th><th></th></tr></thead><tbody>
-    ${items.map((p, i) => `<tr><td><input data-p="${i}" data-k="cat" value="${esc(p.cat)}" aria-label="Category"></td><td><input data-p="${i}" data-k="item" value="${esc(p.item)}" aria-label="Item"></td>
-      <td><input data-p="${i}" data-k="details" value="${esc(p.details)}" aria-label="Details"></td><td><input data-p="${i}" data-k="unit" value="${esc(p.unit)}" aria-label="Unit"></td>
-      <td><input data-p="${i}" data-k="price" type="number" min="0" step="10" value="${p.price}" style="text-align:right" aria-label="Price"></td><td><button class="btn small ghost danger" data-del-price="${i}" aria-label="Remove ${esc(p.item)}">Remove</button></td></tr>`).join('')}
+    ${items.map((p, i) => `<tr><td data-l="Category"><input data-p="${i}" data-k="cat" value="${esc(p.cat)}" aria-label="Category"></td><td data-l="Item"><input data-p="${i}" data-k="item" value="${esc(p.item)}" aria-label="Item"></td>
+      <td data-l="Details"><input data-p="${i}" data-k="details" value="${esc(p.details)}" aria-label="Details"></td><td data-l="Unit"><input data-p="${i}" data-k="unit" value="${esc(p.unit)}" aria-label="Unit"></td>
+      <td data-l="Price (R)"><input data-p="${i}" data-k="price" type="number" min="0" step="10" value="${p.price}" style="text-align:right" aria-label="Price"></td><td><button class="btn small ghost danger" data-del-price="${i}" aria-label="Remove ${esc(p.item)}">Remove</button></td></tr>`).join('')}
     </tbody></table></div>`;
 }
 /* ---------- online quote links ---------- */

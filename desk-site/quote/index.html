@@ -13,7 +13,10 @@ button,input,textarea{font:inherit;color:inherit}
 .top{background:#fff;border-bottom:3px solid var(--spark)}
 .top .in{max-width:1240px;margin:0 auto;height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
 .top img{height:30px;width:auto;display:block}
-.top span{color:var(--soft);font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase}
+.top span{color:var(--soft);font:700 11px var(--body);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+#bz-head{color:#0d1220;text-decoration:none;min-width:0;line-height:1.15;text-wrap:balance}
+.paper h1,.paper h2,.paper .from b{text-wrap:balance}
+@media (max-width:560px){#bz-head b{font-size:16px!important}.top span{font-size:10px;letter-spacing:.12em}}
 .wrap{max-width:1240px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right,0px)) 60px max(20px,env(safe-area-inset-left,0px))}
 .grid{display:grid;grid-template-columns:380px minmax(0,1fr);gap:28px;align-items:start}
 .side{position:sticky;top:20px;display:grid;gap:16px}
