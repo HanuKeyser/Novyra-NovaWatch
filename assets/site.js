@@ -79,7 +79,16 @@
       var at = Date.parse(post.getAttribute("data-release"));
       if (!isNaN(at) && at <= now) { post.hidden = false; shown++; } else post.remove();
     });
+    /* Only the latest 12 posts, so the page stays quick as months pile up */
+    Array.prototype.slice.call(feed.querySelectorAll(".news-post"), 12).forEach(function (post) { post.remove(); });
     if (shown) feed.hidden = false;
+    /* From the first 2027 post, the page no longer says the news is still coming */
+    if (now >= Date.parse("2027-01-01T09:00:00+02:00")) {
+      var h1 = document.querySelector(".page-intro h1"), lead = document.querySelector(".page-intro .lead");
+      if (h1) h1.innerHTML = 'Fresh from the <span class="glow">studio.</span>';
+      if (lead) lead.textContent = "Design tips, client work and studio news from Novyra. Follow along on Instagram and LinkedIn.";
+      document.querySelectorAll(".tiles .from").forEach(function (el) { el.remove(); });
+    }
     /* Masonry: each card spans as many 8px rows as its height needs, so mixed landscape, portrait and 9:16 posts pack neatly */
     var grid = feed.querySelector(".news-grid");
     var pack = function () {
