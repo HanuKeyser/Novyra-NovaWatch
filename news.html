@@ -8,9 +8,9 @@
 <meta property="og:title" content="News & Design Tips | Novyra">
 <meta property="og:description" content="Design tips, client work and studio news from Novyra, the Johannesburg design studio for logos, brands, social media and websites. Coming soon.">
 <meta property="og:type" content="website">
-<link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta property="og:image" content="https://www.novyra.co.za/assets/img/novyra-share.jpg">
 <link rel="canonical" href="https://www.novyra.co.za/news">
 <meta property="og:url" content="https://www.novyra.co.za/news">
@@ -27,46 +27,44 @@
 <link rel="alternate" hreflang="en-za" href="https://www.novyra.co.za/news">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.novyra.co.za/#novyra","name":"Novyra","url":"https://www.novyra.co.za/"},{"@type":"CollectionPage","@id":"https://www.novyra.co.za/news#page","url":"https://www.novyra.co.za/news","name":"News & Design Tips | Novyra","description":"Design tips, client work and studio news from Novyra, the Johannesburg design studio for logos, brands, social media and websites. Coming soon.","inLanguage":"en-ZA","isPartOf":{"@id":"https://www.novyra.co.za/#site"},"about":{"@id":"https://www.novyra.co.za/#novyra"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.novyra.co.za/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.novyra.co.za/news"}]}},{"@type":"BreadcrumbList","@id":"https://www.novyra.co.za/news#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Novyra","item":"https://www.novyra.co.za/"},{"@type":"ListItem","position":2,"name":"News","item":"https://www.novyra.co.za/news"}]}]}</script>
 <!-- /seo -->
-<meta name="theme-color" content="#ffffff"><script>try{if(localStorage.getItem("novyra-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<meta name="theme-color" content="#f6f7fb"><script>document.documentElement.classList.add("js");try{if(localStorage.getItem("novyra-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@600;700;800&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261222">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20270101">
 </head>
 <body>
 <a class="sr-skip" href="#main">Skip to content</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Novyra home">
-      <img class="logo for-light" src="assets/img/novyra-identity-light.png" alt="Novyra, new era of creation" width="900" height="268"><img class="logo for-dark" src="assets/img/novyra-identity-dark.png" alt="Novyra, new era of creation" width="900" height="268">
-    </a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/">Home</a><a href="/services">Services</a><a href="/work">Work</a><a href="/about">About</a><a href="/news" aria-current="page">News</a><a href="/contact">Contact</a><a class="btn btn-spark" href="/services">Build a quote</a>
-    </nav>
+    <a class="brand" href="/" aria-label="Novyra home"><img class="for-light" src="/assets/img/novyra-identity-light.png" alt="Novyra, new era of creation" width="900" height="268"><img class="for-dark" src="/assets/img/novyra-identity-dark.png" alt="Novyra, new era of creation" width="900" height="268"></a>
+    <nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/services">Services</a><a href="/work">Work</a><a href="/about">About</a><a href="/news" aria-current="page">News</a><a href="/contact">Contact</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn theme-btn" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <a class="btn btn-primary btn-sm head-cta" href="/services">Build a quote</a>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span><i></i><i></i></span></button>
+    </div>
   </div>
 </header>
+<div class="menu-sheet" id="menu">
+  <nav aria-label="Menu"><a href="/" style="--i:0"><small>01</small>Home</a><a href="/services" style="--i:1"><small>02</small>Services</a><a href="/work" style="--i:2"><small>03</small>Work</a><a href="/about" style="--i:3"><small>04</small>About</a><a href="/news" style="--i:4" aria-current="page"><small>05</small>News</a><a href="/contact" style="--i:5"><small>06</small>Contact</a></nav>
+  <div class="actions"><a class="btn btn-primary" href="/services">Build a quote</a><a class="btn btn-wa" href="https://wa.me/27638863779">WhatsApp</a></div>
+</div>
 <main id="main">
-<section class="page-intro">
+<section class="page-hero" aria-labelledby="news-h">
+  <canvas class="hero-field" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="eyebrow">News</p>
-    <h1>Coming <span class="glow">soon.</span></h1>
-    <p class="lead">Design tips, client work and studio news from Novyra are on their way. Until then, follow along on Instagram and LinkedIn.</p>
-    <div class="hero-actions">
-      <a class="btn btn-spark" href="https://www.instagram.com/novyra.marketing/">Follow on Instagram</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/company/novyramarketing/">Follow on LinkedIn</a>
-    </div>
+    <h1 class="display split" id="news-h">Coming <span class="keep" style="color:var(--spark)">soon.</span></h1>
+    <p class="lead reveal">Design tips, client work and studio news from Novyra are on their way. Until then, follow along on Instagram and LinkedIn.</p>
+    <div class="actions reveal" style="margin-top:32px"><a class="btn btn-primary" href="https://www.instagram.com/novyra.marketing/">Follow on Instagram<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://www.linkedin.com/company/novyramarketing/">Follow on LinkedIn</a></div>
   </div>
 </section>
-<section class="section news-feed" id="latest" aria-labelledby="latest-h" hidden>
+<section class="sec news-feed" aria-labelledby="feed-h" hidden style="padding-top:clamp(24px,3vw,48px)">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Latest posts</p>
-      <h2 id="latest-h">From the feed.</h2>
-    </div>
+    <h2 class="h2" id="feed-h" style="margin-bottom:clamp(32px,4vw,56px)">From the feed.</h2>
     <div class="news-grid">
       <article class="news-post" data-format="landscape" data-release="2027-03-30T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-30-landscape.jpg" alt="Novyra post: Planning for April?" width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-30-landscape.jpg" alt="Novyra post: Planning for April?" width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-30" data-kind="LinkedIn">30 March 2027</time>
           <h3>Planning for April?</h3>
@@ -74,7 +72,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-03-29T09:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-29-portrait.jpg" alt="Novyra post: Time well spent." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-29-portrait.jpg" alt="Novyra post: Time well spent." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-29" data-kind="Instagram">29 March 2027</time>
           <h3>Time well spent.</h3>
@@ -82,7 +80,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-03-26T10:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-26-landscape.jpg" alt="Novyra post: Rest, reflect, recharge." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-26-landscape.jpg" alt="Novyra post: Rest, reflect, recharge." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-26" data-kind="LinkedIn">26 March 2027</time>
           <h3>Rest, reflect, recharge.</h3>
@@ -90,7 +88,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-03-25T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-25-portrait.jpg" alt="Novyra post: Which logo file do you use?" width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-25-portrait.jpg" alt="Novyra post: Which logo file do you use?" width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-25" data-kind="Instagram">25 March 2027</time>
           <h3>Which logo file do you use?</h3>
@@ -98,7 +96,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-03-23T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-23-landscape.jpg" alt="Novyra post: Does your profile picture work?" width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-23-landscape.jpg" alt="Novyra post: Does your profile picture work?" width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-23" data-kind="LinkedIn">23 March 2027</time>
           <h3>Does your profile picture work?</h3>
@@ -106,7 +104,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-03-21T09:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-21-portrait.jpg" alt="Novyra post: Every voice matters." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-21-portrait.jpg" alt="Novyra post: Every voice matters." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-21" data-kind="Instagram">21 March 2027</time>
           <h3>Every voice matters.</h3>
@@ -114,7 +112,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-03-18T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-18-landscape.jpg" alt="Novyra post: Two fonts are enough." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-18-landscape.jpg" alt="Novyra post: Two fonts are enough." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-18" data-kind="LinkedIn">18 March 2027</time>
           <h3>Two fonts are enough.</h3>
@@ -122,7 +120,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-03-15T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-15-portrait.jpg" alt="Novyra post: 5 post ideas for any business." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-15-portrait.jpg" alt="Novyra post: 5 post ideas for any business." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-15" data-kind="Instagram">15 March 2027</time>
           <h3>5 post ideas for any business.</h3>
@@ -130,7 +128,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-03-11T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-11-landscape.jpg" alt="Novyra post: More than a logo." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-11-landscape.jpg" alt="Novyra post: More than a logo." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-11" data-kind="LinkedIn">11 March 2027</time>
           <h3>More than a logo.</h3>
@@ -138,7 +136,7 @@
         </div>
       </article>
       <article class="news-post" data-format="reel" data-release="2027-03-08T12:00:00+02:00" hidden>
-        <video src="assets/img/news/2027-03-08-reel.mp4" poster="assets/img/news/2027-03-08-reel.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra post: How many colours does your brand need?"></video>
+        <video src="/assets/img/news/2027-03-08-reel.mp4" poster="/assets/img/news/2027-03-08-reel.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra post: How many colours does your brand need?"></video>
         <div class="news-body">
           <time datetime="2027-03-08" data-kind="Reel">8 March 2027</time>
           <h3>How many colours does your brand need?</h3>
@@ -146,7 +144,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-03-04T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-04-portrait.jpg" alt="Novyra post: Print that gets picked up." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-04-portrait.jpg" alt="Novyra post: Print that gets picked up." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-04" data-kind="Instagram">4 March 2027</time>
           <h3>Print that gets picked up.</h3>
@@ -154,7 +152,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-03-01T10:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-03-01-landscape.jpg" alt="Novyra post: Do it for me, or do it with me?" width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-03-01-landscape.jpg" alt="Novyra post: Do it for me, or do it with me?" width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-03-01" data-kind="LinkedIn">1 March 2027</time>
           <h3>Do it for me, or do it with me?</h3>
@@ -162,7 +160,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-02-25T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-02-25-portrait.jpg" alt="Novyra post: How much does a logo cost?" width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-02-25-portrait.jpg" alt="Novyra post: How much does a logo cost?" width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-02-25" data-kind="Instagram">25 February 2027</time>
           <h3>How much does a logo cost?</h3>
@@ -170,7 +168,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-02-22T10:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-02-22-landscape.jpg" alt="Novyra post: Social media size cheat sheet." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-02-22-landscape.jpg" alt="Novyra post: Social media size cheat sheet." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-02-22" data-kind="LinkedIn">22 February 2027</time>
           <h3>Social media size cheat sheet.</h3>
@@ -178,7 +176,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-02-18T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-02-18-portrait.jpg" alt="Novyra post: Your business card checklist." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-02-18-portrait.jpg" alt="Novyra post: Your business card checklist." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-02-18" data-kind="Instagram">18 February 2027</time>
           <h3>Your business card checklist.</h3>
@@ -186,7 +184,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-02-15T10:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-02-15-landscape.jpg" alt="Novyra post: One designer. Direct contact." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-02-15-landscape.jpg" alt="Novyra post: One designer. Direct contact." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-02-15" data-kind="LinkedIn">15 February 2027</time>
           <h3>One designer. Direct contact.</h3>
@@ -194,7 +192,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-02-11T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-02-11-portrait.jpg" alt="Novyra post: Fall in love with your brand again." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-02-11-portrait.jpg" alt="Novyra post: Fall in love with your brand again." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-02-11" data-kind="Instagram">11 February 2027</time>
           <h3>Fall in love with your brand again.</h3>
@@ -202,7 +200,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-02-08T10:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-02-08-landscape.jpg" alt="Novyra post: Meet NovaWatch." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-02-08-landscape.jpg" alt="Novyra post: Meet NovaWatch." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-02-08" data-kind="LinkedIn">8 February 2027</time>
           <h3>Meet NovaWatch.</h3>
@@ -210,7 +208,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-02-04T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-02-04-portrait.jpg" alt="Novyra post: Your website works while you sleep." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-02-04-portrait.jpg" alt="Novyra post: Your website works while you sleep." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-02-04" data-kind="Instagram">4 February 2027</time>
           <h3>Your website works while you sleep.</h3>
@@ -218,7 +216,7 @@
         </div>
       </article>
       <article class="news-post" data-format="reel" data-release="2027-02-01T12:00:00+02:00" hidden>
-        <video src="assets/img/news/2027-02-01-reel.mp4" poster="assets/img/news/2027-02-01-reel.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra post: Does your logo work in one colour?"></video>
+        <video src="/assets/img/news/2027-02-01-reel.mp4" poster="/assets/img/news/2027-02-01-reel.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra post: Does your logo work in one colour?"></video>
         <div class="news-body">
           <time datetime="2027-02-01" data-kind="Reel">1 February 2027</time>
           <h3>Does your logo work in one colour?</h3>
@@ -226,7 +224,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-01-28T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-28-landscape.jpg" alt="Novyra post: Your email signature is a free ad." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-28-landscape.jpg" alt="Novyra post: Your email signature is a free ad." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-28" data-kind="LinkedIn">28 January 2027</time>
           <h3>Your email signature is a free ad.</h3>
@@ -234,7 +232,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-01-25T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-25-portrait.jpg" alt="Novyra post: Thank you, community managers." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-25-portrait.jpg" alt="Novyra post: Thank you, community managers." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-25" data-kind="Instagram">25 January 2027</time>
           <h3>Thank you, community managers.</h3>
@@ -242,7 +240,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-01-21T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-21-landscape.jpg" alt="Novyra post: Clear steps. No surprises." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-21-landscape.jpg" alt="Novyra post: Clear steps. No surprises." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-21" data-kind="LinkedIn">21 January 2027</time>
           <h3>Clear steps. No surprises.</h3>
@@ -250,7 +248,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-01-18T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-18-portrait.jpg" alt="Novyra post: Client work: AeroStack Digital." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-18-portrait.jpg" alt="Novyra post: Client work: AeroStack Digital." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-18" data-kind="Instagram">18 January 2027</time>
           <h3>Client work: AeroStack Digital.</h3>
@@ -258,7 +256,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-01-14T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-14-landscape.jpg" alt="Novyra post: 5 signs your brand needs a refresh." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-14-landscape.jpg" alt="Novyra post: 5 signs your brand needs a refresh." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-14" data-kind="LinkedIn">14 January 2027</time>
           <h3>5 signs your brand needs a refresh.</h3>
@@ -266,7 +264,7 @@
         </div>
       </article>
       <article class="news-post" data-format="reel" data-release="2027-01-11T12:00:00+02:00" hidden>
-        <video src="assets/img/news/2027-01-11-reel.mp4" poster="assets/img/news/2027-01-11-reel.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra post: Where the name comes from."></video>
+        <video src="/assets/img/news/2027-01-11-reel.mp4" poster="/assets/img/news/2027-01-11-reel.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra post: Where the name comes from."></video>
         <div class="news-body">
           <time datetime="2027-01-11" data-kind="Reel">11 January 2027</time>
           <h3>Where the name comes from.</h3>
@@ -274,7 +272,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-01-07T12:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-07-portrait.jpg" alt="Novyra post: Everything your brand needs." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-07-portrait.jpg" alt="Novyra post: Everything your brand needs." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-07" data-kind="Instagram">7 January 2027</time>
           <h3>Everything your brand needs.</h3>
@@ -282,7 +280,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2027-01-04T10:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-04-landscape.jpg" alt="Novyra post: Brands that stop the scroll." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-04-landscape.jpg" alt="Novyra post: Brands that stop the scroll." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-04" data-kind="LinkedIn">4 January 2027</time>
           <h3>Brands that stop the scroll.</h3>
@@ -290,7 +288,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2027-01-01T09:00:00+02:00" hidden>
-        <img src="assets/img/news/2027-01-01-portrait.jpg" alt="Novyra post: Happy New Year." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2027-01-01-portrait.jpg" alt="Novyra post: Happy New Year." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2027-01-01" data-kind="Instagram">1 January 2027</time>
           <h3>Happy New Year.</h3>
@@ -298,7 +296,7 @@
         </div>
       </article>
       <article class="news-post" data-format="reel" data-release="2026-12-29T07:30:00+02:00" hidden>
-        <video src="assets/img/news/2026-12-29-reel.mp4?v=3" poster="assets/img/news/2026-12-29-reel.jpg?v=4" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra video post: 2026 loads to 99 percent, then rolls over to 2027. See you in 2027."></video>
+        <video src="/assets/img/news/2026-12-29-reel.mp4?v=3" poster="/assets/img/news/2026-12-29-reel.jpg?v=4" muted loop playsinline preload="none" width="540" height="960" aria-label="Novyra video post: 2026 loads to 99 percent, then rolls over to 2027. See you in 2027."></video>
         <div class="news-body">
           <time datetime="2026-12-29" data-kind="Reel">29 December 2026</time>
           <h3>See you in 2027.</h3>
@@ -306,7 +304,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2026-12-22T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2026-12-22-landscape.jpg?v=4" alt="Novyra post: Nearly there. Enjoy the holidays." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2026-12-22-landscape.jpg?v=4" alt="Novyra post: Nearly there. Enjoy the holidays." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2026-12-22" data-kind="LinkedIn">22 December 2026</time>
           <h3>Nearly there.</h3>
@@ -314,7 +312,7 @@
         </div>
       </article>
       <article class="news-post" data-format="portrait" data-release="2026-12-15T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2026-12-15-portrait.jpg?v=4" alt="Novyra post: Clear prices. No jargon. Stay tuned." width="720" height="900" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2026-12-15-portrait.jpg?v=4" alt="Novyra post: Clear prices. No jargon. Stay tuned." width="720" height="900" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2026-12-15" data-kind="Instagram">15 December 2026</time>
           <h3>Clear prices. No jargon.</h3>
@@ -322,7 +320,7 @@
         </div>
       </article>
       <article class="news-post" data-format="story" data-release="2026-12-08T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2026-12-08-story.jpg?v=4" alt="Novyra story: New look. New era. Stay tuned." width="608" height="1080" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2026-12-08-story.jpg?v=4" alt="Novyra story: New look. New era. Stay tuned." width="608" height="1080" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2026-12-08" data-kind="Story">8 December 2026</time>
           <h3>New look. New era.</h3>
@@ -330,7 +328,7 @@
         </div>
       </article>
       <article class="news-post" data-format="landscape" data-release="2026-12-01T07:30:00+02:00" hidden>
-        <img src="assets/img/news/2026-12-01-landscape.jpg?v=4" alt="Novyra post: Something big is coming. Coming soon." width="1200" height="627" loading="lazy" decoding="async">
+        <img src="/assets/img/news/2026-12-01-landscape.jpg?v=4" alt="Novyra post: Something big is coming. Coming soon." width="1200" height="627" loading="lazy" decoding="async">
         <div class="news-body">
           <time datetime="2026-12-01" data-kind="LinkedIn">1 December 2026</time>
           <h3>Something big is coming.</h3>
@@ -340,76 +338,29 @@
     </div>
   </div>
 </section>
-<section class="section">
+<section class="sec band" aria-labelledby="exp-h">
   <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">What to expect</p>
-      <h2>Fresh every month.</h2>
-    </div>
-    <div class="tiles">
-      <div class="tile">
-        <h3>Design tips</h3>
-        <p>Quick, practical tips to make your brand look sharper, from logos to colours and fonts.</p>
-        <span class="from">Coming soon</span>
-      </div>
-      <div class="tile">
-        <h3>Client work</h3>
-        <p>Behind-the-scenes looks at new logos, identities and websites as they launch.</p>
-        <span class="from">Coming soon</span>
-      </div>
-      <div class="tile">
-        <h3>Studio news</h3>
-        <p>New services, packages and updates from the Novyra studio.</p>
-        <span class="from">Coming soon</span>
-      </div>
-    </div>
+    <div class="sec-head"><h2 class="h2 split" id="exp-h">Fresh every month.</h2><p class="lead reveal">What you'll find here, and on Novyra's Instagram and LinkedIn.</p></div>
+    <div class="trio"><div class="reveal" style="--d:0ms"><h3>Design tips</h3><p>Quick, practical tips to make your brand look sharper, from logos to colours and fonts.</p></div><div class="reveal" style="--d:80ms"><h3>Client work</h3><p>Behind-the-scenes looks at new logos, identities and websites as they launch.</p></div><div class="reveal" style="--d:160ms"><h3>Studio news</h3><p>New services, packages and updates from the Novyra studio.</p></div></div>
   </div>
 </section>
 </main>
 <footer class="site-foot">
   <div class="wrap">
-    <div class="foot-grid">
+    <div class="foot-top">
       <div>
-        <img class="foot-logo for-light" src="/assets/img/novyra-complete-light.png" alt="Novyra, new era of creation" width="900" height="600"><img class="foot-logo for-dark" src="/assets/img/novyra-complete-dark.png" alt="Novyra, new era of creation" width="900" height="600">
+        <img class="foot-logo" src="/assets/img/novyra-complete-dark.png" alt="Novyra, new era of creation" width="900" height="600" loading="lazy">
         <p>Design studio for brands, social media and websites. Based in Johannesburg, working with businesses anywhere.</p>
       </div>
-      <div>
-        <h3>Studio</h3>
-        <ul>
-          <li><a href="/services">Services &amp; prices</a></li>
-          <li><a href="/work">Work</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/news">News</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul>
-          <li><a href="https://wa.me/27638863779">WhatsApp: 063 886 3779</a></li>
-          <li>Messages only, please</li>
-          <li><a href="/contact">Request a quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Follow</h3>
-        <ul>
-          <li><a href="https://www.instagram.com/novyra.marketing/">Instagram</a></li>
-          <li><a href="https://www.linkedin.com/company/novyramarketing/">LinkedIn</a></li>
-        </ul>
-      </div>
+      <div><h3>Studio</h3><ul><li><a href="/services">Services &amp; prices</a></li><li><a href="/work">Work</a></li><li><a href="/about">About</a></li><li><a href="/news">News</a></li></ul></div>
+      <div><h3>Contact</h3><ul><li><a href="https://wa.me/27638863779">WhatsApp: 063 886 3779</a></li><li>Messages only, please</li><li><a href="/contact">Send an enquiry</a></li><li><a href="/services">Build a quote</a></li></ul></div>
+      <div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/novyra.marketing/">Instagram</a></li><li><a href="https://www.linkedin.com/company/novyramarketing/">LinkedIn</a></li></ul></div>
     </div>
-    <div class="foot-group">
-      <img class="for-light" src="/assets/img/brand/novyra-group-logo-light-theme.svg" alt="Novyra Group" width="420" height="124"><img class="for-dark" src="/assets/img/brand/novyra-group-logo-dark-theme.svg" alt="Novyra Group" width="420" height="124">
-      <p>Novyra is part of Novyra Group, together with Novyra Desk, the app for quotes, invoices and customers.</p>
-    </div>
-    <div class="foot-base">
-      <span>&copy; <span data-year>2026</span> Novyra. New era of creation.</span>
-      <span class="foot-links"><a href="/privacy">Privacy policy</a></span>
-    </div>
+    <p class="foot-big" aria-hidden="true">New era of creation.</p>
   </div>
+  <div class="foot-bottom"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-inline:var(--g)"><span>&copy; <span data-year>2027</span> Novyra. Part of Novyra Group.</span><a href="/privacy">Privacy policy</a></div></div>
 </footer>
-<a class="wa-float" href="https://wa.me/27638863779" aria-label="Message Novyra on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>WhatsApp</span></a>
-<script src="assets/site.js?v=20261222"></script>
-
+<div class="float"><button class="up" type="button" aria-label="Back to top" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><a class="wa" href="https://wa.me/27638863779" aria-label="Message Novyra on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a></div>
+<script src="/assets/site.js?v=20270101"></script>
 </body>
 </html>
