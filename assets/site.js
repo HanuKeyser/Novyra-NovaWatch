@@ -318,3 +318,189 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener("load", fit); window.addEventListener("resize", queue);
 })();
+
+/* Creative layer: intro, progress line, cursor sparks, stretchy word, stickers, service previews,
+   work ring, sideways steps, name merge, count-ups and footer letters */
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var SPARK = '<svg viewBox="216 24 36 38" aria-hidden="true"><path fill="currentColor" d="m234.408 25.929.798 7.851c.485 4.773 3.886 8.54 8.196 9.078l7.09.883-7.09.883c-4.31.538-7.711 4.304-8.196 9.077l-.798 7.852-.798-7.852c-.485-4.773-3.886-8.539-8.196-9.077l-7.09-.883 7.09-.883c4.31-.538 7.711-4.305 8.196-9.078z"/></svg>';
+
+  /* Intro ends itself */
+  if (root.classList.contains("intro-on")) {
+    try { sessionStorage.setItem("novyra-intro", "1"); } catch (e) {}
+    var endIntro = function () { root.classList.remove("intro-on"); };
+    setTimeout(endIntro, 2400);
+    var it = $(".intro"); if (it) it.addEventListener("click", endIntro);
+  }
+
+  /* Scroll progress line */
+  var head = $(".site-head");
+  if (head) {
+    var bar = document.createElement("span"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); head.appendChild(bar);
+    var sp = function () { var h = document.documentElement.scrollHeight - innerHeight; head.style.setProperty("--sp", h > 0 ? (scrollY / h).toFixed(4) : 0); };
+    sp(); window.addEventListener("scroll", sp, { passive: true }); window.addEventListener("resize", sp);
+  }
+
+  /* Cursor sparks on computers */
+  if (fine && !reduce) {
+    var pool = [], last = 0, lx = 0, ly = 0;
+    for (var i = 0; i < 14; i++) { var s = document.createElement("span"); s.className = "trail"; s.innerHTML = SPARK; s.style.opacity = 0; document.body.appendChild(s); pool.push(s); }
+    var k = 0;
+    window.addEventListener("pointermove", function (e) {
+      var now = performance.now(), d = Math.hypot(e.clientX - lx, e.clientY - ly);
+      if (now - last < 45 || d < 18) return;
+      last = now; lx = e.clientX; ly = e.clientY;
+      var el = pool[k++ % pool.length], size = 8 + Math.random() * 10;
+      el.style.transition = "none"; el.style.width = el.style.height = size + "px";
+      el.style.transform = "translate(" + (e.clientX - size / 2) + "px," + (e.clientY - size / 2) + "px) scale(1) rotate(0deg)"; el.style.opacity = .9;
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        el.style.transition = "transform .9s cubic-bezier(.2,.7,.3,1), opacity .9s ease";
+        el.style.transform = "translate(" + (e.clientX - size / 2 + (Math.random() - .5) * 40) + "px," + (e.clientY - size / 2 + 18 + Math.random() * 26) + "px) scale(.2) rotate(" + (Math.random() > .5 ? 90 : -90) + "deg)";
+        el.style.opacity = 0;
+      }); });
+    }, { passive: true });
+  }
+
+  /* The word "scroll." stretches with scroll speed, then settles */
+  var word = $(".hero .stretch");
+  if (word && !reduce) {
+    var py = scrollY, vel = 0, sk = 0, run = 0;
+    var tick = function () {
+      var y = scrollY, v = y - py; py = y; vel += (v - vel) * 0.25;
+      var target = clamp(vel * 0.6, -16, 16); sk += (target - sk) * 0.2;
+      word.style.setProperty("--sk", (-sk).toFixed(2) + "deg"); word.style.setProperty("--sy", (1 + Math.abs(sk) / 60).toFixed(3));
+      if (Math.abs(sk) > 0.05 || Math.abs(v) > 0) run = requestAnimationFrame(tick); else { run = 0; word.style.setProperty("--sk", "0deg"); word.style.setProperty("--sy", 1); }
+    };
+    window.addEventListener("scroll", function () { if (!run) run = requestAnimationFrame(tick); }, { passive: true });
+  }
+
+  /* Stickers: drag them around the hero on a computer */
+  if (fine) $$(".sticker").forEach(function (st) {
+    var sx, sy, ox = 0, oy = 0, on = false;
+    st.addEventListener("pointerdown", function (e) { on = true; sx = e.clientX - ox; sy = e.clientY - oy; st.setPointerCapture(e.pointerId); st.classList.add("drag"); });
+    st.addEventListener("pointermove", function (e) { if (!on) return; ox = e.clientX - sx; oy = e.clientY - sy; st.style.translate = ox + "px " + oy + "px"; });
+    var up = function () { on = false; st.classList.remove("drag"); };
+    st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+  });
+
+  /* Service rows: a preview of real work follows the pointer */
+  var peek = $(".peek");
+  if (peek && fine) {
+    var px = 0, py2 = 0, tx = 0, ty = 0, lastX = 0, pr = 0, praf = 0;
+    var follow = function () {
+      px += (tx - px) * 0.18; py2 += (ty - py2) * 0.18;
+      var dx = tx - lastX; lastX = tx; pr += (clamp(dx * 0.4, -12, 12) - pr) * 0.15;
+      peek.style.left = px + "px"; peek.style.top = py2 + "px"; peek.style.setProperty("--pr", pr.toFixed(2) + "deg");
+      praf = peek.classList.contains("on") ? requestAnimationFrame(follow) : 0;
+    };
+    $$(".svc-row").forEach(function (row) {
+      row.addEventListener("pointerenter", function (e) {
+        var id = row.getAttribute("data-peek");
+        $$(".peek>div").forEach(function (d) { d.classList.toggle("on", d.getAttribute("data-id") === id); });
+        if (!peek.classList.contains("on")) { px = tx = e.clientX; py2 = ty = e.clientY; }
+        peek.classList.add("on"); if (!praf) praf = requestAnimationFrame(follow);
+      });
+      row.addEventListener("pointermove", function (e) { tx = e.clientX + 170; ty = e.clientY; });
+    });
+    var rows = $(".rows"); if (rows) rows.addEventListener("pointerleave", function () { peek.classList.remove("on"); });
+  }
+
+  /* Work ring: drag to spin, it turns slowly by itself, the front piece is captioned */
+  $$("[data-ring]").forEach(function (sec) {
+    var stage = $(".ring-stage", sec), ring = $(".ring", sec), items = $$(".ring-item", sec), n = items.length, cap = $(".ring-cap", sec);
+    var W = 0, rot = 0, vel = reduce ? 0 : -0.06, drag = false, sx = 0, srot = 0, moved = false, front = -1, raf = 0, visible = true;
+    var layout = function () {
+      var w = clamp(innerWidth * 0.16, 130, 250), h = w * 1.25, rad = Math.round(Math.max((w + 30) * n / (2 * Math.PI), Math.min(innerWidth * 0.4, 700)));
+      W = w; ring.style.setProperty("--w", w + "px"); ring.style.setProperty("--h", h + "px"); ring.style.setProperty("--rad", rad + "px");
+      items.forEach(function (it, i) { it.style.setProperty("--a", (360 / n * i) + "deg"); });
+    };
+    var setCap = function (i) {
+      if (i === front) return; front = i; var it = items[i];
+      items.forEach(function (x, j) { x.classList.toggle("dim", j !== i); var a = $("a", x); if (a) a.tabIndex = j === i ? 0 : -1; });
+      cap.classList.add("swap");
+      setTimeout(function () {
+        $(".kicker", cap).textContent = it.getAttribute("data-kind");
+        $("h3", cap).textContent = it.getAttribute("data-title");
+        $("p.txt", cap).textContent = it.getAttribute("data-text");
+        var a = $("a.btn", cap); a.href = $("a", it).getAttribute("href"); $(".lbl", a).textContent = it.getAttribute("data-cta");
+        cap.classList.remove("swap");
+      }, 200);
+    };
+    var paint = function () {
+      ring.style.setProperty("--ry", rot.toFixed(2) + "deg");
+      items.forEach(function (it, j) { var c = Math.cos((rot + 360 / n * j) * Math.PI / 180); it.style.opacity = (0.28 + 0.72 * (c + 1) / 2).toFixed(3); it.style.zIndex = Math.round((c + 1) * 50); });
+      var step = 360 / n, i = ((Math.round(-rot / step) % n) + n) % n; setCap(i);
+    };
+    var loop = function () {
+      raf = 0;
+      if (!drag) { rot += vel; if (Math.abs(vel) > 0.06) vel *= 0.95; else if (!reduce) vel = vel < 0 ? -0.06 : 0.06; }
+      paint();
+      if (visible && !document.hidden) raf = requestAnimationFrame(loop);
+    };
+    var go = function () { if (!raf && visible) raf = requestAnimationFrame(loop); };
+    var snapTo = function (i) { var step = 360 / n, target = -i * step, cur = rot; var diff = ((target - cur) % 360 + 540) % 360 - 180; var start = performance.now(), from = rot;
+      vel = 0; var anim = function (t) { var p = Math.min(1, (t - start) / 600), e = 1 - Math.pow(1 - p, 3); rot = from + diff * e; paint(); if (p < 1) requestAnimationFrame(anim); else vel = reduce ? 0 : -0.06; }; requestAnimationFrame(anim); };
+    stage.addEventListener("pointerdown", function (e) { drag = true; moved = false; sx = e.clientX; srot = rot; stage.classList.add("drag"); });
+    window.addEventListener("pointermove", function (e) { if (!drag) return; var dx = e.clientX - sx; if (Math.abs(dx) > 5) moved = true; var nr = srot + dx * 0.25; vel = nr - rot; rot = nr; paint(); });
+    window.addEventListener("pointerup", function () { if (!drag) return; drag = false; stage.classList.remove("drag"); vel = clamp(vel, -6, 6); });
+    stage.addEventListener("click", function (e) { if (moved) { e.preventDefault(); moved = false; return; } var it = e.target.closest(".ring-item"); if (!it) return; var i = items.indexOf(it); if (i !== front) { e.preventDefault(); snapTo(i); } }, true);
+    $(".ring-prev", sec).addEventListener("click", function () { snapTo((front - 1 + n) % n); });
+    $(".ring-next", sec).addEventListener("click", function () { snapTo((front + 1) % n); });
+    sec.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") snapTo((front - 1 + n) % n); if (e.key === "ArrowRight") snapTo((front + 1) % n); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; go(); }).observe(stage);
+    document.addEventListener("visibilitychange", go);
+    layout(); paint(); go();
+    window.addEventListener("resize", layout);
+  });
+
+  /* Steps slide sideways while the section is pinned (computers and tablets) */
+  var pin = $(".pin");
+  if (pin && !reduce && window.matchMedia("(min-width: 901px)").matches) {
+    pin.classList.add("live");
+    var track = $(".pin-track", pin), view = $(".pin-view", pin), meter = $(".pin-meter", pin);
+    var upd = function () {
+      var r = pin.getBoundingClientRect(), total = pin.offsetHeight - innerHeight, p = clamp(-r.top / (total || 1), 0, 1);
+      var dist = Math.max(0, track.scrollWidth - view.clientWidth + parseFloat(getComputedStyle(view).paddingLeft) * 0);
+      track.style.setProperty("--tx", (-dist * p).toFixed(1) + "px");
+      if (meter) meter.style.setProperty("--pp", p.toFixed(4));
+    };
+    var pr2 = 0; window.addEventListener("scroll", function () { if (!pr2) pr2 = requestAnimationFrame(function () { pr2 = 0; upd(); }); }, { passive: true });
+    window.addEventListener("resize", upd); upd();
+  }
+
+  /* Nova + yra slide together into Novyra */
+  var merge = $(".merge");
+  if (merge && !reduce) {
+    var mu = function () { var r = merge.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight * 0.75), 0, 1); merge.style.setProperty("--m", p.toFixed(3)); };
+    window.addEventListener("scroll", mu, { passive: true }); mu();
+  }
+
+  /* Numbers count up when they come on screen */
+  var nums = $$("[data-count]");
+  if (nums.length && !reduce && "IntersectionObserver" in window) {
+    var co = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; co.unobserve(e.target);
+      var el = e.target, to = +el.getAttribute("data-count"), t0 = performance.now();
+      var step = function (t) { var p = Math.min(1, (t - t0) / 1200), v = Math.round(to * (1 - Math.pow(1 - p, 3))); el.textContent = v; if (p < 1) requestAnimationFrame(step); };
+      el.textContent = "0"; requestAnimationFrame(step);
+    }); }, { threshold: 0.6 });
+    nums.forEach(function (n) { co.observe(n); });
+  }
+
+  /* Footer letters: split for the hover lift, and a wave when the footer comes into view */
+  $$(".foot-big").forEach(function (fb) {
+    var txt = fb.textContent; fb.textContent = "";
+    txt.split("").forEach(function (ch) { var s = document.createElement("span"); s.className = "l"; s.textContent = ch === " " ? "\u00a0" : ch; fb.appendChild(s); });
+    if (!reduce && "IntersectionObserver" in window) {
+      var fo = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; fo.disconnect();
+        $$(".l", fb).forEach(function (l, i) { setTimeout(function () { l.classList.add("up"); setTimeout(function () { l.classList.remove("up"); }, 380); }, i * 45); });
+      }, { threshold: 0.5 });
+      fo.observe(fb);
+    }
+  });
+})();
