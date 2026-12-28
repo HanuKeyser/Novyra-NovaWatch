@@ -647,3 +647,100 @@ figcaption{font-size:15px;color:var(--muted);margin-top:14px}
 .foot-big .l{display:inline-block;transition:transform .5s var(--ease),color .3s}
 .foot-big .l:hover,.foot-big .l.up{transform:translateY(-.16em) rotate(-4deg);color:var(--spark-2)}
 @media (prefers-reduced-motion:reduce){.intro-on .intro{display:none}.trail,.peek{display:none}.cta-rays{animation:none}}
+
+/* ---------- Round 3: calmer, closer to the examples ---------- */
+.trail{display:none!important}
+.sticker.s1{--r:-2deg}.sticker.s2{--r:1.5deg}.sticker.s3{--r:-1deg}
+.cta-rays{display:none}
+
+/* Silk light: a flowing shader used on dark surfaces */
+canvas.silk{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;background:radial-gradient(90% 120% at 70% 110%,#1d3a8a 0,#0b0f1e 70%)}
+
+/* Bookmark cards (prices): dark tabs with silk light and one big line each */
+.bm-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,22px)}
+.bm{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(300px,30vw,420px);padding:clamp(20px,2vw,30px);border-radius:24px;overflow:hidden;color:#fff;background:#0b0f1e;transition:transform .6s var(--ease),box-shadow .6s var(--ease);box-shadow:0 30px 60px -40px rgba(0,0,0,.8)}
+.bm canvas.silk{z-index:-2}
+.bm::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,15,30,0) 35%,rgba(11,15,30,.82))}
+.bm .tab{position:absolute;top:0;right:22px;padding:9px 16px 10px;border-radius:0 0 14px 14px;background:#f6f7fb;color:#0b0f1e;font:700 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+:root[data-theme="dark"] .bm .tab{background:#eef1fa}
+.bm b{display:block;font:700 clamp(44px,4.6vw,76px)/.95 var(--f-display);letter-spacing:-.04em;margin-bottom:14px}
+.bm strong{display:block;font-size:18px;margin-bottom:6px}
+.bm p{margin:0;color:rgba(246,247,251,.74);font-size:15.5px;line-height:1.5}
+@media (hover:hover){.bm:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 44px 70px -36px rgba(29,58,138,.75)}}
+@media (max-width:1100px){.bm-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bm-row{grid-template-columns:1fr}.bm{min-height:260px}}
+
+/* Folder cards (steps) */
+.pin-track.folders{gap:clamp(14px,1.6vw,24px)}
+.pin-track.folders li,.pin-track.folders li+li{position:relative;padding:0!important;box-shadow:none!important;background:var(--paper-2);color:var(--text);border-radius:6px 22px 22px 22px;margin-top:18px}
+.pin-track.folders li::before{content:"";position:absolute;left:0;top:-16px;width:42%;height:22px;background:inherit;border-radius:14px 14px 0 0}
+.pin-track.folders .top{position:relative;height:clamp(110px,10vw,150px);border-radius:0 22px 0 0;overflow:hidden;background:linear-gradient(160deg,#93c5fd 0%,#3b82f6 45%,#1d3a8a 100%)}
+.pin-track.folders .top::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(180deg,transparent,var(--paper-2))}
+.pin-track.folders li:nth-child(2) .top{background:linear-gradient(160deg,#bcd7ff 0%,#5b9bff 50%,#2a5fd6 100%)}
+.pin-track.folders li:nth-child(3) .top{background:linear-gradient(160deg,#3b82f6 0%,#1d3a8a 60%,#0b0f1e 100%)}
+.pin-track.folders li:nth-child(4) .top{background:linear-gradient(160deg,#e0ecff 0%,#93c5fd 45%,#3b82f6 100%)}
+.pin-track.folders .no{position:absolute;left:clamp(20px,2vw,30px);top:clamp(16px,1.6vw,24px);margin:0!important;font-size:clamp(44px,4.2vw,72px)!important;color:#fff;z-index:1}
+.pin-track.folders .body{padding:4px clamp(20px,2vw,30px) clamp(22px,2.4vw,34px)}
+.pin-track.folders h3{color:var(--text)}
+.pin-track.folders p{color:var(--muted)!important}
+@media (min-width:901px){
+  .js .pin.live .pin-track.folders li{width:min(34vw,460px);padding:0!important}
+  .js .pin.live .pin-track.folders li+li{padding:0!important}
+  .js .pin.live .pin-track.folders li:nth-child(odd){transform:rotate(-1.2deg)}
+  .js .pin.live .pin-track.folders li:nth-child(even){transform:rotate(1deg) translateY(18px)}
+  .js .pin.live .pin-track.folders .no{font-size:clamp(56px,5vw,88px)!important}
+  .js .pin.live .pin-track.folders .top{height:clamp(150px,14vw,200px)}
+}
+@media (max-width:900px){.pin-track.folders li+li{margin-top:34px}}
+
+/* Call to action band with silk light (cta.gallery style) */
+.cta2{position:relative;isolation:isolate;overflow:hidden;background:#0b0f1e;color:#f6f7fb}
+.cta2 canvas.silk{z-index:-1}
+.cta2 .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end;gap:32px clamp(24px,5vw,96px);padding-block:clamp(96px,12vw,200px)}
+.cta2 .h2{font-size:clamp(44px,7vw,128px);margin:0}
+.cta2 .lead{color:rgba(246,247,251,.78);margin:0 0 28px}
+.cta2 .btn-ghost{color:#f6f7fb}
+.cta2 .btn-ghost:hover{background:#f6f7fb;color:#0b0f1e;box-shadow:inset 0 0 0 1.5px #f6f7fb}
+.cta2 .meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:14px;color:rgba(246,247,251,.7)}
+.cta2 .meta span{display:inline-flex;align-items:center;gap:8px}
+.cta2 .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:#93c5fd}
+@media (max-width:900px){.cta2 .wrap{grid-template-columns:1fr;align-items:start}}
+
+/* Footer silk glow behind the big line */
+.site-foot{position:relative;isolation:isolate}
+.site-foot canvas.silk{top:auto;height:70%;z-index:-1;opacity:.85;-webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%);background:none}
+.foot-bottom{background:transparent}
+
+/* Arc carousel (services) */
+.arc{position:relative;margin-top:clamp(28px,4vw,56px)}
+.arc-stage{position:relative;height:clamp(250px,24vw,340px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.arc-stage.drag{cursor:grabbing}
+.arc-item{position:absolute;left:50%;top:18px;width:clamp(130px,12vw,190px);aspect-ratio:4/5;margin:0;border-radius:18px;overflow:hidden;transform-origin:50% 50%;transform:translate(-50%,0) translate(var(--ax,0px),var(--ay,0px)) rotate(var(--ar,0deg)) scale(var(--as,1));opacity:var(--ao,1);transition:transform .8s var(--ease),opacity .8s var(--ease);box-shadow:0 24px 44px -28px rgba(11,15,30,.55);background:#fff}
+.arc-stage.drag .arc-item{transition:none}
+.arc-item img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.arc-item .fit{object-fit:contain;padding:14%}
+.arc-item.ink{background:#0b0f1e}
+.arc-item.blue{background:radial-gradient(120% 120% at 80% 0,#93c5fd 0,#3b82f6 45%,#1d3a8a 100%)}
+.arc-cap{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:8px}
+.arc-cap h2{font-size:clamp(30px,3.4vw,52px);margin-bottom:8px}
+.arc-cap p{margin:0 0 18px;color:var(--muted);max-width:52ch}
+.arc-cap>*{transition:opacity .3s,transform .4s var(--ease)}
+.arc-cap.swap>*{opacity:0;transform:translateY(8px)}
+.arc-nav{display:flex;align-items:center;gap:10px;margin-top:18px}
+.arc-dots{display:flex;gap:7px}
+.arc-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:var(--line);cursor:pointer;transition:width .4s var(--ease),background .3s}
+.arc-dots button[aria-current="true"]{width:26px;background:var(--text)}
+.page-hero.center{text-align:center}
+.page-hero.center .lead{margin-inline:auto}
+
+/* Work page spotlight under the title */
+.work-spot{margin-top:clamp(36px,5vw,72px)}
+.btn-ink{background:var(--text);color:var(--paper)}
+.btn-ink:hover{background:var(--spark);color:#fff}
+.cta2::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,15,30,.15) 0%,rgba(11,15,30,.55) 55%,rgba(11,15,30,.72) 100%)}
+@media (max-width:900px){.cta2::after{background:linear-gradient(180deg,rgba(11,15,30,.2),rgba(11,15,30,.7))}}
+.pin-track.folders li .top{background:linear-gradient(150deg,#1d3a8a 0%,#3b82f6 55%,#93c5fd 100%)!important}
+.pin-track.folders li:nth-child(2) .top{background:linear-gradient(150deg,#0b0f1e 0%,#2a5fd6 55%,#93c5fd 100%)!important}
+.pin-track.folders li:nth-child(3) .top{background:linear-gradient(150deg,#2a5fd6 0%,#5b9bff 55%,#bcd7ff 100%)!important}
+.pin-track.folders li:nth-child(4) .top{background:linear-gradient(150deg,#1d3a8a 0%,#0b0f1e 55%,#3b82f6 100%)!important}
+@media (max-width:560px){.bm{min-height:230px}}
