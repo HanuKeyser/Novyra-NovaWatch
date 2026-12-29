@@ -1886,7 +1886,7 @@ button.hp-more:focus-visible{outline:2px solid var(--spark);outline-offset:2px;b
   <div class="pageact" id="pageact"></div>
   <div class="tsw" id="tsw"><label class="topsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="vh">Search</span><input id="top-q" type="search" placeholder="Search customers, quotes, invoices, expenses…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="spop-res" aria-autocomplete="list"></label><button class="ib tsbtn" type="button" data-search-open aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <div class="spop" id="spop" hidden><div class="spop-panel" role="dialog" aria-label="Search results"><label class="spop-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="vh">Search</span><input id="spop-q" type="search" placeholder="Search customers, quotes, invoices, expenses…" autocomplete="off" spellcheck="false"><button type="button" class="spop-x" data-search-close>Cancel</button></label><div class="spop-res" id="spop-res" role="listbox" aria-label="Search results"></div></div></div></div>
-  <a class="ib" data-top="overview" href="#home" title="Home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></a>
+  <a class="ib" data-top="overview" href="#home" title="Overview" aria-label="Overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></a>
   <a class="ib" data-top="settings" href="#settings" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
   <button class="ib" type="button" data-nav="menu" title="Compact menu" aria-label="Compact menu" aria-pressed="false">
     <svg class="i-compact" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="m15.5 10-2 2 2 2"/></svg>
@@ -2365,7 +2365,7 @@ const makeLogin = (username, email, pass, slug) => !DEMO && window.STUDIO && win
   : Promise.resolve({ uid: 'preview-' + Date.now().toString(36), email, username, claim: async () => {} });
 const loginErr = e => (window.STUDIO && window.STUDIO.why) ? window.STUDIO.why(e) : 'Not created. Try again.';
 // the account fields shared by Team and Companies
-const accountFieldsHTML = (pre, pw) => `<div class="grid2"><label class="field"><span>Username</span><input id="${pre}-user" type="text" autocapitalize="none" spellcheck="false" placeholder="e.g. pieter"><span class="sub">3 to 30 small letters or numbers. Shown on their profile.</span></label>
+const accountFieldsHTML = (pre, pw) => `<div class="grid2"><label class="field"><span>Username</span><input id="${pre}-user" type="text" autocapitalize="none" spellcheck="false" placeholder="For example: pieter"><span class="sub">3 to 30 small letters or numbers. Shown on their profile.</span></label>
     <label class="field"><span>Email address</span><input id="${pre}-email" type="email" autocapitalize="none" spellcheck="false" placeholder="name@company.co.za"><span class="sub">They sign in with this. It can’t be changed later.</span></label></div>
     <label class="field"><span>Starting password</span><input id="${pre}-pass" type="text" autocomplete="off" spellcheck="false" value="${esc(pw)}"><span class="sub">The business’s name in small letters. They choose their own password the first time they sign in.</span></label>`;
 const readAccount = (m, pre) => ({ username: $(`#${pre}-user`, m).value.trim().toLowerCase(), email: $(`#${pre}-email`, m).value.trim().toLowerCase(), pass: $(`#${pre}-pass`, m).value });
@@ -2464,7 +2464,7 @@ const toList = d => recipients(d).map(p => p.email);
 const waNum = ph => { let n = String(ph || '').replace(/[^\d+]/g, ''); if (n.startsWith('+')) n = n.slice(1); else if (n.startsWith('00')) n = n.slice(2); else if (n.startsWith('0')) n = '27' + n.slice(1); return n.length >= 10 ? n : ''; };
 const waPeople = d => { const own = contactsOf(d.client).filter(p => waNum(p.phone)); if (own.length) return own; const rec = d.clientId ? state.clients.find(x => x.id === d.clientId) : state.clients.find(x => norm(x.business) === norm(d.client && d.client.business)); return rec ? contactsOf(rec).filter(p => waNum(p.phone)) : []; };
 function waText(d, Q, p) { const hi = p && firstName(p.name) ? `Hi ${firstName(p.name)},` : 'Hi,';
-  const body = Q ? `${hi} I hope you are well! Please find ${d.proforma ? 'Pro Forma Invoice' : 'Sales Quotation'} #${qRef(d)}${docTitle(d) ? ` (${docTitle(d)})` : ''} ${d.shareId ? `here: ${shareUrl(d)}\n\nOpen the link to view the Quotation and to approve it, decline it or request changes, using the buttons on the left side of the page.` : 'attached. To approve it, decline it or request changes, just reply here.'}` : `${hi} here is ${BN()} invoice INV-${d.number}${d.shareId ? `. You can view and download it here: ${shareUrl(d)}` : ' (PDF attached)'}. Please use INV-${d.number} as the payment reference.`;
+  const body = Q ? `${hi} I hope you are well! Please find ${d.proforma ? 'pro forma invoice' : 'quote'} ${qRef(d)}${docTitle(d) ? ` (${docTitle(d)})` : ''} ${d.shareId ? `here: ${shareUrl(d)}\n\nOpen the link to view the ${d.proforma ? 'pro forma invoice' : 'quote'} and to accept it, decline it or ask for changes, using the buttons on the page.` : 'attached. To accept it, decline it or ask for changes, just reply here.'}` : `${hi} here is ${BN()} invoice INV-${d.number}${d.shareId ? `. You can view and download it here: ${shareUrl(d)}` : ' (PDF attached)'}. Please use INV-${d.number} as the payment reference.`;
   return `${body}\n\n${signOff(true)}`; }
 const waHref = (d, Q, p) => `https://wa.me/${waNum(p.phone)}?text=${encodeURIComponent(waText(d, Q, p))}`;
 const docsFor = c => {
@@ -2569,16 +2569,27 @@ const isDirty = () => { const E = view.edit; return !!E && JSON.stringify(snapsh
 
 /* ---------- the A4 document, split over as many pages as it needs ---------- */
 const PAGE_W = 794, PAGE_H = 1123;
-const qTerms = () => ['Jobs under R1,000 are paid upfront. Jobs of R1,000 and more need a 50% deposit, with the balance due on approval. Monthly packages are paid monthly in advance. EFT only.',
+const NOVYRA_Q_TERMS = () => ['Jobs under R1,000 are paid upfront. Jobs of R1,000 and more need a 50% deposit, with the balance due on approval. Monthly packages are paid monthly in advance. EFT only.',
   `Work and timelines start once the deposit is paid and ${BN()} has everything needed to begin.`,
   'The revision rounds listed in each package are included. Extra rounds or new requests are quoted before any work is done.',
   "Final files are sent once payment is complete, and the final design is yours once it's paid in full.",
   "Printing, domain names, hosting and paid ads are not included; they are quoted separately at the supplier's rates.",
   "This quote is valid for 30 days, or only as long as the printer's quote if printing is included and that is shorter. If it is updated, the latest version you accept applies.",
   `To accept, use the online link if you received one, or confirm in writing by email or WhatsApp. ${BN()} is not VAT registered, so no VAT is charged.`];
-const iTerms = () => ['Payment is due on approval of the final work (the invoice date), by EFT only, using the invoice number as the payment reference.',
+const NOVYRA_I_TERMS = () => ['Payment is due on approval of the final work (the invoice date), by EFT only, using the invoice number as the payment reference.',
   "Final files are sent once this invoice is paid in full, and the final design is yours once it's paid in full.",
   `${BN()} is not VAT registered, so no VAT is charged.`];
+
+// Each business sets its own quote and invoice terms (Business info). Novyra's own desk keeps its long-standing wording until it's changed there.
+const ownDesk = () => !SLUG && !DEMO;
+const termLines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+const DEFAULT_Q_TERMS = () => ['Payment by EFT, using the quote number as the payment reference.', 'This quote is valid until the date shown above.'];
+const DEFAULT_I_TERMS = () => ['Payment is due by the due date, by EFT, using the invoice number as the payment reference.'];
+const qTermsCustom = () => typeof biz().termsQuote === 'string', iTermsCustom = () => typeof biz().termsInvoice === 'string';
+const qTerms = () => qTermsCustom() ? termLines(biz().termsQuote) : ownDesk() ? NOVYRA_Q_TERMS() : DEFAULT_Q_TERMS();
+const iTerms = () => iTermsCustom() ? termLines(biz().termsInvoice) : ownDesk() ? NOVYRA_I_TERMS() : DEFAULT_I_TERMS();
+// the short note printed after the phone number, like "WhatsApp messages only"
+const phoneNote = () => typeof biz().phoneNote === 'string' ? biz().phoneNote.trim().replace(/^\((.*)\)$/, '$1') : ownDesk() ? 'WhatsApp messages only' : '';
 
 function paperParts(doc, kind) {
   const Q = kind === 'quote', c = calc(doc), cl = doc.client || {}, bk = bank();
@@ -2594,7 +2605,7 @@ function paperParts(doc, kind) {
       <div><div class="l">Reference</div><div class="v">${esc(reference)}</div></div>
       <div class="total"><div class="l">${PF ? 'Amount to pay' : Q ? 'Quote total' : 'Amount due'}</div><div class="v">${money(Q ? c.total : c.due)}</div></div></div>
     <div class="parties">
-      <div><div class="l">From</div><p class="n">${esc(BN())}</p>${BW() ? `<p>${esc(BW())}</p>` : ''}<p>${OWNER.email}</p><p>${OWNER.phone} <span class="wa">(WhatsApp messages only)</span></p><p class="by">Prepared by <b>${esc(ownerOf(doc))}</b></p></div>
+      <div><div class="l">From</div><p class="n">${esc(BN())}</p>${BW() ? `<p>${esc(BW())}</p>` : ''}${OWNER.email ? `<p>${esc(OWNER.email)}</p>` : ''}${OWNER.phone ? `<p>${esc(OWNER.phone)}${phoneNote() ? ` <span class="wa">(${esc(phoneNote())})</span>` : ''}</p>` : ''}<p class="by">Prepared by <b>${esc(ownerOf(doc))}</b></p></div>
       <div><div class="l">${PF ? 'Billed to' : Q ? 'Quote for' : 'Billed to'}</div><p class="n">${esc(cl.business || 'Customer business name')}</p>
         ${people.map(p => `<p class="who"><b>${esc(p.name || 'Contact')}</b>${p.role ? ` · ${esc(p.role)}` : ''}</p>${p.email || p.phone ? `<p>${esc([p.email, p.phone].filter(Boolean).join(' · '))}</p>` : ''}`).join('')}
         ${addrOf(cl) ? `<p class="addr">${esc(addrOf(cl))}</p>` : ''}${cl.reg ? `<p>${esc(cl.reg)}</p>` : ''}</div></div>
@@ -2625,7 +2636,7 @@ function paperParts(doc, kind) {
         <small>${Q && !PF ? `Payment by EFT only. Please use ${esc(reference)} as the payment reference.` : 'Please pay by EFT and use the payment reference.'}</small></div>
       <div class="tot">${totals}</div></div>`];
   if (doc.notes) tail.push(`<div class="terms notes"><div class="l">Notes</div><p>${esc(doc.notes).replace(/\n/g, '<br>')}</p></div>`);
-  tail.push(`<div class="terms"><div class="l">Terms</div>${(PF ? ['This is a pro forma invoice, not a tax invoice. Once payment is received, you get a tax invoice for it.', ...qTerms()] : Q ? qTerms() : (c.firstMonth ? [...iTerms().slice(0, 2), 'Monthly packages are paid monthly in advance.', iTerms()[2]] : iTerms())).map(t => `<p>${esc(t)}</p>`).join('')}</div>`);
+  { const tl = (PF ? ['This is a pro forma invoice, not a tax invoice. Once payment is received, you get a tax invoice for it.', ...qTerms()] : Q ? qTerms() : (c.firstMonth ? (!iTermsCustom() && ownDesk() ? [...iTerms().slice(0, 2), 'Monthly packages are paid monthly in advance.', iTerms()[2]] : [...iTerms(), 'Monthly packages are paid monthly in advance.']) : iTerms())); if (tl.length) tail.push(`<div class="terms"><div class="l">Terms</div>${tl.map(t => `<p>${esc(t)}</p>`).join('')}</div>`); }
   return { Q, PF, stamp, number, head, thead, rows, tail };
 }
 const bandHTML = (P, i) => `<div class="band">${biz().logo ? `<img class="co" src="${esc(biz().logo)}" alt="${esc(BN())}">` : isNovyraAccount() && !DEMO ? `<img src="${LOGO_PAPER}" alt="${esc(BN())}">` : `<b class="bn">${esc(BN())}</b>`}<div class="t"><h2>${P.title || (P.PF ? 'PRO FORMA INVOICE' : P.Q ? 'QUOTE' : 'INVOICE')}</h2><small>${i === 0 ? esc(BW()) : esc(P.number) + ' · continued'}</small></div></div>`;
@@ -2887,7 +2898,9 @@ function demoSeed() {
   [['a1', -3, 'accepted', 'Q-1008 accepted by Thandi Nkosi', 'quote-q8'], ['a2', -4, 'sent', 'Q-1007 sent to Kloof Street Dental', 'quote-q7'], ['a3', -9, 'sent', 'Q-1006 sent to Marula Interiors', 'quote-q6'], ['a4', -20, 'payment', 'Payment recorded on INV-1001', 'invoice-i1']]
     .forEach(([id, days, type, text, ref]) => { S['activity/' + id] = { at: at(days), by: 'Amy Fisher', type, text, ref }; });
   S['settings/meta'] = { lastQuote: 1009, lastInvoice: 1003 };
-  S['settings/business'] = { name: 'Greenleaf Garden Co.', tagline: 'Gardens that grow with you', website: 'greenleafgarden.example', whatsapp: '082 555 0100', email: 'hello@greenleafgarden.example', location: 'Cape Town, South Africa', reply: 'Within 1 working day', instagram: '', linkedin: '', platforms: (SHEET.PLATFORMS || []).slice() };
+  S['settings/business'] = { name: 'Greenleaf Garden Co.', tagline: 'Gardens that grow with you', website: 'greenleafgarden.example', whatsapp: '082 555 0100', email: 'hello@greenleafgarden.example', location: 'Cape Town, South Africa', reply: 'Within 1 working day', instagram: '', linkedin: '', platforms: (SHEET.PLATFORMS || []).slice(),
+    termsQuote: 'Jobs of R1,000 and more need a 50% deposit, with the balance due when the work is done. Smaller jobs are paid upfront. EFT only.\nPlants are guaranteed for 30 days when watered as advised.\nThis quote is valid until the date shown above.',
+    termsInvoice: 'Payment is due by the due date, by EFT, using the invoice number as the payment reference.', phoneNote: 'WhatsApp messages only' };
   S['settings/bank'] = { bank: 'Example Bank', accountType: 'Business cheque', accountNumber: '1234567890' };
   S['settings/profile'] = { name: 'Amy Fisher', initials: 'AF', title: 'Owner', email: 'amy@greenleafgarden.example', phone: '082 555 0100', color: '#15803d' };
   S['settings/prices'] = { items: DEMO_PRICES.map(p => ({ ...p })) };
@@ -3182,7 +3195,7 @@ function tabbarHTML() {
   const t = $('#tabbar'); if (!t) return;
   const cur = view.open ? view.open.kind + 's' : view.tab === 'home' ? view.sub : view.tab;
   const ready = db && coreReady(), late = ready ? state.invoices.filter(v => invoiceStatus(v) === 'Overdue').length : 0;
-  const want = [['overview', 'home', 'Home', 'overview'], ['clients', 'clients', 'Customers', 'clients'], ['quotes', 'quotes', 'Quotes', 'quotes'], ['invoices', 'invoices', 'Invoices', 'invoices']];
+  const want = [['overview', 'home', 'Overview', 'overview'], ['clients', 'clients', 'Customers', 'clients'], ['quotes', 'quotes', 'Quotes', 'quotes'], ['invoices', 'invoices', 'Invoices', 'invoices']];
   const items = want.filter(w => w[0] === 'overview' || can(AREA_OF[w[0]])).map(([k, h, l]) => `<a class="tb" href="#${h}" ${cur === k ? 'aria-current="page"' : ''}>${sicon(k)}<span>${l}</span>${k === 'invoices' && late ? `<em>${late}</em>` : ''}</a>`);
   t.innerHTML = items.join('') + `<button class="tb" type="button" data-nav="menu" aria-label="More">${sicon('more')}<span>More</span></button>`;
   t.style.gridTemplateColumns = `repeat(${items.length + 1},1fr)`;
@@ -3366,9 +3379,9 @@ function homeHTML() {
 function attIcon(h) { const k = String(h).split('-')[0]; return k === 'invoice' ? 'invoices' : k === 'quote' ? 'quotes' : (SIDE_ICONS[k] ? k : 'quotes'); }
 function ageCell(days, done) { if (days == null) return '<td class="r num age">—</td>'; return `<td class="r num age ${done ? 'done' : days > 30 ? 'old' : ''}">${days}d</td>`; }
 const ownerCell = d => { const n = ownerOf(d), me = norm(n) === norm(OWNER.name); return `<td><span class="owner" title="Prepared by ${esc(n)}" ${me ? `style="background:${esc(OWNER.color || AV_COLORS[0])}"` : ''}>${esc(me ? userInitials(OWNER) : initials(n))}</span></td>`; };
-const approvedCell = q => { const a = acceptedBy(q); if (!a) return '<td><span class="nobody" aria-label="Not approved yet">—</span></td>';
+const approvedCell = q => { const a = acceptedBy(q); if (!a) return '<td><span class="nobody" aria-label="Not accepted yet">—</span></td>';
   const client = a.by === 'client', who = client ? (a.name || 'Customer') : (a.name || OWNER.name), me = !client && norm(who) === norm(OWNER.name);
-  const ini = me ? userInitials(OWNER) : initials(who).toUpperCase().slice(0, 2), tip = `${client ? 'Approved online by ' + who + (a.company ? ' (' + a.company + ')' : '') : 'Marked as approved by ' + who + ' (' + BN() + ')'}${a.at ? ' · ' + fmtWhen(a.at) : ''}`;
+  const ini = me ? userInitials(OWNER) : initials(who).toUpperCase().slice(0, 2), tip = `${client ? 'Accepted online by ' + who + (a.company ? ' (' + a.company + ')' : '') : 'Marked as accepted by ' + who + ' (' + BN() + ')'}${a.at ? ' · ' + fmtWhen(a.at) : ''}`;
   return `<td><span class="owner appr ${client ? 'client' : ''}" title="${esc(tip)}" aria-label="${esc(tip)}" ${!client && me ? `style="background:${esc(OWNER.color || AV_COLORS[0])}"` : ''}>${esc(ini)}</span></td>`; };
 const emptyBox = (h, p) => `<div class="empty"><h3>${h}</h3><p>${p}</p></div>`;
 const PAGE = 50;
@@ -3384,7 +3397,7 @@ function quotesHTML() {
       <td><span class="pill ${pillClass(st)}">${stLabel(st)}</span></td>${approvedCell(q)}${ownerCell(q)}</tr>`; }).join('');
   return `<div class="head">
       <button class="btn primary" data-new>New quote</button></div>
-    <div class="table-wrap">${qs.length ? `<table class="list lq"><thead><tr><th>No</th><th>Date</th><th>Customer</th><th class="r">Total</th><th class="r">Age</th><th>Status</th><th>Approved by</th><th>Owner</th></tr></thead><tbody>${rows}</tbody></table>`
+    <div class="table-wrap">${qs.length ? `<table class="list lq"><thead><tr><th>No</th><th>Date</th><th>Customer</th><th class="r">Total</th><th class="r">Age</th><th>Status</th><th>Accepted by</th><th>Owner</th></tr></thead><tbody>${rows}</tbody></table>`
       : emptyBox('No quotes yet', 'Ready when you are. Press New quote to price your first job.')}</div>${pg.more}`;
 }
 function invoicesHTML() {
@@ -3478,7 +3491,7 @@ function sharePayload(q, prev) {
     total: c.total, dueNow: c.deposit, dueLabel: nowLabel(c), monthly: c.monthlyBase, balance: c.balance, validUntil: q.validUntil, validTs: vts,
     kind: 'quote', proforma: !!q.proforma, title: docTitle(q), bank: (b => ({ bank: b.bank, accountType: b.accountType, accountNumber: b.accountNumber, reference: qBase(q) }))(bank()), notifyUrl: (state.email && state.email.url) || '',
     status: st === 'Draft' ? 'Open' : st, pages: pagesHTML(q, 'quote').join(''), pdfName: pdfName(q, 'quote'),
-    from: { name: OWNER.name, title: OWNER.title || '', email: OWNER.email, phone: OWNER.phone, business: BN(), website: BW(), logo: biz().logo || '' }, updatedAt: new Date().toISOString(),
+    from: { name: OWNER.name, title: OWNER.title || '', email: OWNER.email, phone: OWNER.phone, phoneNote: phoneNote(), business: BN(), website: BW(), logo: biz().logo || '' }, updatedAt: new Date().toISOString(),
     response: sameRev && prev.response ? prev.response : null, applied: sameRev ? !!prev.applied : false };
 }
 const docTitle = d => d.title || ((d.items || []).find(i => i.item) || {}).item || '';
@@ -3486,12 +3499,12 @@ function invoiceSharePayload(v) {
   const c = calc(v), st = invoiceStatus(v), b = bank();
   return { kind: 'invoice', ref: `INV-${v.number}`, title: docTitle(v), business: (v.client && v.client.business) || '', total: c.total, paid: c.paid, due: Math.max(0, c.due), dueDate: v.dueDate || '', status: st,
     bank: { bank: b.bank, accountType: b.accountType, accountNumber: b.accountNumber, reference: `INV-${v.number}` }, pages: pagesHTML(v, 'invoice').join(''), pdfName: pdfName(v, 'invoice'),
-    from: { name: OWNER.name, title: OWNER.title || '', email: OWNER.email, phone: OWNER.phone, business: BN(), website: BW(), logo: biz().logo || '' }, updatedAt: new Date().toISOString() };
+    from: { name: OWNER.name, title: OWNER.title || '', email: OWNER.email, phone: OWNER.phone, phoneNote: phoneNote(), business: BN(), website: BW(), logo: biz().logo || '' }, updatedAt: new Date().toISOString() };
 }
 function receiptSharePayload(v, i) {
   const p = v.payments[i];
   return { kind: 'receipt', ref: receiptNo(v, i), invoiceRef: `INV-${v.number}`, business: (v.client && v.client.business) || '', amount: p.amount, date: p.date, status: 'Paid', remaining: Math.max(0, calc(v).due),
-    pages: pagesHTML(v, 'receipt', i).join(''), pdfName: pdfName(v, 'receipt', i), from: { name: OWNER.name, title: OWNER.title || '', email: OWNER.email, phone: OWNER.phone, business: BN(), website: BW(), logo: biz().logo || '' }, updatedAt: new Date().toISOString() };
+    pages: pagesHTML(v, 'receipt', i).join(''), pdfName: pdfName(v, 'receipt', i), from: { name: OWNER.name, title: OWNER.title || '', email: OWNER.email, phone: OWNER.phone, phoneNote: phoneNote(), business: BN(), website: BW(), logo: biz().logo || '' }, updatedAt: new Date().toISOString() };
 }
 async function syncDocShares(d, kind) {
   if (!db) return;
@@ -3568,13 +3581,13 @@ function linkDialog() {
       if (d.status === 'Draft') { d.status = 'Open'; d.sentAt = now; d.history.push({ at: now, rev: d.rev || 1, title: `Sent to the customer (${qRef(d)})`, total: calc(d).total, changes: [] }); }
       d.history.push({ at: now, rev: d.rev || 1, title: 'Customer link created', changes: [] });
       const payload = sharePayload(d, null);
-      try { await db.collection('shares').doc(d.shareId).set(payload); } catch { mk.disabled = false; d.shareId = null; toast('The link couldn’t be created. Check your connection.'); return; }
+      try { await db.collection('shares').doc(d.shareId).set(payload); } catch { mk.disabled = false; d.shareId = null; toast('The link couldn’t be created. Check your connection and try again.'); return; }
       if (!state.shares.some(x => x.id === d.shareId)) state.shares.push({ id: d.shareId, ...payload });
       await persist('Link created'); linkDialog(); });
-    const cp = $('[data-lk-copy]', m); if (cp) cp.addEventListener('click', async () => { const i = $('#lk-url', m); try { await navigator.clipboard.writeText(i.value); toast('Link copied'); } catch { i.select(); toast('Press Cmd+C to copy'); } });
+    const cp = $('[data-lk-copy]', m); if (cp) cp.addEventListener('click', async () => { const i = $('#lk-url', m); try { await navigator.clipboard.writeText(i.value); toast('Link copied'); } catch { i.select(); toast('Press ⌘C to copy.'); } });
     const wb = $('[data-lk-wa]', m); if (wb) wb.addEventListener('click', () => { closeModal(); act('wa'); });
     const ml = $('[data-lk-mail]', m); if (ml) ml.addEventListener('click', () => { d.history.push({ at: new Date().toISOString(), title: `Link emailed to ${listAnd(toList(d))}`, changes: [] }); setTimeout(() => persist(), 60); });
-    const off = $('[data-lk-off]', m); if (off) off.addEventListener('click', async () => { try { await db.collection('shares').doc(d.shareId).delete(); } catch { toast('Not turned off. Check your connection.'); return; }
+    const off = $('[data-lk-off]', m); if (off) off.addEventListener('click', async () => { try { await db.collection('shares').doc(d.shareId).delete(); } catch { toast('Not turned off. Check your connection and try again.'); return; }
       d.history.push({ at: new Date().toISOString(), rev: d.rev || 1, title: 'Customer link turned off', changes: [] }); d.shareId = null; d.linkOff = true; await persist('Link turned off'); });
   });
 }
@@ -3649,7 +3662,7 @@ function planDialog(plan, fromQuote) {
     const del = $('[data-plan-del]', m); if (del) del.addEventListener('click', () => openModal(dlg('Stop monthly billing', `<p class="lead">Stop billing <b>${esc(p.client && p.client.business)}</b> every month?</p><p class="sub">Invoices already made stay in your records. You can set it up again from the quote.</p>`,
       `<button class="btn ghost" data-back>Keep billing</button><button class="btn danger-solid" data-yes>Stop billing</button>`, 'small'), m2 => {
       $('[data-back]', m2).addEventListener('click', draw);
-      $('[data-yes]', m2).addEventListener('click', async () => { try { await db.collection('plans').doc(p.id).update({ active: false, stoppedAt: new Date().toISOString(), stoppedBy: ME.name }); closeModal(); toast('Monthly billing stopped'); } catch { toast('Not removed. Check your connection.'); } }); }));
+      $('[data-yes]', m2).addEventListener('click', async () => { try { await db.collection('plans').doc(p.id).update({ active: false, stoppedAt: new Date().toISOString(), stoppedBy: ME.name }); closeModal(); toast('Monthly billing stopped'); } catch { toast('Not removed. Check your connection and try again.'); } }); }));
   });
   draw();
 }
@@ -3890,10 +3903,10 @@ function bindPayments(main) {
   $$('[data-pm-match]', main).forEach(b => b.addEventListener('click', () => { const d = state.deposits.find(x => x.id === b.dataset.pmMatch); if (d) payDialog({ dep: d }); }));
   $$('[data-pm-del]', main).forEach(b => b.addEventListener('click', () => { const d = state.deposits.find(x => x.id === b.dataset.pmDel); if (!d) return;
     openModal(dlg('Remove this payment', `<p class="lead">Remove the ${money(d.amount)} from <b>${esc(d.payer || 'an unknown payer')}</b>?</p><p class="sub">Only do this if it was entered by mistake. It doesn’t change any invoice.</p>`, `<button class="btn ghost" data-close>Keep it</button><button class="btn danger-solid" data-yes>Remove</button>`, 'small'), m => {
-      $('[data-yes]', m).addEventListener('click', async () => { try { await db.collection('deposits').doc(d.id).delete(); closeModal(); toast('Removed'); } catch { toast('Not removed. Check your connection.'); } }); }); }));
+      $('[data-yes]', m).addEventListener('click', async () => { try { await db.collection('deposits').doc(d.id).delete(); closeModal(); toast('Removed'); } catch { toast('Not removed. Check your connection and try again.'); } }); }); }));
   $$('[data-pm-acc]', main).forEach(cb => cb.addEventListener('change', async () => { const u = state.users.find(x => x.id === cb.dataset.pmAcc); if (!u) return;
     const access = { ...(u.access || {}), payments: cb.checked }; if (!cb.checked) delete access.payments;
-    try { await db.collection('users').doc(u.id).update({ access }); toast(cb.checked ? `${u.name || 'They'} can now see Payments` : `${u.name || 'They'} can no longer see Payments`); } catch { cb.checked = !cb.checked; toast('Not changed. Check your connection.'); } }));
+    try { await db.collection('users').doc(u.id).update({ access }); toast(cb.checked ? `${u.name || 'They'} can now see Payments` : `${u.name || 'They'} can no longer see Payments`); } catch { cb.checked = !cb.checked; toast('Not changed. Check your connection and try again.'); } }));
   const ss = $('[data-pm-saveset]', main);
   if (ss) ss.addEventListener('click', async () => {
     const to = [...new Set($('#pm-to', main).value.split(/[\s,;]+/).map(e => e.trim()).filter(Boolean))], bad = to.find(e => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
@@ -4036,7 +4049,7 @@ function bindFollowups(main) {
   const cs = $('#fu-client', main); if (cs) cs.addEventListener('change', () => { view.fuClient = cs.value; render(); });
   $$('[data-fu-new]', main).forEach(b => b.addEventListener('click', () => fuDialog({ clientId: view.fuClient || '' })));
   mRowAct(main, '[data-fu]', tr => fuDialog((state.followups || []).find(f => f.id === tr.dataset.fu)));
-  const set = async (id, done) => { try { await db.collection('followups').doc(id).update({ done, doneAt: done ? new Date().toISOString() : '' }); toast(done ? 'Marked as done' : 'Moved back to your to-do list'); } catch { toast('Not saved. Check your connection.'); } };
+  const set = async (id, done) => { try { await db.collection('followups').doc(id).update({ done, doneAt: done ? new Date().toISOString() : '' }); toast(done ? 'Marked as done' : 'Moved back to your to-do list'); } catch { toast('Not saved. Check your connection and try again.'); } };
   $$('[data-fu-done]', main).forEach(b => b.addEventListener('click', () => set(b.dataset.fuDone, true)));
   $$('[data-fu-reopen]', main).forEach(b => b.addEventListener('click', () => set(b.dataset.fuReopen, false)));
 }
@@ -4174,7 +4187,7 @@ function stockDialog(pre) {
     ${old ? '' : `<label class="field"><span>How many do you have now?</span><input id="sk-q" type="number" min="0" step="any" value="${esc(x.qty)}" placeholder="0"></label>`}<label class="field"><span>Order more when it reaches</span><input id="sk-min" type="number" min="0" step="any" value="${esc(x.min)}" placeholder="Optional"></label></div>
     <label class="field"><span>Note (optional)</span><textarea id="sk-note" rows="2">${esc(x.note)}</textarea></label></section></div>
     <div class="ccol">${old ? `<section class="cbox"><div class="sec-h"><span class="label">In stock now</span><span class="pill ${stState(old).k}">${stState(old).l}</span></div><p class="num" style="font:800 28px var(--display);margin:0 0 10px">${fmtQty(stQty(old))} <span class="sub">${esc(old.unit || '')}</span></p>
-      <div class="grid2"><label class="field"><span>Change by (use - to take away)</span><input id="sk-d" type="number" step="any" placeholder="For example 10 or -3"></label><label class="field"><span>Why?</span><select id="sk-r">${ST_REASONS.map(r => `<option>${r}</option>`).join('')}</select></label></div>
+      <div class="grid2"><label class="field"><span>Change by (use - to take away)</span><input id="sk-d" type="number" step="any" placeholder="For example: 10 or -3"></label><label class="field"><span>Why?</span><select id="sk-r">${ST_REASONS.map(r => `<option>${r}</option>`).join('')}</select></label></div>
       <button type="button" class="btn" data-sk-adj>Update quantity</button></section>
       <section class="cbox"><div class="sec-h"><span class="label">Recent changes</span></div>${(old.moves || []).length ? `<div class="doclist">${old.moves.slice().reverse().slice(0, 8).map(v => `<span class="row-lite"><b class="num">${v.delta > 0 ? '+' : ''}${fmtQty(v.delta)}</b><span class="sub">${esc(v.reason)} · ${fmtDate((v.at || '').slice(0, 10))}${v.by ? ' · ' + esc(v.by) : ''}</span></span>`).join('')}</div>` : '<p class="sub" style="margin:0">No changes yet.</p>'}</section>`
       : '<section class="cbox"><p class="sub" style="margin:0">After you save the item you can add or take away stock, and every change is kept in a short history.</p></section>'}</div></div>`,
@@ -4310,7 +4323,7 @@ function userDialog(u) {
         const v = { ...r, active: $('#us-active', m).checked, updatedAt: now };
         try { await db.collection('users').doc(x.id).update(v);
           if (v.name && x.name && norm(v.name) !== norm(x.name)) await handOverRecords({ id: x.id, name: x.name }, { id: x.id, name: v.name });
-          closeModal(); toast('Saved'); logActivity('team', `Updated team member ${v.name || x.login || x.email} (${ROLES[v.role][0]}${v.active ? '' : ', disabled'})`, ''); } catch { toast('Not saved. Check your connection.'); }
+          closeModal(); toast('Saved'); logActivity('team', `Updated team member ${v.name || x.login || x.email} (${ROLES[v.role][0]}${v.active ? '' : ', disabled'})`, ''); } catch { toast('Not saved. Check your connection and try again.'); }
         return;
       }
       const a = readAccount(m, 'us');
@@ -4321,12 +4334,12 @@ function userDialog(u) {
       const back = state.users.find(o => o.removed && (o.email || '').toLowerCase() === a.email);
       if (back) { btn.disabled = true;
         try { await db.collection('users').doc(back.id).update({ ...r, active: true, removed: false, updatedAt: now }); closeModal(); toast(`${r.name} is back on the team. They sign in with their existing password.`); logActivity('team', `Added team member ${r.name} (${ROLES[r.role][0]})`, ''); }
-        catch { btn.disabled = false; toast('Not saved. Check your connection.'); } return; }
+        catch { btn.disabled = false; toast('Not saved. Check your connection and try again.'); } return; }
       if (state.users.some(o => !o.removed && ((o.email || '').toLowerCase() === a.email || (o.login || '') === a.username))) { toast('Someone on the team already uses that username or email.'); return; }
       btn.disabled = true;
       let acc; try { acc = await makeLogin(a.username, a.email, a.pass, SLUG); } catch (err) { btn.disabled = false; toast(loginErr(err)); return; }
       const v = { uid: acc.uid, email: acc.email, login: acc.username, ...r, active: true, mustChange: true, addedAt: now, addedBy: ME.name || OWNER.name, updatedAt: now };
-      try { await db.collection('users').doc(acc.uid).set(v); await acc.claim(); } catch { btn.disabled = false; toast('The account was made, but the team list couldn’t be saved. Check your connection.'); return; }
+      try { await db.collection('users').doc(acc.uid).set(v); await acc.claim(); } catch { btn.disabled = false; toast('The account was made, but the team list couldn’t be saved. Check your connection and try again.'); return; }
       logActivity('team', `Added team member ${v.name} (${ROLES[v.role][0]})`, '');
       loginDetailsDialog('Team member added', v.name, acc, a.pass, SLUG);
     });
@@ -4337,7 +4350,7 @@ function userDialog(u) {
       rs.disabled = true; try { await window.STUDIO.sendReset(x.email); toast(`Reset email sent to ${x.email}`); } catch (err) { toast(loginErr(err)); } rs.disabled = false; });
     const del = $('[data-us-del]', m); if (del) del.addEventListener('click', () => openModal(dlg('Remove team member', `<p class="lead">Remove <b>${esc(x.name || x.login || x.email)}</b> from the team?</p><p class="sub">They can’t sign in to this desk any more. Everything they made stays, with their name on it. Adding them again later with the same email gives their access back.</p>`,
       '<button class="btn ghost" data-close>Keep</button><button class="btn danger-solid" data-yes>Remove</button>', 'small'), m2 => $('[data-yes]', m2).addEventListener('click', async () => {
-        try { await db.collection('users').doc(x.id).update({ active: false, removed: true, removedAt: new Date().toISOString() }); closeModal(); toast('Removed'); logActivity('team', `Removed team member ${x.name || x.login || x.email}`, ''); } catch { toast('Not removed. Check your connection.'); } })));
+        try { await db.collection('users').doc(x.id).update({ active: false, removed: true, removedAt: new Date().toISOString() }); closeModal(); toast('Removed'); logActivity('team', `Removed team member ${x.name || x.login || x.email}`, ''); } catch { toast('Not removed. Check your connection and try again.'); } })));
   });
 }
 // change person: a new account (fresh set-up for them) takes over this seat and everything the previous person had
@@ -4399,7 +4412,7 @@ function companyPageHTML() { return pageHead('Business info', 'How customers see
 function teamPageHTML() {
   const us = state.users, on = us.filter(u => u.active !== false);
   const stat = (l, n, d) => `<div class="stat"><span class="label">${l}</span><b class="num">${n}</b><span class="sub">${d}</span></div>`;
-  return pageHead('Team', 'The people who help you run ' + (SLUG ? esc(BN()) : 'Novyra') + '.', can('team') ? '<button class="btn primary" data-user-add>Add person</button>' : '')
+  return pageHead('Team', 'The people who help you run ' + (SLUG ? esc(BN()) : 'Novyra') + '.', can('team') ? '<button class="btn primary" data-user-add>Add team member</button>' : '')
     + `<section class="strip tm-strip" aria-label="Summary">${stat('People', us.length + 1, 'Including you')}${stat('Admins', us.filter(u => u.role === 'admin' && u.active !== false).length, 'Everything but the team')}${stat('Staff and viewers', on.filter(u => u.role !== 'admin').length, 'Only the areas you tick')}${stat('Disabled', us.length - on.length, 'Can’t sign in')}</section>`
     + `<div class="pg-stack">${setTeamHTML()}</div>`;
 }
@@ -4458,7 +4471,7 @@ function setBusinessHTML() {
       + sRow('Account type', '', `<input id="bk-type" value="${esc(b.accountType)}" aria-label="Account type">`)
       + sRow('Account number', '', `<input id="bk-acc" inputmode="numeric" value="${esc(b.accountNumber)}" aria-label="Account number">`)
       + sRow('Next numbers', 'Numbers are never reused.', `<div class="snums"><span><em>Quote</em><b class="num">Q-${nextQuote()}</b></span><span><em>Invoice</em><b class="num">INV-${nextInvoice()}</b></span><span><em>Quotes valid for</em><b>30 days</b></span></div>`)
-      + `<details class="sdet"><summary>Terms on your price list and website</summary><div class="sdet-b">${(SHEET.TERMS || []).map(([t, d]) => `<p><b>${esc(t)}</b>${esc(d)}</p>`).join('')}</div></details>`,
+      + (ownDesk() ? `<details class="sdet"><summary>Terms on your price list and website</summary><div class="sdet-b">${(SHEET.TERMS || []).map(([t, d]) => `<p><b>${esc(t)}</b>${esc(d)}</p>`).join('')}</div></details>` : ''),
     { ic: 'card', id: 'set-business', foot: '<button class="btn primary" data-save-bank>Save bank details</button>' });
 }
 function setMenuHTML() {
@@ -4559,9 +4572,9 @@ function setCompaniesHTML() {
       </article>`; }).join('')}</div>`
     : `<p class="note" style="margin:0">${state.companies ? 'No companies yet. Add the first one below.' : 'Loading…'}</p>`;
   const form = `<h4 class="co-new">Add a company</h4><div class="co-form">
-      ${sRow('Company name', '', '<input id="co-name" type="text" placeholder="e.g. Fern & Field Studio" aria-label="Company name">')}
+      ${sRow('Company name', '', '<input id="co-name" type="text" placeholder="For example: Fern & Field Studio" aria-label="Company name">')}
       ${sRow('Web address', 'Lowercase letters, numbers and dashes.', '<div class="co-addr"><span>novyradesk.com/</span><input id="co-slug" type="text" placeholder="fern-and-field" aria-label="Web address" autocapitalize="none" spellcheck="false"><span>/</span></div>')}
-      ${sRow('Owner’s username', '3 to 30 small letters or numbers. Shown on their profile.', '<input id="co-user" type="text" autocapitalize="none" spellcheck="false" placeholder="e.g. johan" aria-label="Owner’s username">')}
+      ${sRow('Owner’s username', '3 to 30 small letters or numbers. Shown on their profile.', '<input id="co-user" type="text" autocapitalize="none" spellcheck="false" placeholder="For example: johan" aria-label="Owner’s username">')}
       ${sRow('Owner’s email', 'They sign in with this. It can’t be changed later.', '<input id="co-owner" type="email" autocapitalize="none" spellcheck="false" placeholder="owner@theircompany.co.za" aria-label="Owner’s email">')}
       ${sRow('Starting password', 'The company’s name in small letters. They choose their own the first time they sign in.', '<input id="co-pass" type="text" autocomplete="off" spellcheck="false" aria-label="Starting password">')}
     </div>`;
@@ -4625,6 +4638,10 @@ function setCompanyHTML() {
       + sRow('LinkedIn', '', inp('bz-li', b.linkedin, 'https://www.linkedin.com/company/…', 'url', 'aria-label="LinkedIn link"')))
     + sCard('Platforms you offer', 'The social media platforms you manage for customers. They’re the choices in the content calendar.',
       `<div class="plat-grid">${(SHEET.PLATFORMS || []).map(p => `<label class="plat"><input type="checkbox" data-bz-p="${p}" ${b.platforms.includes(p) ? 'checked' : ''}>${calDot(p)}<span>${p}</span><i class="plat-tick" aria-hidden="true"></i></label>`).join('')}</div>`)
+    + sCard('Quotes and invoices', 'What’s printed on your quotes and invoices, and on their online pages.',
+      sRow('Quote terms', 'Printed at the bottom of every quote and pro forma invoice. One term per line. Leave it empty to print no terms.', `<textarea id="bz-tq" rows="7" aria-label="Quote terms">${esc(qTerms().join('\n'))}</textarea>`)
+      + sRow('Invoice terms', 'Printed at the bottom of every invoice. One term per line. Leave it empty to print no terms.', `<textarea id="bz-ti" rows="4" aria-label="Invoice terms">${esc(iTerms().join('\n'))}</textarea>`)
+      + sRow('Note after your phone number', 'For example: WhatsApp messages only. Leave it empty for no note.', inp('bz-pn', phoneNote(), 'WhatsApp messages only', 'text', 'aria-label="Note after your phone number"')))
     + `<div class="ssave"><span class="sub">Changes are kept when you press Save.</span><button class="btn primary" data-save-biz>Save changes</button></div>`;
 }
 function setTeamHTML() {
@@ -4713,7 +4730,7 @@ function bindList(main) {
   const es = $('[data-em-save]', main); if (es) es.addEventListener('click', async () => {
     const v = { ...mailCfg(), url: $('#em-url', main).value.trim(), secret: $('#em-secret', main).value.trim() || mailCfg().secret || newToken() + newToken().slice(0, 8), notifyTo: $('#em-to', main).value.trim() || OWNER.email || loginEmail() };
     if (v.url && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(v.url)) { toast('The link should look like https://script.google.com/macros/s/…/exec'); return; }
-    try { await db.doc('settings/email').set(v); toast('Email settings saved'); } catch { toast('Not saved. Check your connection.'); } });
+    try { await db.doc('settings/email').set(v); toast('Email settings saved'); } catch { toast('Not saved. Check your connection and try again.'); } });
   const et = $('[data-em-test]', main); if (et) et.addEventListener('click', async () => { const o = $('#em-out', main); et.disabled = true; o.textContent = 'Sending…';
     try { const j = await mailCall({ action: 'notify', key: 'test-' + Date.now(), to: mailCfg().notifyTo || OWNER.email, subject: 'Novyra Desk test email', text: 'Your email service works. Acceptance emails will be sent from this Gmail account.' });
       o.textContent = `Sent to ${mailCfg().notifyTo || OWNER.email}.${j.quota != null ? ` ${j.quota} emails left today.` : ''}`; if (j.quota != null) db.doc('settings/email').set({ ...mailCfg(), quota: j.quota }).catch(() => {}); }
@@ -4722,7 +4739,7 @@ function bindList(main) {
   const oh = $('[data-owner-hand]', main); if (oh) oh.addEventListener('click', () => handOverDialog({ name: OWNER.name, email: ((COMPANY() || {}).owners || [])[0] || OWNER.email, login: (COMPANY() || {}).ownerLogin }, true));
   $$('[data-user]', main).forEach(r => { const o = () => userDialog(state.users.find(u => u.id === r.dataset.user)); r.addEventListener('click', o); r.addEventListener('keydown', e => { if (e.key === 'Enter') o(); }); });
   const aa = $('[data-act-all]', main); if (aa) aa.addEventListener('click', () => { view.actAll = true; render(); });
-  const saveMenu = async groups => { const v = { v: MENU_V, groups: groups.map(g => ({ k: g.k, items: g.items.map(i => i[0]) })), hidden: groups.flatMap(g => g.items.filter(i => i[3]).map(i => i[0])) }; state.menu = v; render(); try { await db.doc('menus/' + menuKey()).set(v); } catch { toast('Not saved. Check your connection.'); } };
+  const saveMenu = async groups => { const v = { v: MENU_V, groups: groups.map(g => ({ k: g.k, items: g.items.map(i => i[0]) })), hidden: groups.flatMap(g => g.items.filter(i => i[3]).map(i => i[0])) }; state.menu = v; render(); try { await db.doc('menus/' + menuKey()).set(v); } catch { toast('Not saved. Check your connection and try again.'); } };
   $$('[data-mg]', main).forEach(b => b.addEventListener('click', () => { const g = menuGroups(), i = Number(b.dataset.mg), j = i + Number(b.dataset.dir); [g[i], g[j]] = [g[j], g[i]]; saveMenu(g); }));
   $$('[data-mi]', main).forEach(b => b.addEventListener('click', () => { const g = menuGroups(), [gi, ii] = b.dataset.mi.split(':').map(Number), it = g[gi].items, j = ii + Number(b.dataset.dir); [it[ii], it[j]] = [it[j], it[ii]]; saveMenu(g); }));
   $$('[data-mshow]', main).forEach(c => c.addEventListener('change', () => { const g = menuGroups(); g.forEach(x => x.items.forEach(i => { if (i[0] === c.dataset.mshow) i[3] = !c.checked; })); saveMenu(g); }));
@@ -4752,7 +4769,7 @@ function bindList(main) {
     }; wire(); }
   const sbz = $('[data-save-biz]', main); if (sbz) sbz.addEventListener('click', async () => {
     const g = id => $('#' + id, main).value.trim();
-    const v = { name: g('bz-name'), tagline: g('bz-tag'), location: g('bz-loc'), reply: g('bz-reply'), website: g('bz-web'), whatsapp: g('bz-wa'), email: g('bz-email'), instagram: g('bz-ig'), linkedin: g('bz-li'),
+    const v = { name: g('bz-name'), tagline: g('bz-tag'), location: g('bz-loc'), reply: g('bz-reply'), website: g('bz-web'), whatsapp: g('bz-wa'), email: g('bz-email'), instagram: g('bz-ig'), linkedin: g('bz-li'), termsQuote: $('#bz-tq', main).value.trim(), termsInvoice: $('#bz-ti', main).value.trim(), phoneNote: g('bz-pn'),
       platforms: $$('[data-bz-p]:checked', main).map(c => c.dataset.bzP), logo: view.bizLogo === undefined ? (biz().logo || '') : view.bizLogo, updatedAt: new Date().toISOString() };
     if (v.email && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v.email)) { toast('That email address doesn’t look right.'); return; }
     if (!v.platforms.length) { toast('Pick at least one platform.'); return; }
@@ -4848,7 +4865,7 @@ function calDialog(it, date) {
     const cap = $('#ca-cap', m), cc = $('#ca-cc', m), cp = $('[data-ca-copy]', m);
     cap.addEventListener('input', () => { cc.textContent = `${cap.value.length} characters`; cp.disabled = !cap.value; });
     $$('[data-ca-p]', m).forEach(c => c.addEventListener('change', () => c.closest('.cv-pl').classList.toggle('on', c.checked)));
-    cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(cap.value); toast('Caption copied'); } catch { cap.select(); toast('Press Cmd+C to copy'); } });
+    cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(cap.value); toast('Caption copied'); } catch { cap.select(); toast('Press ⌘C to copy.'); } });
     $('[data-ca-save]', m).addEventListener('click', async () => {
       const v = { ...x, name: $('#ca-name', m).value.trim(), date: $('#ca-date', m).value, platforms: $$('[data-ca-p]:checked', m).map(c => c.dataset.caP),
         caption: cap.value, fmt: Object.fromEntries($$('[data-ca-f]', m).map(f => [f.dataset.caF, f.value])), updatedAt: new Date().toISOString(), updatedBy: ME.name };
@@ -4857,7 +4874,7 @@ function calDialog(it, date) {
       if (!v.name) { toast('Give the post a name.'); $('#ca-name', m).focus(); return; } if (!v.date) { toast('Choose a date.'); return; }
       if (calMin() && v.date < calMin() + '-01') { toast('The calendar starts on 1 December 2026.'); return; }
       const id = v.id || 'p-' + uid(); delete v.id;
-      try { await db.collection('calendar').doc(id).set(JSON.parse(JSON.stringify(v))); closeModal(); toast(isNew ? 'Post added' : 'Saved'); view.calMonth = v.date.slice(0, 7); render(); } catch { toast('Not saved. Check your connection.'); } });
+      try { await db.collection('calendar').doc(id).set(JSON.parse(JSON.stringify(v))); closeModal(); toast(isNew ? 'Post added' : 'Saved'); view.calMonth = v.date.slice(0, 7); render(); } catch { toast('Not saved. Check your connection and try again.'); } });
     const d = $('[data-ca-del]', m); if (d) d.addEventListener('click', async () => { try { if (seeded) await db.collection('calendar').doc(x.id).set({ ...JSON.parse(JSON.stringify(x)), id: undefined, hidden: true }); else await db.collection('calendar').doc(x.id).delete(); closeModal(); toast('Removed'); } catch { toast('Not removed.'); } });
     if (isNew) setTimeout(() => $('#ca-name', m).focus(), 60);
   });
@@ -4879,7 +4896,7 @@ function bindCalendar(main) {
   $$('[data-cal-day]', main).forEach(c => { c.addEventListener('dragover', e => { e.preventDefault(); c.classList.add('over'); }); c.addEventListener('dragleave', e => { if (!c.contains(e.relatedTarget)) c.classList.remove('over'); });
     c.addEventListener('drop', async e => { e.preventDefault(); c.classList.remove('over'); const id = e.dataTransfer.getData('text/plain'), it = calendarItems().find(i => i.id === id), d = c.dataset.calDay; if (!it || it.date === d) return;
       const v = { ...clone(it), date: d, updatedAt: new Date().toISOString(), updatedBy: ME.name }; delete v.id;
-      try { await db.collection('calendar').doc(id).set(JSON.parse(JSON.stringify(v))); toast(`Moved to ${fmtDate(d)}`); } catch { toast('Not moved. Check your connection.'); } }); });
+      try { await db.collection('calendar').doc(id).set(JSON.parse(JSON.stringify(v))); toast(`Moved to ${fmtDate(d)}`); } catch { toast('Not moved. Check your connection and try again.'); } }); });
 }
 
 /* ---------- backup ---------- */
@@ -5145,7 +5162,7 @@ function clientDialog(c, onSaved, onCancel) {
   const docs = isNew ? { quotes: [], invoices: [] } : docsFor(x);
   const list = [...docs.quotes.map(q => ({ h: `quote-${q.id}`, n: qRef(q), d: q.date, t: calc(q).total, s: quoteStatus(q) })), ...docs.invoices.map(v => ({ h: `invoice-${v.id}`, n: v.number ? 'INV-' + v.number : 'Draft invoice', d: v.date, t: calc(v).total, s: invoiceStatus(v) }))].sort((a, b) => (b.d || '').localeCompare(a.d || ''));
   const personHTML = (p, i) => `<div class="pcard" data-pi="${i}"><div class="pcard-h"><span class="label">Contact person ${people.length > 1 ? i + 1 : ''}</span>${people.length > 1 ? `<button type="button" class="btn small ghost danger" data-del-person="${i}">Remove</button>` : ''}</div>
-      <div class="grid2"><label class="field"><span>Name</span><input data-pf="name" value="${esc(p.name)}" placeholder="Full name"></label><label class="field"><span>Role (optional)</span><input data-pf="role" value="${esc(p.role)}" placeholder="e.g. Director"></label>
+      <div class="grid2"><label class="field"><span>Name</span><input data-pf="name" value="${esc(p.name)}" placeholder="Full name"></label><label class="field"><span>Role (optional)</span><input data-pf="role" value="${esc(p.role)}" placeholder="For example: Director"></label>
       <label class="field"><span>Email</span><input data-pf="email" type="email" value="${esc(p.email)}" placeholder="name@company.co.za"></label><label class="field"><span>Phone</span><input data-pf="phone" type="tel" value="${esc(p.phone)}"></label></div></div>`;
   const body = () => `<div class="cgrid"><div class="ccol">
     <section class="cbox"><div class="logo-row"><div class="logo-box ${x.logo ? '' : 'letter'}" ${x.logo ? '' : `style="background:${x.avColor || clientColor(x)}"`}>${x.logo ? `<img src="${esc(x.logo)}" alt="Logo">` : `<span>${esc(clientLetter(x))}</span>`}</div>
@@ -5217,7 +5234,7 @@ function clientDialog(c, onSaved, onCancel) {
       openModal(dlg('Remove customer', `<p class="lead">Remove <b>${esc(x.business)}</b> from your customers?</p><p class="sub">They have no quotes or invoices, so nothing else is affected. This can’t be undone.</p>`,
         `<button class="btn ghost" data-back>Keep customer</button><button class="btn danger-solid" data-yes>Remove customer</button>`, 'small'), m2 => {
         $('[data-back]', m2).addEventListener('click', draw);
-        $('[data-yes]', m2).addEventListener('click', async () => { try { await db.collection('clients').doc(x.id).delete(); closeModal(); toast('Customer removed'); } catch { toast('Not removed. Check your connection.'); } });
+        $('[data-yes]', m2).addEventListener('click', async () => { try { await db.collection('clients').doc(x.id).delete(); closeModal(); toast('Customer removed'); } catch { toast('Not removed. Check your connection and try again.'); } });
       });
     });
   });
@@ -5318,7 +5335,7 @@ function renderEditor(main) {
   const statusNote = Q ? ({
     Draft: 'Not sent yet, so it’s unlocked. Change anything, then send it to the customer; it locks once it’s sent.',
     Open: locked ? 'Sent and locked, waiting on the customer. Unlock it to make changes.' : `Unlocked. Changes are saved as Rev ${(d.rev || 1) + 1}, then send it again.`,
-    Expired: `The valid-until date has passed. Renew it at today's prices, or mark what the customer decided.`,
+    Expired: `The valid-until date has passed. Renew it at today’s prices, or mark what the customer decided.`,
     Accepted: locked ? 'Accepted and locked. Create the invoice from here; extra work gets a new quote.' : `Accepted, and unlocked for changes. They’re saved as Rev ${(d.rev || 1) + 1}.`,
     Declined: locked ? 'Declined and locked. If the customer comes back, unlock it or start a new quote.' : 'Declined, and unlocked for changes.',
     Cancelled: locked ? 'Cancelled and locked. It stays in your records; delete it if it was made by mistake.' : 'Cancelled, and unlocked for changes.'
@@ -5344,7 +5361,7 @@ function renderEditor(main) {
     actions += emailBtn + waBtn + (['Draft', 'Open'].includes(st) || d.shareId ? `<button class="btn ${d.shareId ? 'linked' : ''}" data-act="link" ${dirty ? 'disabled title="Save your changes first"' : ''}>${ICON_LINK}${d.shareId ? 'Customer link' : 'Create customer link'}</button>` : '') + `<button class="btn" data-act="pdf">Download PDF</button>`;
     if (d.status === 'Draft') actions += `<button class="btn" data-act="sent">Mark as sent</button>`;
     if (!locked && d.status !== 'Draft') danger += `<button type="button" class="mi-btn" data-act="lock">${ICON_LOCK}Lock<span>Stops changes until you unlock it</span></button>`;
-    if (st === 'Expired') actions += `<button class="btn" data-act="renew">Renew at today's prices</button>`;
+    if (st === 'Expired') actions += `<button class="btn" data-act="renew">Renew at today’s prices</button>`;
     if (['Open', 'Expired'].includes(st)) { actions += `<button class="btn" data-act="accept">Mark as accepted</button>`; danger += `<button type="button" class="mi-btn" data-act="decline">${ICON_X}Mark as declined<span>The customer said no</span></button>`; }
     if (d.status === 'Accepted') { const inv = state.invoices.filter(v => v.quoteId === d.id && v.status !== 'Cancelled'); actions += inv.length ? `<a class="btn" href="#invoice-${inv[0].id}">Open ${inv[0].number ? 'INV-' + inv[0].number : 'draft invoice'}</a>` : `<button class="btn primary" data-act="invoice">${d.proforma ? 'Paid · create tax invoice' : 'Create invoice'}</button>`; actions += `<button class="btn" data-act="extra">New quote for extra work</button>`; }
     if (d.status === 'Accepted' && c.monthlyBase > 0) { const pl = state.plans.find(x => x.quoteId === d.id); actions += pl ? `<button class="btn" data-act="plan">Monthly billing · ${pl.active ? 'active' : 'paused'}</button>` : `<button class="btn" data-act="plan">Set up monthly billing</button>`; }
@@ -5393,7 +5410,7 @@ function renderEditor(main) {
         <section class="panel"><h3>Dates</h3><div class="grid2">
           <label class="field"><span>${Q ? (d.proforma ? 'Pro forma date' : 'Quote date') : 'Invoice date'}</span><input type="date" id="f-date" value="${d.date || ''}" ${locked ? 'disabled' : ''}></label>
           <label class="field"><span>${Q ? 'Valid until' : 'Due date'}</span><input type="date" id="f-until" value="${(Q ? d.validUntil : d.dueDate) || ''}" ${locked ? 'disabled' : ''}></label></div>
-          <p class="sub" style="margin:8px 0 0">${Q ? "30 days after the quote date. Pick an earlier date if a printer's quote runs out sooner." : 'Payment is due on approval, so this is the invoice date unless you agree otherwise.'}</p></section>
+          <p class="sub" style="margin:8px 0 0">${Q ? "30 days after the quote date. Pick an earlier date if a printer’s quote runs out sooner." : 'Payment is due on approval, so this is the invoice date unless you agree otherwise.'}</p></section>
         <section class="panel"><h3>Items ${locked ? '' : `<button class="btn small" data-act="add-item">+ Add item</button>`}</h3>${itemHTML || '<p class="muted">No items yet.</p>'}
           <datalist id="price-items">${opts}</datalist>
           <div class="grid2" style="margin-top:12px"><label class="field"><span>Rush fee</span><select id="f-rush" ${locked ? 'disabled' : ''}>
@@ -5473,13 +5490,13 @@ function emailDraft(d, Q) {
   const hi = names.length ? `Hi ${listAnd(names)},` : 'Hi there,';
   const cl = d.client || {}, sign = signOff();
   if (Q) {
-    const ppl = recipients(d).filter(p => p.name), title = docTitle(d), ref = `${d.proforma ? 'Pro Forma Invoice' : 'Sales Quotation'} #${qRef(d)}`;
+    const ppl = recipients(d).filter(p => p.name), title = docTitle(d), ref = `${d.proforma ? 'Pro forma invoice' : 'Quote'} ${qRef(d)}`;
     const greet = ppl.length === 1 ? `Hi ${firstName(ppl[0].name)},` : cl.business ? `Hi ${cl.business},` : ppl.length ? `Hi ${listAnd(ppl.map(p => firstName(p.name)))},` : 'Hi there,';
     const body = d.shareId
-      ? `Please find ${ref}${title ? ` (${title})` : ''} linked below.\n\nClick on the following link to view the Quotation and to approve it, decline it or request changes. To do this, click the applicable button on the left side of the page.\n\n${ref}: ${shareUrl(d)}`
-      : `Please find ${ref}${title ? ` (${title})` : ''} attached.\n\nTo approve it, decline it or request changes, simply reply to this email.`;
+      ? `Please find ${ref}${title ? ` (${title})` : ''} linked below.\n\nOpen the link to view the ${d.proforma ? 'pro forma invoice' : 'quote'} and to accept it, decline it or ask for changes, using the buttons on the page.\n\n${ref}: ${shareUrl(d)}`
+      : `Please find ${ref}${title ? ` (${title})` : ''} attached.\n\nTo accept it, decline it or ask for changes, simply reply to this email.`;
     return { subject: `${ref}${title ? ' – ' + title : ''}${cl.business ? ' | ' + cl.business : ''}`,
-      body: `${greet}\n\nI hope you are well!\n\n${body}\n\nShould you experience any difficulty viewing this Quotation, please do not hesitate to contact me.\n\n${sign}` };
+      body: `${greet}\n\nI hope you are well!\n\n${body}\n\nShould you have any difficulty viewing this ${d.proforma ? 'pro forma invoice' : 'quote'}, please do not hesitate to contact me.\n\n${sign}` };
   }
   return { subject: `${BN()} invoice INV-${d.number}${cl.business ? ' – ' + cl.business : ''}`,
     body: `${hi}\n\nPlease find attached invoice INV-${d.number}. Please use INV-${d.number} as the payment reference.${d.shareId ? `\n\nYou can also view and download it online here:\n${shareUrl(d)}` : ''}\n\nThank you for choosing ${BN()}.\n\n${sign}` };
@@ -5492,7 +5509,7 @@ function confirmDialog(cf) {
     rev: ['Save as a new revision', `<p class="lead">${esc(qRef(d))} was already sent, so saving makes it <b>Rev ${(d.rev || 1) + 1}</b>. It stays unlocked until you send it again. The history keeps what changed.</p>
       <ul class="changes">${describeChanges(E.saved, d).map(x => `<li>${esc(x)}</li>`).join('') || '<li>No changes</li>'}</ul>
       <label class="field"><span>Why did it change? (optional, kept in the history)</span><input id="cf-note" placeholder="For example: customer added a letterhead"></label>`, `Save as Rev ${(d.rev || 1) + 1}`],
-    renew: ['Renew quote', `<p class="lead">Renew ${esc(qRef(d))} as <b>Rev ${(d.rev || 1) + 1}</b>, dated today and valid for 30 days.</p><p class="sub">Every listed item moves to today's price list. The history keeps the old prices.</p>`, 'Renew quote'],
+    renew: ['Renew quote', `<p class="lead">Renew ${esc(qRef(d))} as <b>Rev ${(d.rev || 1) + 1}</b>, dated today and valid for 30 days.</p><p class="sub">Every listed item moves to today’s price list. The history keeps the old prices.</p>`, 'Renew quote'],
     sent: ['Mark as sent', `<p class="lead">Mark ${esc(qRef(d))} as sent to ${esc(cl(d))}?</p><p class="sub">From now on, changes are saved as new revisions so you always know what the customer saw.</p>`, 'Mark as sent'],
     accept: ['Customer accepted', `<p class="lead">${esc(cl(d))} accepted <b>${esc(qRef(d))}</b>?</p><p class="sub">The quote is locked after this. Before you start, ask for ${money(c.deposit)}: ${c.firstMonth && c.once ? (c.once < 1000 ? 'the full job plus the first month' : 'the 50% deposit plus the first month') : c.firstMonth ? 'the first month, paid in advance' : c.total < 1000 ? 'the full amount, paid upfront' : 'the 50% deposit'}.</p>`, 'Yes, accepted'],
     decline: ['Customer declined', `<p class="lead">${esc(cl(d))} declined <b>${esc(qRef(d))}</b>?</p><p class="sub">The quote is locked after this.</p>`, 'Yes, declined'],
@@ -5585,7 +5602,7 @@ async function confirmAct(cf) {
     const before = clone(d);
     d.items.forEach(it => { const p = prices().find(x => x.item === it.item); if (p) { it.rate = p.price; it.unit = p.unit; if (p.details) it.details = p.details; } });
     d.date = todayIso(); d.validUntil = addDays(d.date, 30); d.rev = (d.rev || 1) + 1; d.status = 'Open'; delete d.changeRequest;
-    d.history.push({ at: now, rev: d.rev, title: `Renewed as Rev ${d.rev} at today's prices`, total: calc(d).total, changes: describeChanges(before, d) });
+    d.history.push({ at: now, rev: d.rev, title: `Renewed as Rev ${d.rev} at today’s prices`, total: calc(d).total, changes: describeChanges(before, d) });
     return persist(`Renewed as Rev ${d.rev}. Email the new version to the customer.`);
   }
   if (cf === 'sent') { d.status = 'Open'; d.sentAt = now; d.locked = true; d.history.push({ at: now, rev: d.rev || 1, title: `Sent to the customer (${qRef(d)})`, total: calc(d).total, changes: [] }); return persist('Marked as sent'); }
@@ -5836,7 +5853,7 @@ function employeeDialog(e) {
       <label class="field"><span>Home address</span><input id="em-addr" value="${esc(x.address)}"></label></section>
     <section class="cbox"><div class="sec-h"><span class="label">Job</span></div>
       <div class="grid2"><label class="field"><span>Job title</span><input id="em-job" value="${esc(x.jobTitle)}"></label><label class="field"><span>Department</span><input id="em-dept" value="${esc(x.department)}"></label></div>
-      <div class="grid2"><label class="field"><span>Employee number</span><input id="em-no" value="${esc(x.employeeNo)}" placeholder="For example E001"></label><label class="field"><span>Start date</span><input id="em-start" type="date" value="${esc(x.startDate)}"></label></div>
+      <div class="grid2"><label class="field"><span>Employee number</span><input id="em-no" value="${esc(x.employeeNo)}" placeholder="For example: E001"></label><label class="field"><span>Start date</span><input id="em-start" type="date" value="${esc(x.startDate)}"></label></div>
       <label class="chk"><input type="checkbox" id="em-active" ${x.active !== false ? 'checked' : ''}><span>Still working here</span></label></section></div>
     <div class="ccol"><section class="cbox"><div class="sec-h"><span class="label">Pay</span></div>
       <div class="grid2"><label class="field"><span>Paid</span><select id="em-freq">${Object.entries(PAY_FREQ).map(([k, [l]]) => `<option value="${k}" ${x.freq === k ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
@@ -5895,7 +5912,7 @@ function employeeDialog(e) {
       const has = state.payslips.some(p => p.employeeId === x.id);
       openModal(dlg('Delete employee', has ? `<p class="lead"><b>${esc(empName(x))}</b> has payslips, so they can’t be deleted.</p><p class="sub">Untick “Still working here” instead. Their payslips stay for your records (keep payroll records for at least 5 years).</p>`
         : `<p class="lead">Delete <b>${esc(empName(x))}</b>? This can’t be undone.</p>`, has ? '<button class="btn primary" data-close>OK</button>' : '<button class="btn ghost" data-close>Cancel</button><button class="btn danger" data-em-really>Delete</button>', 'small'), m2 => {
-        const r = $('[data-em-really]', m2); if (r) r.addEventListener('click', async () => { try { await db.collection('employees').doc(x.id).delete(); closeModal(); toast('Employee deleted'); } catch { toast('Not deleted. Check your connection.'); } });
+        const r = $('[data-em-really]', m2); if (r) r.addEventListener('click', async () => { try { await db.collection('employees').doc(x.id).delete(); closeModal(); toast('Employee deleted'); } catch { toast('Not deleted. Check your connection and try again.'); } });
       });
     });
   });
@@ -6003,7 +6020,7 @@ function payslipDialog(existing, preset) {
     const fn = $('[data-ps-final]', m); if (fn) fn.addEventListener('click', ev => store(true, ev.currentTarget));
     const dl = $('[data-ps-del]', m); if (dl) dl.addEventListener('click', () => openModal(dlg('Delete draft payslip', `<p class="lead">Delete this draft for <b>${esc(empName(emp()))}</b> (${esc(periodLabel(p))})? This can’t be undone.</p>`,
       '<button class="btn ghost" data-close>Cancel</button><button class="btn danger" data-really>Delete</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
-        try { await db.collection('payslips').doc(p.id).delete(); closeModal(); toast('Draft deleted'); } catch { toast('Not deleted. Check your connection.'); } })));
+        try { await db.collection('payslips').doc(p.id).delete(); closeModal(); toast('Draft deleted'); } catch { toast('Not deleted. Check your connection and try again.'); } })));
   });
 }
 // one draft for every active employee who doesn't have a payslip for the period yet
@@ -6017,7 +6034,7 @@ function runPayDialog() {
     $('#rp-month', m).addEventListener('input', say); say();
     $('[data-rp-go]', m).addEventListener('click', async ev => { const mo = $('#rp-month', m).value || ym, list = who(); ev.currentTarget.disabled = true; const now = new Date().toISOString();
       try { for (const e of list) { const d = draftFor(e, monthEnd(mo)); await db.collection('payslips').doc(uid()).set(JSON.parse(JSON.stringify({ ...d, emp: empSnap(e), history: [{ at: now, title: `Created by ${ME.name}` }], createdAt: now, updatedAt: now, updatedBy: ME.name }))); } }
-      catch { toast('Not all drafts were made. Check your connection.'); ev.currentTarget.disabled = false; return; }
+      catch { toast('Not all drafts were made. Check your connection and try again.'); ev.currentTarget.disabled = false; return; }
       closeModal(); view.ptab = 'payslips'; view.pfilter = 'month'; view.pmonth = mo; render(); toast(`${list.length} draft payslip${list.length === 1 ? '' : 's'} made. Check each one, then finish and send it.`); });
   });
 }
@@ -6116,10 +6133,10 @@ function bindPayslipPage(main) {
     catch (err) { toast(err && err.code === 'declined' ? 'Download cancelled.' : (err && err.message) || 'The PDF couldn’t be made.'); } b.disabled = false; });
   on('delete', () => openModal(dlg('Delete draft payslip', `<p class="lead">Delete this draft for <b>${esc(empName(p.emp || {}))}</b> (${esc(periodLabel(p))})? This can’t be undone.</p>`,
     '<button class="btn ghost" data-close>Cancel</button><button class="btn danger" data-really>Delete</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
-      try { await db.collection('payslips').doc(p.id).delete(); closeModal(); toast('Draft deleted'); go('payroll'); } catch { toast('Not deleted. Check your connection.'); } })));
+      try { await db.collection('payslips').doc(p.id).delete(); closeModal(); toast('Draft deleted'); go('payroll'); } catch { toast('Not deleted. Check your connection and try again.'); } })));
   on('undo', () => openModal(dlg('Change this payslip', `<p class="lead">Turn ${esc(psRef(p))} back into a draft so you can change it?</p><p class="sub">It keeps its number.${(p.sent || []).length ? ' It was already sent, so send the corrected one again and tell the employee.' : ''}</p>`,
     '<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-really>Make it a draft</button>', 'small'), m2 => $('[data-really]', m2).addEventListener('click', async () => {
-      try { await db.collection('payslips').doc(p.id).update({ status: 'Draft', history: psHist(p, `Opened for changes by ${ME.name}`), updatedAt: new Date().toISOString(), updatedBy: ME.name }); closeModal(); toast('It’s a draft again'); } catch { toast('Not changed. Check your connection.'); } })));
+      try { await db.collection('payslips').doc(p.id).update({ status: 'Draft', history: psHist(p, `Opened for changes by ${ME.name}`), updatedAt: new Date().toISOString(), updatedBy: ME.name }); closeModal(); toast('It’s a draft again'); } catch { toast('Not changed. Check your connection and try again.'); } })));
 }
 async function finishPayslip(p) {
   const e = state.employees.find(x => x.id === p.employeeId) || p.emp || {};
@@ -6151,7 +6168,7 @@ function sendPayslipDialog(p) {
       try { const blob = await payslipPDF(p); await mailCall({ action: 'payslip', to, subject, text: $('#sp-text', m).value, filename: payslipFile(p), pdf: await blobB64(blob), from: BN() });
         await markSent(p, 'Email', to); closeModal(); toast(`Payslip emailed to ${to}`); }
       catch (err) { busy(false); const msg = (err && err.message) || '';
-        toast(/Unknown action/i.test(msg) ? 'Your email script is an older version. Copy it again in Settings, Email, and paste it into Google Apps Script.' : msg || 'Not sent. Check your connection.'); }
+        toast(/Unknown action/i.test(msg) ? 'Your email script is an older version. Copy it again in Settings, Email, and paste it into Google Apps Script.' : msg || 'Not sent. Check your connection and try again.'); }
     });
     const sh = $('[data-sp-share]', m); if (sh) sh.addEventListener('click', async () => { busy(true);
       try { const blob = await payslipPDF(p), file = new File([blob], payslipFile(p), { type: 'application/pdf' });
