@@ -152,6 +152,8 @@ h1{margin:0;font:800 30px/1.1 var(--display);letter-spacing:-.01em}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function () {
+  // the note after the business's phone number (links made before it was a setting say "WhatsApp messages only")
+  const pnote = f => typeof f.phoneNote === 'string' ? f.phoneNote : 'WhatsApp messages only';
   const $ = (s, r = document) => r.querySelector(s), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
   const money = n => 'R ' + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmtDate = s => s ? new Date(String(s).slice(0, 10) + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -180,7 +182,7 @@ h1{margin:0;font:800 30px/1.1 var(--display);letter-spacing:-.01em}
         ${st === 'Cancelled' ? '<div class="card"><b>This invoice was cancelled</b><p class="note">Nothing is owed on it. Ask the business that sent it if you have any questions.</p></div>' : ''}
         <button class="btn primary" data-pdf>Download PDF</button>
         <div class="card contact"><span class="eyebrow">Questions?</span><div><b>${esc(f.name || BZ)}</b>${f.title ? ' · ' + esc(f.title) : ''}</div>
-          ${f.email ? `<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}${f.phone ? `<div>${esc(f.phone)} <span class="note" style="display:inline">(WhatsApp messages only)</span></div>` : ''}</div>
+          ${f.email ? `<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}${f.phone ? `<div>${esc(f.phone)}${pnote(f) ? ` <span class="note" style="display:inline">(${esc(pnote(f))})</span>` : ''}</div>` : ''}</div>
       </aside><section class="pages" id="pages"></section></div>`;
     const pages = $('#pages'); const tmp = document.createElement('div'); tmp.innerHTML = q.pages || '';
     [...tmp.querySelectorAll('.paper')].forEach(p => { const h = document.createElement('div'); h.className = 'holder'; const sc = document.createElement('div'); sc.className = 'sc'; sc.appendChild(p); h.appendChild(sc); pages.appendChild(h); });
@@ -217,7 +219,7 @@ h1{margin:0;font:800 30px/1.1 var(--display);letter-spacing:-.01em}
         ${(qb => qb.accountNumber && !['Declined', 'Cancelled', 'Expired'].includes(st) && (q.proforma || q.dueNow) ? `<div class="card"><span class="eyebrow">How to pay</span><div class="kv"><div><span>Bank</span><b>${esc(qb.bank)}</b></div>${qb.accountType ? `<div><span>Account type</span><b>${esc(qb.accountType)}</b></div>` : ''}<div><span>Account number</span><b>${esc(qb.accountNumber)}</b></div><div><span>Payment reference</span><b>${esc(qb.reference || q.ref)}</b></div></div><p class="note">Please use the payment reference so your payment is matched to ${esc(q.ref)}.</p></div>` : '')(q.bank || {})}
         ${st !== 'Open' ? '<button class="btn" data-pdf>Download PDF</button>' : ''}
         <div class="card contact"><span class="eyebrow">Questions?</span><div><b>${esc(f.name || BZ)}</b>${f.title ? ' · ' + esc(f.title) : ''}</div>
-          ${f.email ? `<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}${f.phone ? `<div>${esc(f.phone)} <span class="note" style="display:inline">(WhatsApp messages only)</span></div>` : ''}</div>
+          ${f.email ? `<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>` : ''}${f.phone ? `<div>${esc(f.phone)}${pnote(f) ? ` <span class="note" style="display:inline">(${esc(pnote(f))})</span>` : ''}</div>` : ''}</div>
       </aside><section class="pages" id="pages"></section></div>`;
     const pages = $('#pages'); const tmp = document.createElement('div'); tmp.innerHTML = q.pages || '';
     [...tmp.querySelectorAll('.paper')].forEach(p => { const h = document.createElement('div'); h.className = 'holder'; const sc = document.createElement('div'); sc.className = 'sc'; sc.appendChild(p); h.appendChild(sc); pages.appendChild(h); });
