@@ -1858,8 +1858,9 @@ table.list tr.faded{opacity:.55}
 /* phones hide Back and Forward together; tablets keep both */
 @media (max-width:560px){.appbar [data-nav="back"]{display:none}}
 /* summary numbers: the small lines wrap instead of being cut off with "..." */
-.stat .sub,.stat .label{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
-.stat .sub{line-height:1.35}
+.stat .sub{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.35}
+/* phones: long labels like "Waiting for payment" take two lines, and every card keeps room for two so the numbers line up */
+@media (max-width:760px){.stat .label{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;line-height:1.2;min-height:2.4em}}
 /* panel links like "Content calendar" stay on one line */
 .hp-link{white-space:nowrap;flex:none}
 /* "Show 3 more" on the overview is a real button */
