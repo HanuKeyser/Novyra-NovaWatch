@@ -20,6 +20,8 @@ for (const [sz, w, h] of SIZES) {
   await tryClick('button:has-text("Add customer"):visible', 'add-customer', async () => { await pg.evaluate(() => { location.hash = '#clients'; }); await pg.waitForTimeout(500); });
   await tryClick('button[aria-label^="Open "]:visible, button:has-text("Juniper")', 'customer-open', async () => { await pg.evaluate(() => { location.hash = '#clients'; }); await pg.waitForTimeout(500); });
   await tryClick('[data-nav=menu]:visible', 'menu');
+  await tryClick('[data-att-more]:visible', 'home-show-more');
+  await tryClick('article.cc:visible', 'customer-open', async () => { await pg.evaluate(() => { location.hash = '#clients'; }); await pg.waitForTimeout(500); });
   await tryClick('.appbar [role=combobox]:visible, .appbar input:visible, [data-nav=search]:visible', 'search');
   await ctx.close();
 }
