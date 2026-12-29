@@ -142,7 +142,7 @@ html.side-mini .side h4{color:transparent} html.side-mini .side h4::after{opacit
 @media (max-width:900px){
   :root{--bar:env(safe-area-inset-top,0px)}
   .appbar{position:relative;height:calc(54px + env(safe-area-inset-top,0px));box-sizing:border-box}
-  .appbar [data-nav="back"],.appbar a.ib[data-top="settings"]{display:none}
+  .appbar a.ib[data-top="settings"]{display:none}
   .side{top:0 !important;bottom:0 !important;height:100dvh !important;z-index:80;width:min(320px,88vw);padding-top:max(14px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px))}
   .scrim{inset:0 !important;z-index:79}
   .side .sq{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:6px;margin-bottom:10px}
@@ -1853,6 +1853,27 @@ table.list tr.faded{opacity:.55}
 .page table.list.prices td:last-child{grid-column:1/-1;order:4;text-align:right}
 }
 @media (max-width:420px){.catpick3 button{gap:8px;padding-inline:8px}.catpick3 .cp-ic{width:30px;height:30px}.catpick3 .cp-t{font-size:11px;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal}}
+
+/* ===== bug pass, Dec 2026 ===== */
+/* phones hide Back and Forward together; tablets keep both */
+@media (max-width:560px){.appbar [data-nav="back"]{display:none}}
+/* summary numbers: the small lines wrap instead of being cut off with "..." */
+.stat .sub,.stat .label{white-space:normal !important;overflow:visible !important;text-overflow:clip !important}
+.stat .sub{line-height:1.35}
+/* panel links like "Content calendar" stay on one line */
+.hp-link{white-space:nowrap;flex:none}
+/* "Show 3 more" on the overview is a real button */
+button.hp-more{display:inline-block;background:none;border:0;padding:6px 2px;margin:-4px 0 0;font:600 14px var(--body);color:var(--spark-soft,#2a5fd6);cursor:pointer;text-align:left}
+button.hp-more:hover{text-decoration:underline}
+button.hp-more:focus-visible{outline:2px solid var(--spark);outline-offset:2px;border-radius:6px}
+/* customers: email and phone start at the same height on every card in a row */
+.page .cc-c{justify-content:flex-start}
+/* the chosen option (Quote or Pro forma, a contact person) is marked on computers too */
+.page .panel .sa-o.on,.page .panel .person.on{box-shadow:inset 3px 0 0 var(--spark2,#2a5bd7) !important;padding-left:12px !important}
+/* tablets: search results get room for full names */
+@media (min-width:761px) and (max-width:1100px){.spop{width:max(100%,380px) !important}}
+/* stock search is wide enough to type in */
+@media (min-width:701px){.st-q{min-width:260px}}
 </style></head><body>
 
 <header class="appbar">
@@ -3013,6 +3034,8 @@ addEventListener('hashchange', route);
 })();
 matchMedia('(max-width:900px)').addEventListener('change', () => { if (view.sub === 'settings') render(); });
 document.addEventListener('click', e => { if (e.target.closest('[data-demo-on]')) setDemo(true); else if (e.target.closest('[data-demo-off]')) setDemo(false); });
+// Overview: show every item that needs attention, not just the first six
+document.addEventListener('click', e => { if (e.target.closest('[data-att-more]')) { view.attAll = !view.attAll; render(); } });
 function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
 function leaveDialog(target) {
   openModal(dlg('Unsaved changes', `<p class="lead">You changed <b>${esc(docNo(view.edit.draft, view.edit.kind))}</b> but haven’t saved it yet. If you leave now, those changes are lost.</p>`,
@@ -3334,10 +3357,12 @@ function homeHTML() {
   return `<div class="head"><div class="actions"><button class="btn" data-add-client>Add customer</button><button class="btn primary" data-new>New quote</button></div></div>
     ${startHTML()}${summaryHTML('home')}
     <div class="home-grid">
-      <section class="panel hp"><header class="hp-h"><h3>Needs your attention</h3>${items.length ? `<span class="hp-count">${items.length}</span>` : ''}</header>${items.length ? `<div class="att-list">${items.slice(0, 6).map(i => `<a href="#${i.h}" class="att-i ${i.tone}"><span class="att-ic">${sicon(i.h.startsWith('invoice') ? 'invoices' : 'quotes')}</span><span class="att-t"><b>${esc(i.t)}</b><span>${esc(i.s)}</span></span><span class="att-d">${fmtDate(i.d)}</span><svg class="att-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`).join('')}</div>${items.length > 6 ? `<p class="hp-more">and ${items.length - 6} more</p>` : ''}` : `<div class="hp-empty"><span class="hp-empty-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><b>You’re all caught up</b><p>Follow-ups, unsent quotes and payments due will show here.</p></div>`}</section>
+      <section class="panel hp"><header class="hp-h"><h3>Needs your attention</h3>${items.length ? `<span class="hp-count">${items.length}</span>` : ''}</header>${items.length ? `<div class="att-list">${items.slice(0, view.attAll ? items.length : 6).map(i => `<a href="#${i.h}" class="att-i ${i.tone}"><span class="att-ic">${sicon(attIcon(i.h))}</span><span class="att-t"><b>${esc(i.t)}</b><span>${esc(i.s)}</span></span><span class="att-d">${fmtDate(i.d)}</span><svg class="att-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>`).join('')}</div>${items.length > 6 ? `<button type="button" class="hp-more" data-att-more aria-expanded="${view.attAll ? 'true' : 'false'}">${view.attAll ? 'Show fewer' : `Show ${items.length - 6} more`}</button>` : ''}` : `<div class="hp-empty"><span class="hp-empty-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><b>You’re all caught up</b><p>Follow-ups, unsent quotes and payments due will show here.</p></div>`}</section>
       <section class="panel hp"><header class="hp-h"><h3>Latest work</h3>${recent.length ? '<a class="hp-link" href="#quotes">All quotes</a>' : ''}</header>${recent.length ? `<div class="wk-list">${recent.map(r => `<a href="#${r.h}" class="wk-i"><span class="wk-ic ${r.h.startsWith('invoice') ? 'inv' : 'quo'}">${sicon(r.h.startsWith('invoice') ? 'invoices' : 'quotes')}</span><span class="wk-t"><b class="num">${esc(r.n)}</b><span>${esc(r.c || 'No customer')}</span></span><span class="wk-r"><b class="num">${money(r.t)}</b><span class="pill ${pillClass(r.st)}">${stLabel(r.st)}</span></span></a>`).join('')}</div>` : `<div class="hp-empty"><span class="hp-empty-ic">${sicon('quotes')}</span><b>No quotes or invoices yet</b><p>Your latest quotes and invoices will show here.</p></div>`}</section>
     </div>${upNextHTML()}`;
 }
+// the icon that matches where an attention item opens (a quote, an invoice, payments, follow-ups, bills or stock)
+function attIcon(h) { const k = String(h).split('-')[0]; return k === 'invoice' ? 'invoices' : k === 'quote' ? 'quotes' : (SIDE_ICONS[k] ? k : 'quotes'); }
 function ageCell(days, done) { if (days == null) return '<td class="r num age">—</td>'; return `<td class="r num age ${done ? 'done' : days > 30 ? 'old' : ''}">${days}d</td>`; }
 const ownerCell = d => { const n = ownerOf(d), me = norm(n) === norm(OWNER.name); return `<td><span class="owner" title="Prepared by ${esc(n)}" ${me ? `style="background:${esc(OWNER.color || AV_COLORS[0])}"` : ''}>${esc(me ? userInitials(OWNER) : initials(n))}</span></td>`; };
 const approvedCell = q => { const a = acceptedBy(q); if (!a) return '<td><span class="nobody" aria-label="Not approved yet">—</span></td>';
