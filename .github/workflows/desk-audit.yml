@@ -1,0 +1,23 @@
+name: Novyra Desk screen audit
+# Takes pictures of every demo screen at phone, tablet and computer sizes (temporary, for the bug pass).
+on:
+  push:
+    branches: [desk-audit, 'desk-fix*']
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - working-directory: tests/audit
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node serve.mjs ../../desk-site 8080 &
+          sleep 2
+          node audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: audit-shots, path: tests/audit/audit-shots }
