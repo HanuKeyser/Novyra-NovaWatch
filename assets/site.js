@@ -267,11 +267,6 @@
     });
     $$(".news-post", feed).slice(12).forEach(function (post) { post.remove(); });
     if (shown) feed.hidden = false;
-    if (now >= Date.parse("2027-01-01T09:00:00+02:00")) {
-      var h1 = $(".page-hero h1"), lead = $(".page-hero .lead");
-      if (h1) { h1.textContent = "Fresh from the studio."; h1.classList.remove("split"); }
-      if (lead) lead.textContent = "Design tips, client work and studio news from Novyra. Follow along on Instagram and LinkedIn.";
-    }
     var grid = $(".news-grid", feed);
     var pack = function () {
       if (!grid || feed.hidden) return;
@@ -311,6 +306,10 @@
       words.forEach(function (w) { if (!w) return; probe.textContent = w; max = Math.max(max, probe.offsetWidth + 2); });
       el.removeChild(probe);
       if (max > avail) el.style.fontSize = Math.floor(parseFloat(cs.fontSize) * avail / max * 0.98) + "px";
+      if (el.classList.contains("foot-big")) {
+        var d = el.style.display; el.style.display = "inline-block"; var real = el.offsetWidth; el.style.display = d;
+        if (real > avail) el.style.fontSize = Math.floor(parseFloat(getComputedStyle(el).fontSize) * avail / real * 0.98) + "px";
+      }
     });
   }
   var raf = 0, queue = function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); };
@@ -496,6 +495,7 @@
   $$(".foot-big").forEach(function (fb) {
     var txt = fb.textContent; fb.textContent = "";
     txt.split("").forEach(function (ch) { var s = document.createElement("span"); s.className = "l"; s.textContent = ch === " " ? "\u00a0" : ch; fb.appendChild(s); });
+    window.dispatchEvent(new Event("resize"));
     if (!reduce && "IntersectionObserver" in window) {
       var fo = new IntersectionObserver(function (es) { if (!es[0].isIntersecting) return; fo.disconnect();
         $$(".l", fb).forEach(function (l, i) { setTimeout(function () { l.classList.add("up"); setTimeout(function () { l.classList.remove("up"); }, 380); }, i * 45); });

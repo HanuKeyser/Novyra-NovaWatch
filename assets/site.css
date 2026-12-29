@@ -744,3 +744,29 @@ canvas.silk{position:absolute;inset:0;width:100%;height:100%;display:block;point
 .pin-track.folders li:nth-child(3) .top{background:linear-gradient(150deg,#2a5fd6 0%,#5b9bff 55%,#bcd7ff 100%)!important}
 .pin-track.folders li:nth-child(4) .top{background:linear-gradient(150deg,#1d3a8a 0%,#0b0f1e 55%,#3b82f6 100%)!important}
 @media (max-width:560px){.bm{min-height:230px}}
+
+/* Fixes 2026-12-29 */
+/* Rising headings: room for letters that hang below the line (g, j, p, y) */
+.split .w{padding-bottom:.24em;margin-bottom:-.24em}
+/* Footer: the big line sits above the bottom bar instead of running into it */
+.foot-big{transform:none;margin-bottom:clamp(18px,2.4vw,34px);font-size:clamp(24px,9.6vw,190px)}
+.foot-bottom{background:var(--band)}
+.foot-bottom .wrap{padding-right:calc(var(--g) + 64px)!important}
+.site-foot canvas.silk{opacity:.6}
+.foot-top a[href^="https://wa.me"]{white-space:nowrap}
+@media (max-width:640px){
+  .foot-top>div:nth-child(3){order:3;grid-column:1/-1}
+  .foot-top>div:nth-child(4){order:2}
+  .foot-bottom .wrap{padding-right:var(--g)!important;padding-bottom:64px}
+}
+/* Package lists: no dot left hanging at the end of a line */
+.pkg ul{margin-left:-28px;clip-path:inset(-4px -4px -4px 28px)}
+.pkg li:not(:last-child)::after{content:none}
+.pkg li::before{content:"";display:inline-block;width:4px;height:4px;margin:0 12px;border-radius:50%;background:var(--spark);vertical-align:middle}
+/* Price cards: every big line fits on one line and they share one size */
+.bm{container-type:inline-size}
+.bm b{font-size:min(clamp(40px,4.6vw,76px),13cqi)}
+/* Step cards: titles take the same room, so the text under them lines up */
+@media (min-width:901px){.js .pin.live .pin-track.folders h3{min-height:calc(2em * .98)}}
+.bm p{min-height:4.5em}
+@media (max-width:560px){.bm p{min-height:0}}
