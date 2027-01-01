@@ -5,7 +5,7 @@ const BASE = process.env.BASE || 'http://localhost:8080';
 const OUT = 'deep-shots'; mkdirSync(OUT, { recursive: true });
 const SIZES = [['phone', 390, 844], ['tablet', 820, 1180], ['computer', 1440, 900]];
 const ACTIONS = [
-  ['followups', 'Add note or follow-up'], ['stock', 'Add item'], ['payments', 'Record payment'], ['payments', 'Send report'],
+  ['followups', 'Add note'], ['stock', 'Add stock item'], ['payments', 'Record payment'], ['payments', 'Send payments report'],
   ['bills', 'Add bill'], ['bills', 'Add supplier'], ['expenses', 'Add expense'], ['calendar', 'Add post'], ['team', 'Add team member'],
   ['payroll', 'New payslip'], ['payroll', 'Prepare payslips'], ['prices', 'Edit prices'], ['clients', 'Add customer'], ['home', 'New quote'],
   ['plans', null, 'tbody tr'], ['clients', null, 'article.cc'], ['expenses', null, 'tr[data-expense]'], ['bills', null, 'tbody tr'], ['stock', null, 'tbody tr'],
