@@ -3123,10 +3123,14 @@ function placePageActions(main) {
   const slot = $('#pageact'); if (!slot) return; slot.innerHTML = '';
   if (!main || matchMedia('(max-width:760px)').matches) return;
   const h = main.querySelector(':scope > .head'); if (!h) return;
-  [...h.querySelectorAll(':scope > .btn, :scope > .actions > *')].forEach(el => slot.appendChild(el));
-  h.remove();
+  // on tablets and small laptops the top bar only has room for the main button, so the others stay on the page
+  const narrow = matchMedia('(max-width:1180px)').matches;
+  [...h.querySelectorAll(':scope > .btn, :scope > .actions > *')].filter(el => !narrow || el.classList.contains('primary')).forEach(el => slot.appendChild(el));
+  h.querySelectorAll(':scope > .actions').forEach(a => { if (!a.children.length) a.remove(); });
+  if (!h.querySelector('.btn, button, a, select, input')) h.remove();
 }
 matchMedia('(max-width:760px)').addEventListener('change', () => render());
+matchMedia('(max-width:1180px)').addEventListener('change', () => render());
 /* ---------- summary + lists ---------- */
 function summaryHTML(kind) {
   const k = kind || view.tab, ym = todayIso().slice(0, 7);
