@@ -1,0 +1,754 @@
+[
+ {
+  "sz": "phone",
+  "name": "01-followups-Add-note",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "02-stock-Add-stock-item",
+  "errs": [],
+  "dialog": true,
+  "title": "Add stock item",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "03-payments-Record-payment",
+  "errs": [],
+  "dialog": true,
+  "title": "Record payment",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "04-payments-Send-payments-report",
+  "errs": [],
+  "dialog": true,
+  "title": "Send payments report",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "05-bills-Add-bill",
+  "errs": [],
+  "dialog": true,
+  "title": "Add bill",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "06-bills-Add-supplier",
+  "errs": [],
+  "dialog": true,
+  "title": "Add supplier",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "07-expenses-Add-expense",
+  "errs": [],
+  "dialog": true,
+  "title": "Add expense",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "08-calendar-Add-post",
+  "errs": [],
+  "dialog": true,
+  "title": "Add post",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "09-team-Add-team-member",
+  "errs": [],
+  "dialog": true,
+  "title": "Add team member",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "10-payroll-New-payslip",
+  "errs": [],
+  "dialog": true,
+  "title": "New payslip",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "11-payroll-Prepare-payslips",
+  "errs": [],
+  "dialog": true,
+  "title": "Prepare payslips",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "12-prices-Edit-prices",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "13-clients-Add-customer",
+  "errs": [],
+  "dialog": true,
+  "title": "Add customer",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "14-home-New-quote",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "15-plans-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Monthly billing",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "16-clients-article-cc",
+  "errs": [],
+  "dialog": true,
+  "title": "Customer details",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "17-expenses-tr-data-expense-",
+  "errs": [],
+  "dialog": true,
+  "title": "Expense",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "18-bills-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Bill",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "19-stock-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Stock item",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "20-payroll-tbody-tr",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": [
+   "past right edge: DIV Download PDFChange this payslipTurns it "
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "21-home-button-un-i",
+  "errs": [],
+  "dialog": true,
+  "title": "Edit post",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "22-calendar--cal-i-cal-post-data-cal",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "23-followups-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Note or follow-up",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "24-quote-q6-Customer-link",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "25-quote-q6-summary",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "26-invoice-i2-Record-payment",
+  "errs": [],
+  "dialog": true,
+  "title": "Record payment",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "27-invoice-i2-summary",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "28-quote-q9-button-has-text-Add-item",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": [
+   "past right edge: DIV Email to customerWhatsAppCustomer linkDo"
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "29-home--head-data-new-data-new-",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "30-settings-page",
+  "errs": [],
+  "dialog": true,
+  "title": "Unsaved changes",
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "31-profile-page",
+  "errs": [],
+  "dialog": true,
+  "title": "Unsaved changes",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "01-followups-Add-note",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "02-stock-Add-stock-item",
+  "errs": [],
+  "dialog": true,
+  "title": "Add stock item",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "03-payments-Record-payment",
+  "errs": [],
+  "dialog": true,
+  "title": "Record payment",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "04-payments-Send-payments-report",
+  "errs": [],
+  "dialog": true,
+  "title": "Send payments report",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "05-bills-Add-bill",
+  "errs": [],
+  "dialog": true,
+  "title": "Add bill",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "06-bills-Add-supplier",
+  "errs": [],
+  "dialog": true,
+  "title": "Add supplier",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "07-expenses-Add-expense",
+  "errs": [],
+  "dialog": true,
+  "title": "Add expense",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "08-calendar-Add-post",
+  "errs": [],
+  "dialog": true,
+  "title": "Add post",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "09-team-Add-team-member",
+  "errs": [],
+  "dialog": true,
+  "title": "Add team member",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "10-payroll-New-payslip",
+  "errs": [],
+  "dialog": true,
+  "title": "New payslip",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "11-payroll-Prepare-payslips",
+  "errs": [],
+  "dialog": true,
+  "title": "Prepare payslips",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "12-prices-Edit-prices",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "13-clients-Add-customer",
+  "errs": [],
+  "dialog": true,
+  "title": "Add customer",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "14-home-New-quote",
+  "errs": [],
+  "dialog": true,
+  "title": "New quote",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "15-plans-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Monthly billing",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "16-clients-article-cc",
+  "errs": [],
+  "dialog": true,
+  "title": "Customer details",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "17-expenses-tr-data-expense-",
+  "errs": [],
+  "dialog": true,
+  "title": "Expense",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "18-bills-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Bill",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "19-stock-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Stock item",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "20-payroll-tbody-tr",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": [
+   "past right edge: DIV Download PDFChange this payslipTurns it "
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "21-home-button-un-i",
+  "errs": [],
+  "dialog": true,
+  "title": "Edit post",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "22-calendar--cal-i-cal-post-data-cal",
+  "errs": [],
+  "dialog": true,
+  "title": "Edit post",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "23-followups-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Note or follow-up",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "24-quote-q6-Customer-link",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "25-quote-q6-summary",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "26-invoice-i2-Record-payment",
+  "errs": [],
+  "dialog": true,
+  "title": "Record payment",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "27-invoice-i2-summary",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "28-quote-q9-button-has-text-Add-item",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": [
+   "past right edge: DIV Email to customerWhatsAppCustomer linkDo"
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "29-home--head-data-new-data-new-",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "30-settings-page",
+  "errs": [],
+  "dialog": true,
+  "title": "Unsaved changes",
+  "issues": []
+ },
+ {
+  "sz": "tablet",
+  "name": "31-profile-page",
+  "errs": [],
+  "dialog": true,
+  "title": "Unsaved changes",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "01-followups-Add-note",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "02-stock-Add-stock-item",
+  "errs": [],
+  "dialog": true,
+  "title": "Add stock item",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "03-payments-Record-payment",
+  "errs": [],
+  "dialog": true,
+  "title": "Record payment",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "04-payments-Send-payments-report",
+  "errs": [],
+  "dialog": true,
+  "title": "Send payments report",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "05-bills-Add-bill",
+  "errs": [],
+  "dialog": true,
+  "title": "Add bill",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "06-bills-Add-supplier",
+  "errs": [],
+  "dialog": true,
+  "title": "Add supplier",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "07-expenses-Add-expense",
+  "errs": [],
+  "dialog": true,
+  "title": "Add expense",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "08-calendar-Add-post",
+  "errs": [],
+  "dialog": true,
+  "title": "Add post",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "09-team-Add-team-member",
+  "errs": [],
+  "dialog": true,
+  "title": "Add team member",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "10-payroll-New-payslip",
+  "errs": [],
+  "dialog": true,
+  "title": "New payslip",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "11-payroll-Prepare-payslips",
+  "errs": [],
+  "dialog": true,
+  "title": "Prepare payslips",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "12-prices-Edit-prices",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "13-clients-Add-customer",
+  "errs": [],
+  "dialog": true,
+  "title": "Add customer",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "14-home-New-quote",
+  "errs": [],
+  "dialog": true,
+  "title": "New quote",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "15-plans-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Monthly billing",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "16-clients-article-cc",
+  "errs": [],
+  "dialog": true,
+  "title": "Customer details",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "17-expenses-tr-data-expense-",
+  "errs": [],
+  "dialog": true,
+  "title": "Expense",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "18-bills-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Bill",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "19-stock-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Stock item",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "20-payroll-tbody-tr",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "21-home-button-un-i",
+  "errs": [],
+  "dialog": true,
+  "title": "Edit post",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "22-calendar--cal-i-cal-post-data-cal",
+  "errs": [],
+  "dialog": true,
+  "title": "Edit post",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "23-followups-tbody-tr",
+  "errs": [],
+  "dialog": true,
+  "title": "Note or follow-up",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "24-quote-q6-Customer-link",
+  "errs": [],
+  "dialog": true,
+  "title": "Customer link",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "25-quote-q6-summary",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "26-invoice-i2-Record-payment",
+  "errs": [],
+  "dialog": true,
+  "title": "Record payment",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "27-invoice-i2-summary",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "28-quote-q9-button-has-text-Add-item",
+  "errs": [],
+  "dialog": false,
+  "title": "",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "29-home--head-data-new-data-new-",
+  "errs": [],
+  "issues": [
+   "could not open: locator.click: Timeout 4000ms exceeded."
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "30-settings-page",
+  "errs": [],
+  "dialog": true,
+  "title": "Unsaved changes",
+  "issues": []
+ },
+ {
+  "sz": "computer",
+  "name": "31-profile-page",
+  "errs": [],
+  "dialog": true,
+  "title": "Unsaved changes",
+  "issues": []
+ }
+]

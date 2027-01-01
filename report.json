@@ -1,0 +1,678 @@
+[
+ {
+  "sz": "phone",
+  "name": "home",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "clients",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "followups",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "quotes",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "prices",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "stock",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "invoices",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "payments",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "bills",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "plans",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "expenses",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "reports",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "calendar",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "company",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "team",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "payroll",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "settings",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "profile",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "quote-q9",
+  "errs": [],
+  "issues": [
+   "past right edge: div.mm \"WhatsAppCustomer linkDownload PDFMark as\" right=583"
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "quote-q6",
+  "errs": [],
+  "issues": [
+   "past right edge: div.mm \"UnlockWhatsAppCustomer linkDownload PDFM\" right=583"
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "quote-q8",
+  "errs": [],
+  "issues": [
+   "past right edge: div.mm \"UnlockCustomer linkDownload PDFCreate in\" right=583"
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "invoice-i2",
+  "errs": [],
+  "issues": [
+   "past right edge: div.mm \"UnlockWhatsAppDownload PDFPayment remind\" right=583"
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "invoice-i1",
+  "errs": [],
+  "issues": [
+   "past right edge: div.mm \"UnlockDownload PDFSend receiptCancel inv\" right=583"
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "new-quote",
+  "issues": [
+   "could not open: locator.click: Timeout 3000ms exceeded."
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "add-customer",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "customer-open",
+  "issues": [
+   "could not open: locator.click: Timeout 3000ms exceeded."
+  ]
+ },
+ {
+  "sz": "phone",
+  "name": "menu",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "home-show-more",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "customer-open",
+  "errs": [],
+  "issues": []
+ },
+ {
+  "sz": "phone",
+  "name": "search",
+  "issues": [
+   "could not open: locator.click: Timeout 3000ms exceeded."
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "home",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "clients",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "followups",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "quotes",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "prices",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "stock",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "invoices",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "payments",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "bills",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "plans",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "expenses",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "reports",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "calendar",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "company",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "team",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "payroll",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "settings",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "profile",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "quote-q9",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\"",
+   "past right edge: div.mm \"WhatsAppCustomer linkDownload PDFMark as\" right=1011"
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "quote-q6",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\"",
+   "past right edge: div.mm \"UnlockWhatsAppCustomer linkDownload PDFM\" right=1011"
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "quote-q8",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\"",
+   "past right edge: div.mm \"UnlockCustomer linkDownload PDFCreate in\" right=1011"
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "invoice-i2",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\"",
+   "past right edge: div.mm \"UnlockWhatsAppDownload PDFPayment remind\" right=1011"
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "invoice-i1",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\"",
+   "past right edge: div.mm \"UnlockDownload PDFSend receiptCancel inv\" right=1011"
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "new-quote",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "add-customer",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "customer-open",
+  "issues": [
+   "could not open: locator.click: Timeout 3000ms exceeded."
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "menu",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "home-show-more",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "customer-open",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "tablet",
+  "name": "search",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "home",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "clients",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "followups",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "quotes",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "prices",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "stock",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "invoices",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "payments",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "bills",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "plans",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "expenses",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "reports",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "calendar",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "company",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "team",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "payroll",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "settings",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "profile",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "quote-q9",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "quote-q6",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "quote-q8",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "invoice-i2",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "invoice-i1",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "new-quote",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "add-customer",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "customer-open",
+  "issues": [
+   "could not open: locator.click: Timeout 3000ms exceeded."
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "menu",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "home-show-more",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "customer-open",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ },
+ {
+  "sz": "computer",
+  "name": "search",
+  "errs": [],
+  "issues": [
+   "text cut off: span.vh \"Search\""
+  ]
+ }
+]
