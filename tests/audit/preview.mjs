@@ -26,7 +26,9 @@ for (const [name, w, h, route, a] of SHOTS) {
   await pg.addInitScript(() => { try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('no')) } }); } catch {} });
   try {
     await pg.goto(BASE + '/demo#' + route, { waitUntil: 'networkidle' }); await pg.waitForTimeout(1200);
-    if (a.act) { await pg.evaluate(x => document.querySelector(`[data-act="${x}"]`).click(), a.act); await pg.waitForTimeout(600); }
+    if (a.act) { await pg.evaluate(r => { const Q = r.startsWith('quote'), id = r.split('-')[1]; const d = (Q ? state.quotes : state.invoices).find(x => x.id === id); const m = emailDraft(d, Q);
+      const box = document.createElement('pre'); box.id = 'mailprev'; box.style.cssText = 'position:fixed;inset:20px;z-index:99999;background:#fff;padding:24px;font:15px/1.5 system-ui;white-space:pre-wrap;border:1px solid #ccc;overflow:auto';
+      box.textContent = 'Subject: ' + m.subject + '\n\n' + m.body; document.body.appendChild(box); }, route); await pg.waitForTimeout(300); await pg.locator('#mailprev').screenshot({ path: `${OUT}/${name}.png` }); console.log('ok', name); await ctx.close(); continue; }
     if (a.text) { let done = false; for (const t of a.text) { const b = pg.getByRole('button', { name: t, exact: true }).filter({ visible: true }).first(); if (await b.count()) { await b.click(); done = true; break; } } if (!done) throw new Error('no button'); await pg.waitForTimeout(700); }
     if (a.sel) { await pg.locator(a.sel).filter({ visible: true }).first().click(); await pg.waitForTimeout(700); }
     const dlg = pg.locator('#modal:not([hidden]) .dialog').first();
