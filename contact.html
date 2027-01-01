@@ -113,13 +113,13 @@
     e.preventDefault();
     var g = function (id) { return document.getElementById(id); };
     var name = g("c-name").value.trim(), email = g("c-email").value.trim(), msg = g("c-message").value.trim();
-    if (!name || !email || !msg) { say("Please fill in your name, email and a short message."); return; }
+    if (!name || !email || !msg) { say("Fill in your name, email and a short message."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("That email address doesn't look right. Check it and try again."); g("c-email").focus(); return; }
     if (!g("c-consent").checked) { say("Tick the box to let Novyra use your details to reply."); return; }
     say("Sending...", true);
     fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
       .then(function (r) { if (r.ok) { form.reset(); say("Thanks, your enquiry is in. Novyra will reply within 1 working day.", true); } else { throw new Error(); } })
-      .catch(function () { say("The form couldn't send right now. Please message Novyra on WhatsApp: 063 886 3779."); });
+      .catch(function () { say("The form couldn't send right now. Message Novyra on WhatsApp on 063 886 3779 instead."); });
   });
 })();
 </script>

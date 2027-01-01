@@ -80,7 +80,7 @@
     <p class="note">Tap Add to quote on any package.</p>
     <ul class="q-list" id="q-list"></ul>
     <p class="q-empty" id="q-empty">Nothing added yet.</p>
-    <div class="q-total"><span>Estimated total</span><b id="q-total">R0</b></div>
+    <div class="q-total"><span id="q-total-label">Estimated total</span><b id="q-total">R0</b></div><div class="q-total q-monthly" id="q-monthly-row" hidden><span>Per month</span><b id="q-monthly">R0</b></div>
     <form id="q-form" novalidate>
       <label class="field"><span>Your name</span><input id="q-name" autocomplete="name" required></label>
       <label class="field"><span>Business name</span><input id="q-company" autocomplete="organization"></label>
@@ -119,7 +119,7 @@
   var fmt = function (n) { return "R" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
   var g = function (id) { return document.getElementById(id); };
   var list = g("q-list"), empty = g("q-empty"), total = g("q-total"), err = g("q-error"), bar = g("quote-bar"), qbCount = g("qb-count"), qbTotal = g("qb-total");
-  var quoteInView = false;
+  var quoteInView = false, totalText = "R0";
   function sync() {
     document.querySelectorAll(".pkg").forEach(function (card) {
       var on = cart.some(function (i) { return i.name === card.dataset.name; });
@@ -137,9 +137,9 @@
     return [m, q, p];
   }
   function render() {
-    list.innerHTML = ""; var sum = 0;
+    list.innerHTML = ""; var once = 0, monthly = 0;
     cart.forEach(function (item, idx) {
-      var line = lineTotal(item); sum += line;
+      var line = lineTotal(item); if (item.unit === "per month") monthly += line; else once += line;
       var li = document.createElement("li"); li.className = "q-item";
       var name = document.createElement("strong"); name.textContent = item.name + (item.unit === "per month" ? " (monthly)" : "");
       var amt = document.createElement("span"); amt.className = "amt"; amt.textContent = fmt(line);
@@ -149,13 +149,19 @@
       else { var u = document.createElement("span"); u.textContent = item.unit ? item.unit : (item.from ? "starting price" : "once-off"); ctrl.append(u); }
       var rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.textContent = "Remove"; rm.onclick = function () { cart.splice(idx, 1); render(); };
       ctrl.append(rm); li.append(name, amt, ctrl);
-      if (item.extraPost && item.extras > 0) { var bx = document.createElement("small"); bx.className = "q-break"; bx.textContent = fmt(item.price) + " + " + item.extras + " \u00d7 " + fmt(item.extraPost) + " extra post" + (item.extras === 1 ? "" : "s") + " a month"; li.append(bx); }
-      if (item.extra && item.qty > 1) { var br = document.createElement("small"); br.className = "q-break"; br.textContent = fmt(item.price) + " first person + " + (item.qty - 1) + " \u00d7 " + fmt(item.extra); li.append(br); }
+      if (item.extraPost && item.extras > 0) { var bx = document.createElement("small"); bx.className = "q-break"; bx.textContent = fmt(item.price) + " + " + item.extras + " \u00d7 " + fmt(item.extraPost) + " extra post" + (item.extras === 1 ? "" : "s") + " per month"; li.append(bx); }
+      if (item.extra && item.qty > 1) { var br = document.createElement("small"); br.className = "q-break"; br.textContent = fmt(item.price) + " for the first person + " + (item.qty - 1) + " \u00d7 " + fmt(item.extra); li.append(br); }
       list.append(li);
     });
-    empty.hidden = cart.length > 0; total.textContent = fmt(sum);
+    empty.hidden = cart.length > 0;
+    var both = once > 0 && monthly > 0;
+    g("q-total-label").textContent = both ? "Once-off" : (monthly ? "Estimated total per month" : "Estimated total");
+    total.textContent = fmt(both || !monthly ? once : monthly);
+    g("q-monthly").textContent = fmt(monthly); g("q-monthly-row").hidden = !both;
+    totalText = both ? fmt(once) + " once-off, plus " + fmt(monthly) + " per month" : (monthly ? fmt(monthly) + " per month" : fmt(once));
     var n = cart.reduce(function (t, i) { return t + (i.qtyable ? i.qty : 1); }, 0);
-    qbCount.textContent = n + (n === 1 ? " item" : " items") + " in your quote"; qbTotal.textContent = fmt(sum);
+    qbCount.textContent = both ? "+ " + fmt(monthly) + " per month, " + n + " items" : n + (n === 1 ? " item" : " items") + " in your quote";
+    qbTotal.textContent = both ? fmt(once) : (monthly ? fmt(monthly) + " per month" : fmt(once));
     updateBar(); sync();
   }
   function updateBar() {
@@ -183,7 +189,7 @@
     cart.forEach(function (i) {
       msg += "- " + i.name + (i.qtyable ? " x" + i.qty : "") + (i.extraPost && i.extras ? " + " + i.extras + " extra post" + (i.extras === 1 ? "" : "s") + " per month" : "") + ": " + fmt(lineTotal(i)) + (i.extra && i.qty > 1 ? " (" + fmt(i.price) + " + " + (i.qty - 1) + " x " + fmt(i.extra) + ")" : "") + (i.extraPost && i.extras ? " (" + fmt(i.price) + " + " + i.extras + " x " + fmt(i.extraPost) + ")" : "") + (i.unit === "per month" ? " per month" : "") + "\n";
     });
-    msg += "\nEstimated total: " + total.textContent + "\n\nName: " + name;
+    msg += "\nEstimated total: " + totalText + "\n\nName: " + name;
     if (company) msg += "\nBusiness: " + company;
     if (notes) msg += "\nNotes: " + notes;
     var a = document.createElement("a"); a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); a.target = "_blank"; a.rel = "noopener";
