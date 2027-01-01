@@ -22,6 +22,11 @@ jobs:
           node audit.mjs
           node deep.mjs || true
           mv deep-shots audit-shots/deep
+          git fetch -q origin main && git worktree add -q /tmp/before FETCH_HEAD
+          node serve.mjs /tmp/before/desk-site 8081 &
+          sleep 2
+          node preview.mjs http://localhost:8081 audit-shots/preview/before || true
+          node preview.mjs http://localhost:8080 audit-shots/preview/after || true
       - name: Save the pictures to the desk-audit-shots branch
         if: always()
         run: |
