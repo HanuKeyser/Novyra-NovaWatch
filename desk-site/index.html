@@ -1869,9 +1869,12 @@ table.list tr.faded{opacity:.55}
 .rolecard{box-shadow:none !important;border-radius:0 !important;background:transparent !important;border-top:1px solid var(--line);padding:14px 4px 14px 12px !important}
 .rolecard:last-child{border-bottom:1px solid var(--line)}
 .rolecard:has(input:checked){box-shadow:inset 3px 0 0 var(--spark2,#2a5bd7) !important;background:transparent !important}
-.catpick3{gap:0 16px !important}
-.catpick3 button{border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;transform:none !important}
-.catpick3 button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--c) !important;background:transparent !important}
+.roles{display:grid !important;grid-template-columns:minmax(0,1fr) !important}
+.catpick3{gap:4px !important}
+.catpick3 button{border:0 !important;border-radius:12px !important;background:transparent !important;box-shadow:none !important;transform:none !important}
+.catpick3 button[aria-pressed=true]{background:#eef3ff !important;box-shadow:none !important}
+.acc-grid{gap:0 20px !important}
+.acc-grid .chk{border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;padding:11px 2px !important}
 /* ===== bug pass, Dec 2026 ===== */
 /* phones hide Back and Forward together; tablets keep both */
 @media (max-width:560px){.appbar [data-nav="back"]{display:none}}
