@@ -1,0 +1,31 @@
+name: Novyra Desk screen audit
+# Takes pictures of every demo screen at phone, tablet and computer sizes (temporary, for the bug pass).
+on:
+  push:
+    branches: [desk-audit, 'desk-fix*']
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - working-directory: tests/audit
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+          node serve.mjs ../../desk-site 8080 &
+          sleep 2
+          node audit.mjs
+          node deep.mjs || true
+          mv deep-shots audit-shots/deep
+      - name: Save the pictures to the desk-audit-shots branch
+        if: always()
+        run: |
+          cd tests/audit/audit-shots
+          git init -q -b desk-audit-shots && git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -qm "Audit pictures for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" desk-audit-shots
