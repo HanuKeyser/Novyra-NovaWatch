@@ -1854,6 +1854,24 @@ table.list tr.faded{opacity:.55}
 }
 @media (max-width:420px){.catpick3 button{gap:8px;padding-inline:8px}.catpick3 .cp-ic{width:30px;height:30px}.catpick3 .cp-t{font-size:11px;letter-spacing:-.01em;overflow-wrap:normal;word-break:normal}}
 
+
+/* ===== run-through, Jan 2027 ===== */
+/* payslip lines: the type list shows its arrow, so it doesn't look like a second name box */
+.prow select,.pline select{background-color:var(--ink2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6478' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:16px 16px;padding-right:32px !important}
+/* no cards inside cards: choices and lines sit as flat rows with thin lines between them */
+.plat-grid{gap:0 24px !important}
+.plat{border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;padding:12px 2px !important}
+.plat:has(input:checked){background:transparent !important}
+.plan-items{gap:0 !important}
+.pi{border:0 !important;border-top:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;padding:12px 0 !important}
+.pi:last-child{border-bottom:1px solid var(--line) !important}
+.roles{gap:0 !important}
+.rolecard{box-shadow:none !important;border-radius:0 !important;background:transparent !important;border-top:1px solid var(--line);padding:14px 4px 14px 12px !important}
+.rolecard:last-child{border-bottom:1px solid var(--line)}
+.rolecard:has(input:checked){box-shadow:inset 3px 0 0 var(--spark2,#2a5bd7) !important;background:transparent !important}
+.catpick3{gap:0 16px !important}
+.catpick3 button{border:0 !important;border-bottom:1px solid var(--line) !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;transform:none !important}
+.catpick3 button[aria-pressed=true]{box-shadow:inset 3px 0 0 var(--c) !important;background:transparent !important}
 /* ===== bug pass, Dec 2026 ===== */
 /* phones hide Back and Forward together; tablets keep both */
 @media (max-width:560px){.appbar [data-nav="back"]{display:none}}
@@ -2359,7 +2377,7 @@ const okUser = v => /^[a-z0-9][a-z0-9._-]{2,29}$/.test(v);
 const okMail = v => /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(v);
 // the starting password is the business's name in small letters, without spaces (Firebase needs 6 or more characters)
 const startPassword = name => { const p = String(name || '').toLowerCase().replace(/[^a-z0-9]/g, ''); return p.length >= 6 ? p : (p + 'desk').padEnd(6, '1'); };
-const deskName = () => SLUG ? ((COMPANY() || {}).name || BN()) : 'Novyra';
+const deskName = () => SLUG ? ((COMPANY() || {}).name || BN()) : DEMO ? BN() : 'Novyra';
 // makes the person's account without signing you out (in a preview, nothing is created)
 const makeLogin = (username, email, pass, slug) => !DEMO && window.STUDIO && window.STUDIO.createLogin ? window.STUDIO.createLogin(username, email, pass, slug)
   : Promise.resolve({ uid: 'preview-' + Date.now().toString(36), email, username, claim: async () => {} });
@@ -2390,8 +2408,8 @@ const userInitials = u => String(u.initials || initials(u.name) || '?').toUpperC
 const CLIENT_COLORS = ['#2f63d6', '#4f46e5', '#7c3aed', '#c026d3', '#db2777', '#dc2626', '#ea580c', '#b45309', '#16a34a', '#0d9488', '#0284c7', '#475569'];
 const clientLetter = c => { const n = String((c && c.business) || '').replace(/^the\s+/i, '').trim(); const m = n.match(/[A-Za-z0-9]/); return m ? m[0].toUpperCase() : '?'; };
 const clientColor = c => { if (!c) return CLIENT_COLORS[0]; const r = (c.id && state.clients.find(o => o.id === c.id)) || state.clients.find(o => norm(o.business) === norm(c.business)); if (c.avColor || (r && r.avColor)) return c.avColor || r.avColor; let h = 0; for (const ch of norm(c.business)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return CLIENT_COLORS[h % CLIENT_COLORS.length]; };
-const SIGN_DEFAULT = { closing: 'Kind Regards', name: true, title: false, company: true, phone: false, email: false, web: false };
-function signOff(short) { const g = { ...SIGN_DEFAULT, ...(OWNER.sign || {}) }; const cl0 = (g.closing || 'Kind Regards').trim(), L = [/[,.!]$/.test(cl0) ? cl0 : cl0 + ','];
+const SIGN_DEFAULT = { closing: 'Kind regards', name: true, title: false, company: true, phone: false, email: false, web: false };
+function signOff(short) { const g = { ...SIGN_DEFAULT, ...(OWNER.sign || {}) }; const cl0 = (g.closing || 'Kind regards').trim(), L = [/[,.!]$/.test(cl0) ? cl0 : cl0 + ','];
   if (g.name && OWNER.name) L.push(g.title && OWNER.title ? `${OWNER.name}\n${OWNER.title}` : OWNER.name); else if (g.title && OWNER.title) L.push(OWNER.title);
   if (g.company) L.push(BN());
   if (!short) { const c = [g.phone && OWNER.phone, g.email && OWNER.email, g.web && BW()].filter(Boolean); if (c.length) L.push(c.join(' · ')); }
@@ -3772,7 +3790,7 @@ function paymentsHTML() {
       <section class="panel pm-set" style="margin-top:14px"><h3>Who can see Payments</h3>
       <p class="sub">Admins and the owner always can. Tick anyone else who should record payments and see this page.${can('team') ? '' : ' Only the owner or an admin can change this.'}</p>${ppl}</section>`;
   }
-  return `<div class="head"><button class="btn" data-pm-report>Send report</button><button class="btn primary" data-pm-new>Record payment</button></div>${strip}${bar}${tabs}${body}`;
+  return `<div class="head"><button class="btn" data-pm-report>Send payments report</button><button class="btn primary" data-pm-new>Record payment</button></div>${strip}${bar}${tabs}${body}`;
 }
 
 async function pmAddToInvoice(v, pay) {
@@ -3814,7 +3832,7 @@ function payDialog(pre) {
         <label class="field"><span>Note (optional)</span><textarea id="pm-note" rows="2">${esc(x.note)}</textarea></label></section></div></div>`;
   };
   const foot = () => `<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-pm-save>${dep ? 'Match payment' : x.mode === 'invoice' ? 'Record payment' : 'Save as not matched'}</button>`;
-  const draw = () => openModal(dlg(dep ? 'Match payment to an invoice' : 'Record a payment', body(), foot(), 'wide'), m => {
+  const draw = () => openModal(dlg(dep ? 'Match payment to an invoice' : 'Record payment', body(), foot(), 'wide'), m => {
     const over = () => { const sel = open.find(o => o.id === x.invoiceId), el = $('#pm-over', m); if (!el) return; const a = Number($('#pm-amount', m).value) || 0;
       if (x.mode === 'invoice' && sel && a - calc(sel).due > 0.004) { el.hidden = false; el.textContent = `That’s ${money(a - calc(sel).due)} more than is still owed on INV-${sel.number}. Check the amount.`; } else el.hidden = true; };
     $$('[data-pm-mode]', m).forEach(b => b.addEventListener('click', () => { read(m); x.mode = b.dataset.pmMode; draw(); }));
@@ -3874,7 +3892,7 @@ function pmReportDialog() {
   const c = pmCfg(), rows = pmRows(view.pmRange || 'new', view.pmDate), label = pmRangeLabel();
   let withWaiting = c.waiting !== false;
   const parse = s => [...new Set(String(s || '').split(/[\s,;]+/).map(e => e.trim()).filter(Boolean))];
-  openModal(dlg('Send the payments report', `<p class="sub" style="margin:0 0 10px">${esc(label)} · ${rows.length} payment${rows.length === 1 ? '' : 's'}, ${money(pmSum(rows))}. Change the period on the Received tab first if you want a different one.</p>
+  openModal(dlg('Send payments report', `<p class="sub" style="margin:0 0 10px">${esc(label)} · ${rows.length} payment${rows.length === 1 ? '' : 's'}, ${money(pmSum(rows))}. Change the period on the Received tab first if you want a different one.</p>
     <label class="field"><span>Send to</span><textarea id="pr-to" rows="2" placeholder="finance@… , team@…">${esc((c.to || []).join(', '))}</textarea></label>
     <label class="chk"><input type="checkbox" id="pr-wait" ${withWaiting ? 'checked' : ''}><span>Include invoices still waiting for payment</span></label>
     <label class="field"><span>Message (you can change it)</span><textarea id="pr-text" rows="16" class="pm-mono">${esc(pmReportText(rows, label, withWaiting))}</textarea></label>
@@ -4027,7 +4045,7 @@ function fuDialog(pre) {
     <div class="ccol"><section class="cbox"><label class="field"><span>Follow up on (optional)</span><input id="fu-d" type="date" value="${esc(x.due)}"></label>
     <div class="pm-quick">${quick.map(([l, n]) => `<button type="button" class="chipbtn" data-fu-q="${n}">${l}</button>`).join('')}<button type="button" class="chipbtn" data-fu-q="0">No date, just a note</button></div>
     <p class="sub" style="margin:0">With a date it shows on your Overview when it’s due. Without one it’s kept as a note.</p></section></div></div>`,
-    `${old ? '<button class="btn ghost danger" data-fu-del style="margin-right:auto">Delete</button>' : ''}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-fu-save>${old ? 'Save changes' : 'Save'}</button>`, 'wide'), m => {
+    `${old ? '<button class="btn ghost danger" data-fu-del style="margin-right:auto">Delete note</button>' : ''}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-fu-save>${old ? 'Save changes' : 'Add note'}</button>`, 'wide'), m => {
     $$('[data-fu-q]', m).forEach(b => b.addEventListener('click', () => { const n = Number(b.dataset.fuQ); $('#fu-d', m).value = n ? addDays(todayIso(), n) : ''; }));
     const del = $('[data-fu-del]', m); if (del) del.addEventListener('click', () => mConfirm('Delete this', 'Delete this note or follow-up?', 'Delete', async () => { await db.collection('followups').doc(old.id).delete(); toast('Deleted'); }));
     $('[data-fu-save]', m).addEventListener('click', async ev => {
@@ -4174,7 +4192,7 @@ function stockHTML() {
   const rows = list.map(i => { const st = stState(i);
     return `<tr data-stock="${i.id}" tabindex="0"><td><div class="client">${esc(i.name)}</div>${i.sku ? `<div class="sub">${esc(i.sku)}</div>` : ''}</td><td class="num">${i.cost ? money(i.cost) : '—'}</td><td class="num">${Number(i.min) > 0 ? fmtQty(Number(i.min)) : '—'}</td><td><span class="pill ${st.k}">${st.l}</span></td><td class="r num"><b>${fmtQty(stQty(i))}</b> <span class="sub">${esc(i.unit || '')}</span></td></tr>`; });
   const tools = `<div class="pm-rangesel"><input type="search" id="st-q" class="st-q" placeholder="Search stock" value="${esc(view.stq || '')}" aria-label="Search stock"><select id="st-f" aria-label="Show"><option value="all" ${f === 'all' ? 'selected' : ''}>All items</option><option value="low" ${f === 'low' ? 'selected' : ''}>Low or out of stock</option></select></div>`;
-  return `<div class="head"><button class="btn primary" data-st-new>Add item</button></div>
+  return `<div class="head"><button class="btn primary" data-st-new>Add stock item</button></div>
     <section class="strip three" aria-label="Summary">${mStat('Items', all.length, all.length === 1 ? '1 item in your stock list' : `${all.length} items in your stock list`)}${mStat('Low or out', low.length, low.length ? 'Needs ordering' : 'Nothing running low', low.length ? 'warn' : '')}${mStat('Stock value', money0(value), 'Quantity times cost price', 'spark')}</section>
     <div class="toolbar pm-bar"><div></div>${tools}</div>${mTable(['Item', 'Cost price', 'Order at', 'Status', 'In stock'], rows, emptyBox(all.length ? 'No items match' : 'No stock items yet', all.length ? 'Try another search or show all items.' : 'Add the things you keep in stock, with how many you have.'))}`;
 }
@@ -4283,7 +4301,7 @@ function expensesHTML() {
       : emptyBox('No expenses yet', 'Add what you spend, like printing, software or a domain.')}</div>${pg.more}`;
 }
 function expenseDialog(e) {
-  const isNew = !e; let x = e ? clone(e) : { date: todayIso(), amount: '', description: '', category: 'Printing', supplier: '', clientId: '', note: '' };
+  const isNew = !e; let x = e ? clone(e) : { date: todayIso(), amount: '', description: '', category: (!SLUG && !DEMO) ? 'Printing' : 'Other', supplier: '', clientId: '', note: '' };
   openModal(dlg(isNew ? 'Add expense' : 'Expense', `<div class="cgrid"><div class="ccol"><section class="cbox">
       <div class="grid2"><label class="field"><span>Date</span><input id="ex-date" type="date" value="${esc(x.date)}"></label><label class="field"><span>Amount (R)</span><input id="ex-amount" type="number" min="0" step="0.01" value="${esc(x.amount)}" placeholder="0.00" ${isNew ? 'autofocus' : ''}></label></div>
       <label class="field"><span>What was it for?</span><input id="ex-desc" value="${esc(x.description)}" placeholder="For example: 500 business cards"></label>
@@ -4315,7 +4333,7 @@ function userDialog(u) {
       <div class="us-reset"><div><b>Someone else taking over?</b><span class="sub">Change the name, username and email to a new person. They get a fresh sign-in, and everything that was ${esc(firstName(x.name) || 'theirs')}’s moves to them.</span></div><button type="button" class="btn small" data-us-hand>Change person</button></div>
       <div class="us-reset"><div><b>Forgot their password?</b><span class="sub">We email ${esc(x.email)} a link to choose a new one.</span></div><button type="button" class="btn small" data-us-reset>Send reset email</button></div>`}`;
   const read = m => ({ name: $('#us-name', m).value.trim(), role: ($('[name=us-role]:checked', m) || {}).value || 'staff', access: Object.fromEntries($$('[data-acc]', m).map(c => [c.dataset.acc, c.checked])) });
-  openModal(dlg(isNew ? 'Add a team member' : 'Team member', body(), `${isNew ? '' : '<button class="btn ghost danger" data-us-del style="margin-right:auto">Remove</button>'}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-us-save>${isNew ? 'Add person' : 'Save'}</button>`), m => {
+  openModal(dlg(isNew ? 'Add team member' : 'Team member', body(), `${isNew ? '' : '<button class="btn ghost danger" data-us-del style="margin-right:auto">Remove</button>'}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-us-save>${isNew ? 'Add team member' : 'Save changes'}</button>`), m => {
     $$('[name=us-role]', m).forEach(r => r.addEventListener('change', () => { $('#us-acc', m).hidden = r.value === 'admin' && r.checked; }));
     $('[data-us-save]', m).addEventListener('click', async e => {
       const r = read(m), now = new Date().toISOString();
@@ -4851,7 +4869,7 @@ function calDialog(it, date) {
   const seeded = CAL_SEED.some(s => s.id === x.id);
   const pf = p => { const c = CAL_PLAT[p], on = (x.platforms || []).includes(p), fl = CAL_FMT[p] || ['Post'];
     return `<div class="cv-pl${on ? ' on' : ''}" data-pl="${p}"><label class="cv-plt"><input type="checkbox" data-ca-p="${p}" ${on ? 'checked' : ''}>${calDot(p)}<span>${p}</span></label>${fl.length > 1 ? `<select class="cv-plf" data-ca-f="${p}" aria-label="${p}: type of post">${fl.map(f => `<option ${calFmt(x, p) === f ? 'selected' : ''}>${f}</option>`).join('')}</select>` : `<span class="cv-plf1">${fl[0]}</span>`}<input type="time" class="cv-plh" data-ca-t="${c.t}" value="${esc(x[c.t] || CAL_DEF_TIME[c.t])}" aria-label="${p} time"></div>`; };
-  openModal(dlg(isNew ? 'Add a post' : 'Edit post', `<div class="cv-form">
+  openModal(dlg(isNew ? 'Add post' : 'Edit post', `<div class="cv-form">
       <div class="cv-fl">
         <label class="field"><span>Post name</span><input id="ca-name" value="${esc(x.name)}" placeholder="For example: Light vs dark mode"></label>
         <label class="field"><span>Date</span><input id="ca-date" type="date" value="${esc(x.date)}" ${calMin() ? `min="${calMin()}-01"` : ''}></label>
@@ -4861,7 +4879,7 @@ function calDialog(it, date) {
         <label class="field"><span class="cv-capl">Caption <em id="ca-cc">${(x.caption || '').length} characters</em></span><textarea id="ca-cap" rows="9" placeholder="Write the caption here">${esc(x.caption)}</textarea></label>
         <div class="cv-capa"><button type="button" class="btn small" data-ca-copy ${x.caption ? '' : 'disabled'}><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy caption</button>${x.slides > 1 ? `<span class="sub">${x.slides} slides</span>` : ''}</div>
       </div></div>`,
-    `${isNew ? '' : `<button class="btn ghost danger" data-ca-del style="margin-right:auto">${seeded ? 'Remove from calendar' : 'Delete'}</button>`}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-ca-save>${isNew ? 'Add post' : 'Save'}</button>`, 'wide'), m => {
+    `${isNew ? '' : `<button class="btn ghost danger" data-ca-del style="margin-right:auto">${seeded ? 'Remove from calendar' : 'Delete post'}</button>`}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-ca-save>${isNew ? 'Add post' : 'Save changes'}</button>`, 'wide'), m => {
     const cap = $('#ca-cap', m), cc = $('#ca-cc', m), cp = $('[data-ca-copy]', m);
     cap.addEventListener('input', () => { cc.textContent = `${cap.value.length} characters`; cp.disabled = !cap.value; });
     $$('[data-ca-p]', m).forEach(c => c.addEventListener('change', () => c.closest('.cv-pl').classList.toggle('on', c.checked)));
@@ -5197,7 +5215,7 @@ function clientDialog(c, onSaved, onCancel) {
     fin = Object.fromEntries($$('[data-fin]', m).map(i => [i.dataset.fin, i.value.trim()]));
     people = $$('.pcard', m).map(card => Object.fromEntries($$('[data-pf]', card).map(inp => [inp.dataset.pf, inp.value.trim()])));
   };
-  const draw = () => openModal(dlg(isNew ? 'New customer' : 'Customer details', body(), foot, 'wide'), m => {
+  const draw = () => openModal(dlg(isNew ? 'Add customer' : 'Customer details', body(), foot, 'wide'), m => {
     const cancel = () => { if (onCancel) onCancel(); else closeModal(); };
     $('[data-cancel]', m).addEventListener('click', cancel);
     $('.x', m).onclick = e => { e.stopPropagation(); cancel(); };
@@ -5247,10 +5265,10 @@ function finDraft(d, kind) {
   const f = financeOf(d) || {}, c = calc(d), cl = d.client || {}, hi = f.name && !/^accounts?$|^finance$/i.test(f.name.trim()) ? `Hi ${firstName(f.name)},` : 'Hi there,', sign = signOff();
   const b = bank(), pay = `Bank: ${b.bank}\nAccount type: ${b.accountType}\nAccount number: ${b.accountNumber}\nReference: INV-${d.number}`;
   if (kind === 'reminder') return { subject: `Payment reminder: INV-${d.number}${cl.business ? ' – ' + cl.business : ''}`,
-    body: `${hi}\n\nThis is a friendly reminder that ${money(c.due)} is still owing on invoice INV-${d.number}${d.dueDate ? `, due ${fmtDate(d.dueDate)}` : ''}.\n\n${pay}${d.shareId ? `\n\nView the invoice online:\n${shareUrl(d)}` : ''}\n\nIf you have already paid, please ignore this email.\n\n${sign}` };
+    body: `${hi}\n\nThis is a friendly reminder that ${money(c.due)} is still owed on invoice INV-${d.number}${d.dueDate ? `, due ${fmtDate(d.dueDate)}` : ''}.\n\n${pay}${d.shareId ? `\n\nView the invoice online:\n${shareUrl(d)}` : ''}\n\nIf you have already paid, please ignore this email.\n\n${sign}` };
   const last = (d.payments || []).slice(-1)[0] || {};
   return { subject: `Payment received: INV-${d.number}${cl.business ? ' – ' + cl.business : ''}`,
-    body: `${hi}\n\nThank you, we received ${money(last.amount || 0)}${last.date ? ` on ${fmtDate(last.date)}` : ''} for invoice INV-${d.number}.${last.shareId ? `\n\nYour receipt is attached, and you can also view it online here:\n${SHARE_BASE + last.shareId}` : ''}\n\n${c.due > 0 ? `${money(c.due)} is still owing on this invoice.` : 'This invoice is now paid in full.'}\n\n${sign}` };
+    body: `${hi}\n\nThank you, we received ${money(last.amount || 0)}${last.date ? ` on ${fmtDate(last.date)}` : ''} for invoice INV-${d.number}.${last.shareId ? `\n\nYour receipt is attached, and you can also view it online here:\n${SHARE_BASE + last.shareId}` : ''}\n\n${c.due > 0 ? `${money(c.due)} is still owed on this invoice.` : 'This invoice is now paid in full.'}\n\n${sign}` };
 }
 function finHref(d, kind) { const f = financeOf(d), m = finDraft(d, kind); return `mailto:${encodeURIComponent(f.email).replace(/%40/g, '@')}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`; }
 function mailHref(d, Q) {
@@ -5490,16 +5508,16 @@ function emailDraft(d, Q) {
   const hi = names.length ? `Hi ${listAnd(names)},` : 'Hi there,';
   const cl = d.client || {}, sign = signOff();
   if (Q) {
-    const ppl = recipients(d).filter(p => p.name), title = docTitle(d), ref = `${d.proforma ? 'Pro forma invoice' : 'Quote'} ${qRef(d)}`;
+    const ppl = recipients(d).filter(p => p.name), title = docTitle(d), ref = `${d.proforma ? 'Pro forma invoice' : 'Quote'} ${qRef(d)}`, refLow = `${d.proforma ? 'pro forma invoice' : 'quote'} ${qRef(d)}`;
     const greet = ppl.length === 1 ? `Hi ${firstName(ppl[0].name)},` : cl.business ? `Hi ${cl.business},` : ppl.length ? `Hi ${listAnd(ppl.map(p => firstName(p.name)))},` : 'Hi there,';
     const body = d.shareId
-      ? `Please find ${ref}${title ? ` (${title})` : ''} linked below.\n\nOpen the link to view the ${d.proforma ? 'pro forma invoice' : 'quote'} and to accept it, decline it or ask for changes, using the buttons on the page.\n\n${ref}: ${shareUrl(d)}`
-      : `Please find ${ref}${title ? ` (${title})` : ''} attached.\n\nTo accept it, decline it or ask for changes, simply reply to this email.`;
-    return { subject: `${ref}${title ? ' – ' + title : ''}${cl.business ? ' | ' + cl.business : ''}`,
+      ? `Please find ${refLow}${title ? ` (${title})` : ''} linked below.\n\nOpen the link to view the ${d.proforma ? 'pro forma invoice' : 'quote'} and to accept it, decline it or ask for changes, using the buttons on the page.\n\n${ref}: ${shareUrl(d)}`
+      : `Please find ${refLow}${title ? ` (${title})` : ''} attached.\n\nTo accept it, decline it or ask for changes, simply reply to this email.`;
+    return { subject: `${ref}${title ? ` (${title})` : ''}${cl.business ? ' – ' + cl.business : ''}`,
       body: `${greet}\n\nI hope you are well!\n\n${body}\n\nShould you have any difficulty viewing this ${d.proforma ? 'pro forma invoice' : 'quote'}, please do not hesitate to contact me.\n\n${sign}` };
   }
-  return { subject: `${BN()} invoice INV-${d.number}${cl.business ? ' – ' + cl.business : ''}`,
-    body: `${hi}\n\nPlease find attached invoice INV-${d.number}. Please use INV-${d.number} as the payment reference.${d.shareId ? `\n\nYou can also view and download it online here:\n${shareUrl(d)}` : ''}\n\nThank you for choosing ${BN()}.\n\n${sign}` };
+  return { subject: `Invoice INV-${d.number}${cl.business ? ' – ' + cl.business : ''}`,
+    body: `${hi}\n\nPlease find invoice INV-${d.number} attached, and use INV-${d.number} as the payment reference.${d.shareId ? `\n\nYou can also view and download it online here:\n${shareUrl(d)}` : ''}\n\nThank you for choosing ${BN()}.\n\n${sign}` };
 }
 
 /* ---------- actions and confirmations (all as proper dialogs) ---------- */
@@ -5881,7 +5899,7 @@ function employeeDialog(e) {
     x.bank = { bank: $('#em-bank', m).value.trim(), holder: $('#em-holder', m).value.trim(), account: $('#em-acc', m).value.replace(/\s/g, ''), branch: $('#em-branch', m).value.trim() };
     x.leave = { annual: Number($('#em-la', m).value) || 0, sick: Number($('#em-ls', m).value) || 0, family: Number($('#em-lf', m).value) || 0, since: $('#em-lsince', m).value || x.startDate || todayIso(), accrual: $('#em-lacc', m).value === '' ? '' : Number($('#em-lacc', m).value) };
   };
-  const foot = `${!isNew ? '<button class="btn ghost danger" data-em-del style="margin-right:auto">Delete</button>' : ''}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-em-save>${isNew ? 'Add employee' : 'Save changes'}</button>`;
+  const foot = `${!isNew ? '<button class="btn ghost danger" data-em-del style="margin-right:auto">Delete employee</button>' : ''}<button class="btn ghost" data-close>Cancel</button><button class="btn primary" data-em-save>${isNew ? 'Add employee' : 'Save changes'}</button>`;
   const bindAll = m => {
     const idMsg = () => { const v = $('#em-id', m).value.replace(/\s/g, ''), t = $('#em-idtype', m).value, msg = $('#em-idmsg', m);
       if (t === 'id' && v && !idOk(v)) { msg.textContent = 'That isn’t a valid South African ID number. Check the 13 digits.'; msg.className = 'sub fine bad'; }
