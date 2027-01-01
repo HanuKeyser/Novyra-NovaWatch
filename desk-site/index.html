@@ -5524,7 +5524,7 @@ function emailDraft(d, Q) {
       body: `${greet}\n\nI hope you are well!\n\n${body}\n\nShould you have any difficulty viewing this ${d.proforma ? 'pro forma invoice' : 'quote'}, please do not hesitate to contact me.\n\n${sign}` };
   }
   return { subject: `Invoice INV-${d.number}${cl.business ? ' – ' + cl.business : ''}`,
-    body: `${hi}\n\nPlease find invoice INV-${d.number} attached, and use INV-${d.number} as the payment reference.${d.shareId ? `\n\nYou can also view and download it online here:\n${shareUrl(d)}` : ''}\n\nThank you for choosing ${BN()}.\n\n${sign}` };
+    body: `${hi}\n\nPlease find invoice INV-${d.number} attached, and use INV-${d.number} as the payment reference.${d.shareId ? `\n\nYou can also view and download it online here:\n${shareUrl(d)}` : ''}\n\nThank you for choosing ${BN().replace(/\.+$/, "")}.\n\n${sign}` };
 }
 
 /* ---------- actions and confirmations (all as proper dialogs) ---------- */
